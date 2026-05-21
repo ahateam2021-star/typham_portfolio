@@ -8,7 +8,7 @@ export function DesignWork() {
       <SectionHeading
         eyebrow="Design work"
         title="Poster and banner systems made to support the sites."
-        description="The creative work shows the visual range behind the websites: sports posters, campaign banners, and experimental compositions."
+        description="Creative work stays as supporting proof: campaign visuals, poster systems, and web assets that can support ecommerce and internal-tool launches."
       />
 
       <div className="grid gap-5 lg:grid-cols-4">

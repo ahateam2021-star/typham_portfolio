@@ -28,67 +28,128 @@ export type AutomationStep = {
 
 export const navItems = [
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Automation", href: "#automation" },
+  { label: "Systems", href: "#projects" },
+  { label: "Websites", href: "#wordpress-websites" },
+  { label: "Workflow", href: "#automation" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const services: Service[] = [
   {
-    title: "WordPress websites",
-    description: "Responsive business websites built around clear structure, fast editing, and practical launch needs.",
-    detail: "Hosting setup, theme customization, core pages, visual polish, and handoff-ready layouts.",
+    title: "Data processing & automation engineering",
+    description: "Pipelines that collect, clean, transform, and move operational data without manual copy-paste work.",
+    detail: "Python, SQL, CSV/Excel processing, web scraping, scheduled jobs, and repeatable business logic.",
   },
   {
-    title: "Ecommerce stores",
-    description: "Product-led storefronts with clean browsing, clear categories, and conversion-focused page flow.",
-    detail: "WooCommerce setup, product pages, collection pages, navigation, and brand-aligned visuals.",
+    title: "Internal operations systems",
+    description: "Lightweight tools for order tracking, workflow visibility, approvals, inventory, and reporting.",
+    detail: "Status logic, dashboards, task views, operational rules, and handoff-ready internal workflows.",
   },
   {
-    title: "Graphic and banner design",
-    description: "Campaign visuals, hero banners, poster sets, and product graphics made to support each website.",
-    detail: "Photoshop composites, web-ready exports, poster collections, and promotional assets.",
+    title: "Google Sheets database systems",
+    description: "Spreadsheet ecosystems structured like practical databases for teams that need speed and visibility.",
+    detail: "Complex formulas, Apps Script, mapped columns, reporting views, and database-style sheet architecture.",
   },
   {
-    title: "Make.com automation",
-    description: "Business workflows that connect apps, fetch data, and reduce manual admin work.",
-    detail: "API triggers, scenarios, scheduled jobs, data routing, and operational alerts.",
+    title: "AppSheet and low-code apps",
+    description: "CRUD-style internal apps that make sheet and database workflows searchable, editable, and mobile-friendly.",
+    detail: "AppSheet interfaces, filters, forms, approval flows, dashboards, and fast operational prototypes.",
   },
   {
-    title: "Google Sheets systems",
-    description: "Structured spreadsheets that act as lightweight databases for orders, customers, and inventory.",
-    detail: "Mapped columns, status logic, tracking views, and workflow-friendly data structure.",
+    title: "N8N / API workflow orchestration",
+    description: "Connected workflows that sync data across ecommerce platforms, sheets, apps, and internal tools.",
+    detail: "API integrations, scheduled automations, webhook flows, service sync, and error-aware workflow routing.",
   },
   {
-    title: "AppSheet tools",
-    description: "Simple internal apps for searching, updating, and managing business data from desktop or mobile.",
-    detail: "Search views, filters, edit forms, and app interfaces powered by sheet data.",
+    title: "AI-assisted internal tools",
+    description: "Rapidly prototyped tools and workflows that use AI to speed up operational problem solving.",
+    detail: "AI-assisted coding, prompt workflows, internal utility generation, and fast solution experiments.",
+  },
+  {
+    title: "Ecommerce operations support",
+    description: "WordPress and Shopify experience applied to the operational problems behind online stores.",
+    detail: "Store troubleshooting, plugin-oriented thinking, product data workflows, and backend process integration.",
   },
 ];
 
 export const processSteps = [
   {
-    title: "Set up the foundation",
-    items: ["Choose hosting and domain", "Install WordPress", "Configure store basics"],
+    title: "Map the operation",
+    items: ["Identify manual steps", "Trace data sources", "Define bottlenecks and business rules"],
   },
   {
-    title: "Design the experience",
-    items: ["Select the right theme", "Customize pages and navigation", "Shape product and service pages"],
+    title: "Structure the data",
+    items: ["Clean messy datasets", "Design sheets or databases", "Define statuses and reports"],
   },
   {
-    title: "Create the visuals",
-    items: ["Design banners", "Create promotional graphics", "Optimize images for web"],
+    title: "Automate the workflow",
+    items: ["Connect APIs", "Write Apps Script or Python", "Build N8N and AppSheet flows"],
+  },
+  {
+    title: "Ship the tool",
+    items: ["Test real cases", "Document the workflow", "Prepare team handoff"],
   },
 ];
 
 export const webProjects: Project[] = [
+  {
+    title: "Order Management System",
+    date: "Operations system",
+    category: "Data + workflow tracking",
+    image: "/assets/automation/orders-sheet.jpg",
+    description:
+      "A structured order workflow for tracking status, customer details, fulfillment steps, and operational exceptions.",
+  },
+  {
+    title: "Automated Reporting Workflow",
+    date: "Automation system",
+    category: "Reports + data sync",
+    image: "/assets/automation/n8n-workflow-illustration.jpg",
+    description:
+      "A reporting flow that pulls operational data into cleaner views so teams can monitor work without manual updates.",
+  },
+  {
+    title: "Google Sheets Operations Database",
+    date: "Internal system",
+    category: "Sheets as database",
+    image: "/assets/automation/orders-sheet.jpg",
+    description:
+      "A spreadsheet architecture that turns messy business data into mapped columns, statuses, formulas, and searchable views.",
+  },
+  {
+    title: "AppSheet Internal Tool",
+    date: "Low-code app",
+    category: "Mobile operations UI",
+    image: "/assets/automation/appsheet-interface.jpg",
+    description:
+      "A low-code interface for searching, filtering, editing, and managing operational data from desktop or mobile.",
+  },
+  {
+    title: "Ecommerce Workflow Integration",
+    date: "Store operations",
+    category: "WordPress / Shopify support",
+    image: "/assets/projects/printsyfy.png",
+    description:
+      "Operational website support that connects storefront activity with backend tracking, product data, and fulfillment workflows.",
+  },
+  {
+    title: "AI-Assisted Tool Prototype",
+    date: "Rapid prototype",
+    category: "AI workflow builder",
+    image: "/assets/automation/automation-dashboard.jpg",
+    description:
+      "A fast internal-tool prototype approach that uses AI-assisted development to move from problem idea to usable workflow.",
+  },
+];
+
+export const wordpressProjects: Project[] = [
   {
     title: "Printsyfy",
     date: "Jan 3, 2025",
     category: "Camping ecommerce",
     image: "/assets/projects/printsyfy.png",
     description:
-      "A clean outdoor gear store with strong product imagery, clear category paths, and a camping-focused visual identity.",
+      "A WordPress ecommerce site for outdoor gear, built around strong product visuals, clear category paths, and a practical shopping flow.",
   },
   {
     title: "FashionMarshall",
@@ -96,7 +157,7 @@ export const webProjects: Project[] = [
     category: "Sneaker ecommerce",
     image: "/assets/projects/fashionmarshall.jpg",
     description:
-      "A bold footwear storefront with dynamic visuals and a product-first layout for sneaker browsing.",
+      "A bold sneaker storefront with product-first composition, visual energy, and a layout made for browsing footwear collections.",
   },
   {
     title: "AHAGroup Agency",
@@ -104,7 +165,7 @@ export const webProjects: Project[] = [
     category: "Agency website",
     image: "/assets/projects/ahagroup.png",
     description:
-      "A refined agency site using sharp typography, modular sections, and strong contrast to guide visitors.",
+      "A refined agency website using modular sections, high contrast, and sharp typography to present services clearly.",
   },
   {
     title: "TimelessCrafts",
@@ -112,7 +173,7 @@ export const webProjects: Project[] = [
     category: "Handmade store",
     image: "/assets/projects/timelesscrafts.jpg",
     description:
-      "A warm artisanal shopping experience with earthy visuals and elegant product presentation.",
+      "A warm ecommerce experience for handmade products, combining soft visual tone with clean product presentation.",
   },
   {
     title: "CraftAura",
@@ -120,7 +181,7 @@ export const webProjects: Project[] = [
     category: "Bags and luggage",
     image: "/assets/projects/craftaura.jpg",
     description:
-      "A polished store for premium bags and travel goods, pairing minimalist structure with rich product visuals.",
+      "A polished store for bags and travel goods with a premium visual system and straightforward product discovery.",
   },
   {
     title: "NaturalGiftsCo",
@@ -128,7 +189,7 @@ export const webProjects: Project[] = [
     category: "Natural products",
     image: "/assets/projects/natural-gifts.png",
     description:
-      "A calm ecommerce site with natural tones, organized navigation, and a product catalog built for easy browsing.",
+      "A calm product catalog using natural visual cues, organized navigation, and a simple structure for online shopping.",
   },
 ];
 
@@ -165,30 +226,37 @@ export const collections: Collection[] = [
 
 export const automationSteps: AutomationStep[] = [
   {
-    title: "Connect the source",
-    tool: "Make.com",
+    title: "Collect",
+    tool: "Data sources",
     image: "/assets/automation/orders-sheet.jpg",
     description:
-      "Connect an ecommerce API and create a scenario that fetches orders, customer data, inventory, or sales figures.",
+      "Crawl, import, or fetch data from APIs, CSV files, ecommerce platforms, spreadsheets, or internal sources.",
   },
   {
-    title: "Structure the data",
-    tool: "Google Sheets",
+    title: "Clean",
+    tool: "Processing logic",
     image: "/assets/automation/automation-dashboard.jpg",
     description:
-      "Export clean data into mapped columns so the sheet becomes a searchable and maintainable workflow database.",
+      "Transform messy inputs into stable fields, statuses, reports, and workflow-ready operational structure.",
   },
   {
-    title: "Build the interface",
-    tool: "AppSheet",
+    title: "Connect",
+    tool: "N8N / APIs",
+    image: "/assets/automation/orders-sheet.jpg",
+    description:
+      "Sync systems with Apps Script, N8N, APIs, Python scripts, scheduled jobs, or webhook-based automation.",
+  },
+  {
+    title: "Operate",
+    tool: "Internal tool",
     image: "/assets/automation/appsheet-interface.jpg",
     description:
-      "Turn the sheet into a simple internal app with search, filters, edit actions, and mobile-friendly management views.",
+      "Expose the workflow through dashboards, AppSheet apps, reporting views, or team-facing management tools.",
   },
 ];
 
 export const stats = [
-  { value: "4+", label: "Years in the field" },
-  { value: "70+", label: "Website and design projects" },
-  { value: "3", label: "Automation tools connected" },
+  { value: "Data", label: "Processing pipelines" },
+  { value: "Systems", label: "Internal tools and dashboards" },
+  { value: "AI", label: "Workflow acceleration" },
 ];

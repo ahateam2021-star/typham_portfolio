@@ -16,7 +16,9 @@ export function Contact() {
       <div className="grid gap-8 rounded-[30px] border border-[#262626] bg-[#141414] p-6 md:p-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow">Contact</p>
-          <h2 className="mt-4 text-4xl font-semibold leading-none md:text-6xl">Tell me what you want to build.</h2>
+          <h2 className="mt-4 text-4xl font-semibold leading-none md:text-6xl">
+            Tell me what operation you want to improve.
+          </h2>
           <p className="mt-6 text-[17px] leading-7 text-[#999999]">
             This form is ready as a frontend contact experience. Backend delivery can be connected later with an email
             service, CRM, or form endpoint.
@@ -48,12 +50,13 @@ export function Contact() {
             <select
               name="projectType"
               className="rounded-[10px] border border-[#262626] bg-[#090909] px-4 py-3 text-white outline-none transition focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff]"
-              defaultValue="WordPress website"
+              defaultValue="Automation workflow"
             >
-              <option>WordPress website</option>
-              <option>Ecommerce store</option>
               <option>Automation workflow</option>
-              <option>Design assets</option>
+              <option>Internal operations system</option>
+              <option>Data processing pipeline</option>
+              <option>AppSheet / low-code app</option>
+              <option>Ecommerce operations support</option>
             </select>
           </label>
           <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
@@ -63,7 +66,7 @@ export function Contact() {
               name="message"
               rows={5}
               className="resize-none rounded-[10px] border border-[#262626] bg-[#090909] px-4 py-3 text-white outline-none transition focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] invalid:[&:not(:placeholder-shown)]:border-red-500"
-              placeholder="Tell me about your website, store, or workflow."
+              placeholder="Tell me what manual process, spreadsheet, order flow, or reporting problem you want to improve."
             />
           </label>
           <button className="pill-primary w-fit" type="submit">

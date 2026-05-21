@@ -6,8 +6,8 @@ export function Services() {
     <section id="services" className="section-shell">
       <SectionHeading
         eyebrow="Services"
-        title="Websites, visuals, and workflows in one build process."
-        description="The portfolio is built around a simple offer: launch the website, support it with strong graphics, and automate the work behind it."
+        title="Systems that reduce manual work and improve visibility."
+        description="I focus on the operational layer: data structure, automation logic, internal tools, and workflows that make daily business work easier to manage."
       />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

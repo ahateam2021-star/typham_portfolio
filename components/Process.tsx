@@ -8,7 +8,7 @@ export function Process() {
           <div>
             <p className="text-sm font-semibold uppercase text-white/80">Process</p>
             <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-none md:text-6xl">
-              How I create WordPress websites.
+              How I turn operations into systems.
             </h2>
           </div>
           <div className="grid gap-3">
@@ -20,7 +20,7 @@ export function Process() {
                   </span>
                   <h3 className="text-xl font-semibold">{step.title}</h3>
                 </div>
-                <ul className="mt-4 grid gap-2 text-sm text-white/84 sm:grid-cols-3">
+                <ul className="mt-4 grid gap-2 text-sm text-white/84 md:grid-cols-3">
                   {step.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

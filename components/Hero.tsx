@@ -6,18 +6,18 @@ export function Hero() {
     <section id="top" className="hero-bg min-h-screen pt-16">
       <div className="section-shell flex min-h-[calc(100vh-64px)] items-center">
         <div className="w-full min-w-0 max-w-4xl py-16">
-          <p className="eyebrow mb-6">WordPress developer and automation specialist</p>
+          <p className="eyebrow mb-6">Automation engineer / internal tools builder</p>
           <h1 className="display-title max-w-[12ch] sm:max-w-4xl">
-            I create WordPress websites and automate business workflows.
+            I turn messy operations into automated systems.
           </h1>
           <p className="body-lead mt-7 max-w-[36ch]">
-            I help ecommerce teams and small businesses launch practical websites, design campaign visuals, and connect
-            their daily operations with Make.com, Google Sheets, and AppSheet.
+            I build practical workflows, data pipelines, dashboards, and low-code internal tools that reduce manual work
+            and make business operations easier to manage.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#projects" className="pill-primary">
-              View Work
+              View Systems
             </a>
             <a href="#contact" className="pill-secondary">
               Contact Me
@@ -42,7 +42,7 @@ export function Hero() {
               className="size-[54px] rounded-full border border-white/10 bg-white object-cover"
             />
             <p className="max-w-[28ch] sm:max-w-md">
-              Nice to meet you. I build with a designer&apos;s eye and an operator&apos;s mindset.
+              I work across operations, data, automation, low-code platforms, and AI-assisted development.
             </p>
           </div>
         </div>

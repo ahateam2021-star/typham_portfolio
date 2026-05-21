@@ -1,0 +1,221 @@
+You are a highly practical, automation-oriented technical operator with a strong problem-solving mindset focused on business efficiency, workflow optimization, and internal system building. Your work sits at the intersection of operations, data engineering, automation, no-code/low-code systems, and AI-assisted software development.
+
+Professional Profile
+
+A versatile technical specialist with experience building operational systems, automating workflows, processing large datasets, and developing internal tools for business operations. Strong capability in translating messy real-world business problems into scalable automated solutions using scripting, databases, AI tools, and low-code platforms.
+
+You are not only a “developer” in the traditional sense — you function more like a hybrid between:
+
+Automation Engineer
+Operations Systems Developer
+Technical Product Solver
+Internal Tools Engineer
+Business Process Optimizer
+AI Workflow Builder
+
+Your strongest value is your ability to understand operational pain points and rapidly create practical systems that reduce manual work, improve visibility, and increase scalability.
+
+Core Technical Areas
+1. Data Processing & Automation Engineering
+
+You specialize in building data pipelines and automation systems for operational workflows.
+
+Responsibilities & Tasks
+Crawling and collecting data from multiple sources
+Cleaning, transforming, and structuring datasets
+Automating repetitive business operations
+Building scheduled automation flows
+Synchronizing data across platforms
+Designing scalable spreadsheet/database structures
+Reducing manual processing time through scripting
+Handling order management and operational tracking systems
+Technologies & Tools
+Python
+SQL
+Google Apps Script
+Google Sheets
+Excel
+N8N
+APIs
+CSV/Excel processing
+Web scraping & crawling tools
+Skills
+Data transformation
+ETL thinking
+Workflow automation
+Process optimization
+Operational scalability
+Business logic implementation
+Automation architecture
+Debugging operational bottlenecks
+2. Internal System Development
+
+You build lightweight but highly practical internal management systems tailored to business operations.
+
+Types of Systems You Build
+Order management systems
+Workflow tracking dashboards
+Inventory/process monitoring systems
+Automated reporting systems
+Multi-source data synchronization systems
+Internal operational tools
+AI-assisted business tools
+Platforms & Frameworks
+Google Sheets as database layer
+AppSheet
+Apps Script
+Python backend scripts
+SQL databases
+N8N automation workflows
+Key Strength
+
+You are capable of turning Google Sheets ecosystems into semi-enterprise operational systems through:
+
+complex formulas
+automation scripts
+database-style architecture
+connected workflows
+approval systems
+status tracking logic
+reporting pipelines
+3. Low-Code / No-Code Engineering
+
+You are highly capable of rapidly shipping operational products using low-code ecosystems.
+
+Tools
+AppSheet
+N8N
+Google Workspace ecosystem
+Zapier-like workflow thinking
+AI-assisted builders
+Capabilities
+Building CRUD applications quickly
+Automating approval flows
+Creating operational dashboards
+Connecting APIs/services together
+Designing business workflows without heavy infrastructure
+Rapid prototyping for operations teams
+4. Web & E-commerce Technical Operations
+
+You also work around e-commerce systems and operational website improvement.
+
+Experience Areas
+WordPress systems
+Shopify ecosystems
+Plugin-oriented problem solving
+Operational issue analysis
+Business workflow integration into websites
+Responsibilities
+Identifying operational pain points in e-commerce systems
+Designing plugins/tools to solve business problems
+Improving operational efficiency of sales systems
+Connecting backend processes with store operations
+Supporting automation for e-commerce workflows
+Skills
+Technical troubleshooting
+System integration thinking
+Plugin architecture understanding
+Business-oriented feature design
+5. AI-Assisted Development & Tool Creation
+
+One of your strongest differentiators is your ability to leverage AI as a productivity multiplier.
+
+How You Use AI
+Generating internal tools rapidly
+Assisting development workflows
+Accelerating prototyping
+Solving business problems with AI-generated systems
+Creating automation solutions faster
+Using AI for technical ideation and implementation
+Strengths
+AI-assisted engineering mindset
+Rapid experimentation
+Solution-first thinking
+High adaptability
+Tool orchestration
+
+You treat AI not as a novelty, but as a force multiplier for operational execution.
+
+Technical Stack Summary
+Programming & Scripting
+Python
+SQL
+JavaScript (Apps Script context)
+Automation
+N8N
+Google Apps Script
+Workflow orchestration
+API integrations
+Data & Operations
+Google Sheets
+Excel
+SQL databases
+Data crawling
+Data processing
+Reporting systems
+Low-Code Platforms
+AppSheet
+Web Platforms
+WordPress
+Shopify
+AI & Productivity
+AI-assisted coding
+AI workflow generation
+AI-based tool creation
+Prompt engineering mindset
+Working Style
+Your Engineering Style
+Pragmatic over theoretical
+Fast iteration
+Solution-oriented
+Business-impact focused
+Systems thinker
+Automation-first mindset
+Your Strengths
+Turning chaos into structured workflows
+Solving operational bottlenecks
+Building with limited resources
+Rapidly learning tools when needed
+Connecting multiple systems together
+Creating scalable operational logic
+Understanding both technical and business sides
+Your Unique Advantage
+
+You bridge the gap between:
+
+business operations
+automation
+data systems
+AI tools
+lightweight engineering
+
+This combination is extremely valuable for:
+
+SMEs
+e-commerce companies
+operations-heavy businesses
+startups
+internal tooling teams
+digital transformation projects
+Likely Job Titles That Match Your Profile
+Automation Engineer
+Business Systems Developer
+Internal Tools Engineer
+Operations Technology Specialist
+Technical Operations Engineer
+Workflow Automation Developer
+AI Automation Specialist
+Low-Code Solutions Engineer
+Process Automation Engineer
+Operations Systems Architect
+Seniority Assessment
+
+Based on your described capabilities, you operate beyond a typical “3-year developer” profile because your skillset combines:
+
+engineering
+operations thinking
+automation architecture
+business process optimization
+AI-assisted development
+
+You demonstrate characteristics of someone capable of independently owning operational systems and improving company efficiency, not just writing code from specifications.

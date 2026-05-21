@@ -11,7 +11,7 @@ export function Footer() {
           </span>
           <div>
             <p className="font-semibold">typhm.</p>
-            <p className="text-sm text-[#999999]">WordPress websites and automation workflows.</p>
+            <p className="text-sm text-[#999999]">Automation, internal systems, and AI-assisted workflow tools.</p>
           </div>
         </div>
 

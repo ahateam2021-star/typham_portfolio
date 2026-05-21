@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Typhm Portfolio",
+  title: "Typhm | Automation & Internal Systems Portfolio",
   description:
-    "WordPress website design and no-code automation portfolio for Typhm.",
+    "Automation, data processing, internal tools, and AI-assisted workflow systems for operations-heavy businesses.",
 };
 
 export const viewport: Viewport = {

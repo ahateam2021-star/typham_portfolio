@@ -6,21 +6,27 @@ export function Projects() {
   return (
     <section id="projects" className="section-shell">
       <SectionHeading
-        eyebrow="Web projects"
-        title="Ecommerce and business websites delivered with clear visual systems."
-        description="Each project is presented as client-facing proof: what it is, when it was created, and the kind of business problem it supports."
+        eyebrow="Systems"
+        title="Systems and workflow projects."
+        description="These project patterns show how I approach order tracking, reporting, spreadsheet databases, low-code apps, ecommerce operations, and AI-assisted prototypes."
       />
 
       <div className="grid gap-5 md:grid-cols-2">
         {webProjects.map((project, index) => (
           <article key={project.title} className="surface-card overflow-hidden">
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#1c1c1c]">
+            <div
+              className={`relative overflow-hidden bg-[#1c1c1c] ${
+                project.image.includes("n8n-workflow-illustration") ? "aspect-[2/1]" : "aspect-[4/3]"
+              }`}
+            >
               <Image
                 src={project.image}
-                alt={`${project.title} website preview`}
+                alt={`${project.title} system preview`}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition duration-500 hover:scale-[1.03]"
+                className={`transition duration-500 hover:scale-[1.03] ${
+                  project.image.includes("n8n-workflow-illustration") ? "object-contain" : "object-cover"
+                }`}
                 priority={index < 2}
               />
             </div>

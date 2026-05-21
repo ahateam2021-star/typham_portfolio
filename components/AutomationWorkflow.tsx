@@ -6,12 +6,12 @@ export function AutomationWorkflow() {
   return (
     <section id="automation" className="section-shell">
       <SectionHeading
-        eyebrow="Automation"
-        title="From ecommerce API to a searchable internal app."
-        description="The workflow connects daily business data, keeps it structured, and turns it into a useful interface for real operations."
+        eyebrow="Workflow"
+        title="From scattered data to usable internal tools."
+        description="A strong internal system starts by collecting messy inputs, turning them into reliable structure, then exposing them through workflows people can actually use."
       />
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {automationSteps.map((step, index) => (
           <article key={step.title} className="surface-card overflow-hidden">
             <div className="relative aspect-square overflow-hidden bg-[#1c1c1c]">
@@ -19,7 +19,7 @@ export function AutomationWorkflow() {
                 src={step.image}
                 alt={`${step.tool} workflow preview`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
                 className="object-cover"
               />
             </div>
@@ -40,7 +40,7 @@ export function AutomationWorkflow() {
       </div>
 
       <div className="mt-5 rounded-[30px] border border-[#262626] bg-[#141414] p-6 text-center text-lg font-semibold text-white md:text-2xl">
-        API source -&gt; Make.com scenario -&gt; Google Sheets database -&gt; AppSheet interface
+        Data sources -&gt; Processing logic -&gt; Automation workflow -&gt; Internal tool
       </div>
     </section>
   );

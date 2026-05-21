@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project Overview
-- **Project:** Typhm Portfolio — a lead-focused personal portfolio for WordPress website design and no-code/low-code automation services.
+- **Project:** Typhm Portfolio — an automation-first personal portfolio for internal systems, workflow automation, data processing, and AI-assisted operations tools.
 - **Target user:** Small businesses, ecommerce owners, and clients who need websites, design assets, or workflow automation.
 - **My skill level:** Intermediate.
 - **Stack:** Next.js App Router, TypeScript, Tailwind CSS, static content data.
