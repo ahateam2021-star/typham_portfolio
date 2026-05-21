@@ -1,0 +1,35 @@
+import { processSteps } from "@/data/site-content";
+
+export function Process() {
+  return (
+    <section className="section-shell pt-0">
+      <div className="spotlight-card overflow-hidden p-7 md:p-10">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="text-sm font-semibold uppercase text-white/80">Process</p>
+            <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-none md:text-6xl">
+              How I create WordPress websites.
+            </h2>
+          </div>
+          <div className="grid gap-3">
+            {processSteps.map((step, index) => (
+              <article key={step.title} className="rounded-[20px] bg-black/24 p-5 backdrop-blur">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-sm font-semibold text-black">
+                    {index + 1}
+                  </span>
+                  <h3 className="text-xl font-semibold">{step.title}</h3>
+                </div>
+                <ul className="mt-4 grid gap-2 text-sm text-white/84 sm:grid-cols-3">
+                  {step.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
