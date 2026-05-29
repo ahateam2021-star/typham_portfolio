@@ -11,7 +11,7 @@ export function Hero() {
             I turn messy operations into automated systems.
           </h1>
           <p className="body-lead mt-7 max-w-[36ch]">
-            I build practical workflows, data pipelines, dashboards, and low-code internal tools that reduce manual work
+            I build practical workflows, data pipelines, dashboards, and internal tools that reduce manual work
             and make business operations easier to manage.
           </p>
 
@@ -42,7 +42,7 @@ export function Hero() {
               className="size-[54px] rounded-full border border-white/10 bg-white object-cover"
             />
             <p className="max-w-[28ch] sm:max-w-md">
-              I work across operations, data, automation, low-code platforms, and AI-assisted development.
+              I work across operations, data, automation, APIs, and AI-assisted development.
             </p>
           </div>
         </div>

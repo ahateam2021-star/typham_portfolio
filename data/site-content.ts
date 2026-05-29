@@ -10,6 +10,7 @@ export type Project = {
   category: string;
   image: string;
   description: string;
+  href?: string;
 };
 
 export type Collection = {
@@ -27,11 +28,11 @@ export type AutomationStep = {
 };
 
 export const navItems = [
-  { label: "Services", href: "#services" },
-  { label: "Systems", href: "#projects" },
-  { label: "Websites", href: "#wordpress-websites" },
-  { label: "Workflow", href: "#automation" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Systems", href: "/#projects" },
+  { label: "Websites", href: "/wordpress-websites" },
+  { label: "Workflow", href: "/#automation" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const services: Service[] = [
@@ -49,11 +50,6 @@ export const services: Service[] = [
     title: "Google Sheets database systems",
     description: "Spreadsheet ecosystems structured like practical databases for teams that need speed and visibility.",
     detail: "Complex formulas, Apps Script, mapped columns, reporting views, and database-style sheet architecture.",
-  },
-  {
-    title: "AppSheet and low-code apps",
-    description: "CRUD-style internal apps that make sheet and database workflows searchable, editable, and mobile-friendly.",
-    detail: "AppSheet interfaces, filters, forms, approval flows, dashboards, and fast operational prototypes.",
   },
   {
     title: "N8N / API workflow orchestration",
@@ -83,7 +79,7 @@ export const processSteps = [
   },
   {
     title: "Automate the workflow",
-    items: ["Connect APIs", "Write Apps Script or Python", "Build N8N and AppSheet flows"],
+    items: ["Connect APIs", "Write Apps Script or Python", "Build API, Apps Script, or Python automation flows"],
   },
   {
     title: "Ship the tool",
@@ -93,20 +89,20 @@ export const processSteps = [
 
 export const webProjects: Project[] = [
   {
-    title: "Order Management System",
-    date: "Operations system",
-    category: "Data + workflow tracking",
-    image: "/assets/automation/orders-sheet.jpg",
+    title: "Order Management System Web App",
+    date: "AI-assisted coding",
+    category: "Next.js / Tailwind CSS",
+    image: "/assets/automation/order-management-web-app.jpg",
     description:
-      "A structured order workflow for tracking status, customer details, fulfillment steps, and operational exceptions.",
+      "A custom order dashboard built with Next.js, Tailwind CSS, and AI-assisted coding for tracking order details, customer data, and workflow status.",
   },
   {
-    title: "Automated Reporting Workflow",
-    date: "Automation system",
-    category: "Reports + data sync",
-    image: "/assets/automation/n8n-workflow-illustration.jpg",
+    title: "N8N Automated Reporting Workflow",
+    date: "AI-assisted automation",
+    category: "N8N / reports + data sync",
+    image: "/assets/automation/n8n-workflow-illustration-1.jpg",
     description:
-      "A reporting flow that pulls operational data into cleaner views so teams can monitor work without manual updates.",
+      "An N8N reporting workflow shaped with AI-assisted prototyping to sync operational data into cleaner views teams can monitor without manual updates.",
   },
   {
     title: "Google Sheets Operations Database",
@@ -117,79 +113,105 @@ export const webProjects: Project[] = [
       "A spreadsheet architecture that turns messy business data into mapped columns, statuses, formulas, and searchable views.",
   },
   {
-    title: "AppSheet Internal Tool",
-    date: "Low-code app",
-    category: "Mobile operations UI",
-    image: "/assets/automation/appsheet-interface.jpg",
-    description:
-      "A low-code interface for searching, filtering, editing, and managing operational data from desktop or mobile.",
-  },
-  {
     title: "Ecommerce Workflow Integration",
     date: "Store operations",
     category: "WordPress / Shopify support",
-    image: "/assets/projects/printsyfy.png",
+    image: "/assets/projects/Home-web-port-thumb-6naturalcraft.webp",
     description:
       "Operational website support that connects storefront activity with backend tracking, product data, and fulfillment workflows.",
-  },
-  {
-    title: "AI-Assisted Tool Prototype",
-    date: "Rapid prototype",
-    category: "AI workflow builder",
-    image: "/assets/automation/automation-dashboard.jpg",
-    description:
-      "A fast internal-tool prototype approach that uses AI-assisted development to move from problem idea to usable workflow.",
   },
 ];
 
 export const wordpressProjects: Project[] = [
   {
+    title: "Controses",
+    date: "Jan 21, 2025",
+    category: "Floral ecommerce",
+    image: "/assets/projects/controses.jpg",
+    href: "/wordpress-websites/controses",
+    description:
+      "A polished online store concept for floral products, built around soft visuals, clear browsing paths, and product-focused presentation.",
+  },
+  {
+    title: "AHAGroup Agency",
+    date: "Jan 17, 2025",
+    category: "Agency website",
+    image: "/assets/projects/ahagroup.webp",
+    href: "/wordpress-websites/ahagroup-agency",
+    description:
+      "A refined agency website using modular sections, high contrast, and sharp typography to present services clearly.",
+  },
+  {
+    title: "Feetlux",
+    date: "Jan 17, 2025",
+    category: "Footwear ecommerce",
+    image: "/assets/projects/feetlux.webp",
+    href: "/wordpress-websites/feetlux",
+    description:
+      "A footwear storefront with product-led layouts, strong visual merchandising, and a clear path from browsing to purchase.",
+  },
+  {
+    title: "NaturalGiftsCo",
+    date: "Jan 17, 2025",
+    category: "Natural products",
+    image: "/assets/projects/natural-gifts.webp",
+    href: "/wordpress-websites/naturalgiftsco",
+    description:
+      "A calm product catalog using natural visual cues, organized navigation, and a simple structure for online shopping.",
+  },
+  {
+    title: "CraftAura",
+    date: "Jan 16, 2025",
+    category: "Bags and luggage",
+    image: "/assets/projects/craftaura.webp",
+    href: "/wordpress-websites/craftaura",
+    description:
+      "A polished store for bags and travel goods with a premium visual system and straightforward product discovery.",
+  },
+  {
+    title: "TimeLessCrafts",
+    date: "Jan 16, 2025",
+    category: "Handmade store",
+    image: "/assets/projects/timelesscrafts.webp",
+    href: "/wordpress-websites/timelesscrafts",
+    description:
+      "A warm ecommerce experience for handmade products, combining soft visual tone with clean product presentation.",
+  },
+  {
+    title: "ShoeJS US",
+    date: "Jan 16, 2025",
+    category: "Sports footwear",
+    image: "/assets/projects/shoejs-us.webp",
+    href: "/wordpress-websites/shoejs-us",
+    description:
+      "A sports-focused footwear store with bold product visuals, category-driven browsing, and a performance retail feel.",
+  },
+  {
+    title: "Gear4FanSports",
+    date: "Jan 16, 2025",
+    category: "Sports merch ecommerce",
+    image: "/assets/projects/gear4fansports.webp",
+    href: "/wordpress-websites/gear4fansport",
+    description:
+      "A fan gear ecommerce concept designed around team merchandise, collection browsing, and strong storefront energy.",
+  },
+  {
     title: "Printsyfy",
-    date: "Jan 3, 2025",
+    date: "Jan 16, 2025",
     category: "Camping ecommerce",
-    image: "/assets/projects/printsyfy.png",
+    image: "/assets/projects/printsyfy.webp",
+    href: "/wordpress-websites/printsyfy",
     description:
       "A WordPress ecommerce site for outdoor gear, built around strong product visuals, clear category paths, and a practical shopping flow.",
   },
   {
     title: "FashionMarshall",
-    date: "Nov 6, 2023",
+    date: "Feb 22, 2024",
     category: "Sneaker ecommerce",
-    image: "/assets/projects/fashionmarshall.jpg",
+    image: "/assets/projects/fashion-marshall.jpg",
+    href: "/wordpress-websites/fashion-marshall",
     description:
       "A bold sneaker storefront with product-first composition, visual energy, and a layout made for browsing footwear collections.",
-  },
-  {
-    title: "AHAGroup Agency",
-    date: "Mar 10, 2024",
-    category: "Agency website",
-    image: "/assets/projects/ahagroup.png",
-    description:
-      "A refined agency website using modular sections, high contrast, and sharp typography to present services clearly.",
-  },
-  {
-    title: "TimelessCrafts",
-    date: "Jan 10, 2025",
-    category: "Handmade store",
-    image: "/assets/projects/timelesscrafts.jpg",
-    description:
-      "A warm ecommerce experience for handmade products, combining soft visual tone with clean product presentation.",
-  },
-  {
-    title: "CraftAura",
-    date: "Jan 7, 2025",
-    category: "Bags and luggage",
-    image: "/assets/projects/craftaura.jpg",
-    description:
-      "A polished store for bags and travel goods with a premium visual system and straightforward product discovery.",
-  },
-  {
-    title: "NaturalGiftsCo",
-    date: "Dec 10, 2024",
-    category: "Natural products",
-    image: "/assets/projects/natural-gifts.png",
-    description:
-      "A calm product catalog using natural visual cues, organized navigation, and a simple structure for online shopping.",
   },
 ];
 
@@ -226,32 +248,32 @@ export const collections: Collection[] = [
 
 export const automationSteps: AutomationStep[] = [
   {
-    title: "Collect",
-    tool: "Data sources",
+    title: "Build Store",
+    tool: "WordPress",
+    image: "/assets/projects/printsyfy.png",
+    description:
+      "Create the WordPress website, structure product pages, and prepare product data for daily order operations.",
+  },
+  {
+    title: "Export Orders",
+    tool: "N8N automation",
+    image: "/assets/automation/n8n-workflow-illustration-1.jpg",
+    description:
+      "Run an N8N workflow that exports new orders every day and sends the order data into the tracking system.",
+  },
+  {
+    title: "Store Data",
+    tool: "Google Sheets",
     image: "/assets/automation/orders-sheet.jpg",
     description:
-      "Crawl, import, or fetch data from APIs, CSV files, ecommerce platforms, spreadsheets, or internal sources.",
+      "Use Google Sheets as the order database with mapped fields, product details, customer data, and workflow statuses.",
   },
   {
-    title: "Clean",
-    tool: "Processing logic",
-    image: "/assets/automation/automation-dashboard.jpg",
+    title: "Manage Orders",
+    tool: "Next.js web app",
+    image: "/assets/automation/order-management-web-app.jpg",
     description:
-      "Transform messy inputs into stable fields, statuses, reports, and workflow-ready operational structure.",
-  },
-  {
-    title: "Connect",
-    tool: "N8N / APIs",
-    image: "/assets/automation/orders-sheet.jpg",
-    description:
-      "Sync systems with Apps Script, N8N, APIs, Python scripts, scheduled jobs, or webhook-based automation.",
-  },
-  {
-    title: "Operate",
-    tool: "Internal tool",
-    image: "/assets/automation/appsheet-interface.jpg",
-    description:
-      "Expose the workflow through dashboards, AppSheet apps, reporting views, or team-facing management tools.",
+      "Review, search, and manage orders in a custom order management system web app built for daily operations.",
   },
 ];
 

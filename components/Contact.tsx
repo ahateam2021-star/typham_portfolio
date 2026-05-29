@@ -55,7 +55,7 @@ export function Contact() {
               <option>Automation workflow</option>
               <option>Internal operations system</option>
               <option>Data processing pipeline</option>
-              <option>AppSheet / low-code app</option>
+              <option>Internal dashboard</option>
               <option>Ecommerce operations support</option>
             </select>
           </label>
