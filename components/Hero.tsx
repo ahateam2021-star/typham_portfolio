@@ -25,13 +25,13 @@ export function Hero() {
 
         <aside className="grid gap-3 lg:justify-self-end" aria-label="Portfolio highlights">
           {stats.map((stat) => (
-            <div key={stat.label} className="surface-card p-5">
-              <p className="text-4xl font-semibold">{stat.value}</p>
-              <p className="mt-2 text-base leading-6 text-[#999999]">{stat.label}</p>
+            <div key={stat.label} className="surface-card p-4">
+              <p className="text-2xl font-semibold">{stat.value}</p>
+              <p className="mt-2 text-sm leading-5 text-[#999999]">{stat.label}</p>
             </div>
           ))}
 
-          <div className="surface-card flex items-center gap-4 p-5 text-base leading-6 text-[#999999]">
+          <div className="surface-card flex items-center gap-4 p-4 text-sm leading-6 text-[#999999]">
             <Image
               src="/assets/portraits/me-thumb.png"
               alt="Typhm avatar"

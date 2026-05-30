@@ -13,20 +13,20 @@ export function Contact() {
 
   return (
     <section id="contact" className="section-shell">
-      <div className="grid gap-8 rounded-[30px] border border-[#262626] bg-[#141414] p-6 md:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid gap-8 rounded-[24px] border border-[#262626] bg-[#141414] p-5 md:p-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow">Contact</p>
-          <h2 className="mt-4 text-4xl font-semibold leading-none md:text-6xl">
+          <h2 className="mt-4 text-2xl font-semibold leading-tight md:text-4xl">
             Tell me what operation you want to improve.
           </h2>
-          <p className="mt-6 text-lg leading-8 text-[#999999]">
+          <p className="mt-5 text-sm leading-6 text-[#999999]">
             This form is ready as a frontend contact experience. Backend delivery can be connected later with an email
             service, CRM, or form endpoint.
           </p>
         </div>
 
         <form className="grid gap-4" onSubmit={handleSubmit}>
-          <label className="grid gap-2 text-base font-semibold text-[#cfcfcf]">
+          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
             Name
             <input
               required
@@ -35,7 +35,7 @@ export function Contact() {
               placeholder="Your name"
             />
           </label>
-          <label className="grid gap-2 text-base font-semibold text-[#cfcfcf]">
+          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
             Email
             <input
               required
@@ -45,7 +45,7 @@ export function Contact() {
               placeholder="you@example.com"
             />
           </label>
-          <label className="grid gap-2 text-base font-semibold text-[#cfcfcf]">
+          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
             Project type
             <select
               name="projectType"
@@ -59,7 +59,7 @@ export function Contact() {
               <option>Ecommerce operations support</option>
             </select>
           </label>
-          <label className="grid gap-2 text-base font-semibold text-[#cfcfcf]">
+          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
             Message
             <textarea
               required
@@ -73,7 +73,7 @@ export function Contact() {
             Send Request
           </button>
           {status === "sent" ? (
-            <p className="rounded-[10px] border border-[#22c55e]/40 bg-[#22c55e]/10 px-4 py-3 text-base text-[#b9f6ca]">
+            <p className="rounded-[10px] border border-[#22c55e]/40 bg-[#22c55e]/10 px-4 py-3 text-sm text-[#b9f6ca]">
               Thanks. The frontend form is working. Connect a delivery service before launch.
             </p>
           ) : null}

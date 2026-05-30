@@ -44,14 +44,14 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
                 priority={index < 2}
               />
             </div>
-            <div className="p-6">
+            <div className="p-5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase text-[#999999]">
                 <span>{project.category}</span>
                 <span className="text-[#262626]">/</span>
                 <span>{project.date}</span>
               </div>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight">{project.title}</h3>
-              <p className="mt-3 text-base leading-7 text-[#cfcfcf]">{project.description}</p>
+              <h3 className="mt-3 text-lg font-semibold leading-tight">{project.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-[#cfcfcf]">{project.description}</p>
             </div>
           </Link>
         ))}

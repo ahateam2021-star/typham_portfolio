@@ -80,7 +80,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[1.04fr_0.96fr] lg:items-stretch">
-            <div className="surface-card overflow-hidden p-6 sm:p-8 lg:p-10">
+            <div className="surface-card overflow-hidden p-5 sm:p-6 lg:p-8">
               <p className="eyebrow mb-5">WordPress website detail</p>
               <h1 className="display-title max-w-4xl break-words">{detail.title}</h1>
               <p className="body-lead mt-6 max-w-3xl">{projectDescription}</p>
@@ -127,15 +127,15 @@ export default async function WordPressProjectPage({ params }: PageProps) {
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-[16px] border border-[#262626] bg-[#101010] p-5">
               <p className="text-xs font-semibold uppercase text-[#999999]">Created</p>
-              <p className="mt-2 text-xl font-semibold">{detail.createdDate}</p>
+              <p className="mt-2 text-lg font-semibold">{detail.createdDate}</p>
             </div>
             <div className="rounded-[16px] border border-[#262626] bg-[#101010] p-5">
               <p className="text-xs font-semibold uppercase text-[#999999]">Theme</p>
-              <p className="mt-2 text-xl font-semibold">{detail.theme ?? "WordPress"}</p>
+              <p className="mt-2 text-lg font-semibold">{detail.theme ?? "WordPress"}</p>
             </div>
             <div className="rounded-[16px] border border-[#262626] bg-[#101010] p-5 lg:col-span-2">
               <p className="text-xs font-semibold uppercase text-[#999999]">Tools</p>
-              <p className="mt-2 text-xl font-semibold">{detail.tools?.join(", ") ?? "WordPress"}</p>
+              <p className="mt-2 text-lg font-semibold">{detail.tools?.join(", ") ?? "WordPress"}</p>
             </div>
           </div>
         </section>
@@ -186,16 +186,16 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                 <p className="eyebrow mb-4">Homepage showcase</p>
                 <h2 className="section-title">Separated homepage sections.</h2>
               </div>
-              <p className="max-w-sm text-base leading-7 text-[#999999]">
+              <p className="max-w-sm text-sm leading-6 text-[#999999]">
                 Each capture is kept in its own frame so the homepage structure stays easy to scan.
               </p>
             </div>
 
-            <div className="grid gap-8">
+            <div className="grid gap-6">
               {detail.showcaseSections.map((section, index) => (
                 <article key={section.title} className="grid gap-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#0099ff] pl-4">
-                    <h3 className="text-xl font-semibold leading-tight">{section.title}</h3>
+                    <h3 className="text-lg font-semibold leading-tight">{section.title}</h3>
                     <span className="text-sm font-semibold text-[#777777]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -222,7 +222,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                 <p className="eyebrow mb-4">Full page capture</p>
                 <h2 className="section-title">Website page detail.</h2>
               </div>
-              <p className="max-w-sm text-base leading-7 text-[#999999]">
+              <p className="max-w-sm text-sm leading-6 text-[#999999]">
                 Long screenshots are presented as browser captures to make the page flow clearer.
               </p>
             </div>
@@ -259,7 +259,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                 >
                   <div>
                     <p className="text-xs font-semibold uppercase text-[#777777]">Previous</p>
-                    <p className="mt-2 text-xl font-semibold transition group-hover:text-[#0099ff]">
+                    <p className="mt-2 text-lg font-semibold transition group-hover:text-[#0099ff]">
                       {previousProject.title}
                     </p>
                   </div>
@@ -280,7 +280,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                   </span>
                   <div>
                     <p className="text-xs font-semibold uppercase text-[#777777]">Next</p>
-                    <p className="mt-2 text-xl font-semibold transition group-hover:text-[#0099ff]">
+                    <p className="mt-2 text-lg font-semibold transition group-hover:text-[#0099ff]">
                       {nextProject.title}
                     </p>
                   </div>

@@ -108,8 +108,8 @@ export function DesignWork() {
             </div>
             <div className="p-5">
               <p className="text-xs font-semibold uppercase text-[#999999]">{collection.date}</p>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight">{collection.title}</h3>
-              <p className="mt-3 text-base leading-7 text-[#cfcfcf]">{collection.description}</p>
+              <h3 className="mt-3 text-xl font-semibold leading-tight">{collection.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-[#cfcfcf]">{collection.description}</p>
               {collection.posters?.length ? (
                 <span className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
                   View posters
@@ -134,7 +134,7 @@ export function DesignWork() {
             <div className="flex items-center justify-between gap-4 border-b border-[#262626] px-5 py-4">
               <div>
                 <p className="text-xs font-semibold uppercase text-[#999999]">{activeCollection.title}</p>
-                <h3 className="mt-1 text-xl font-semibold">{activePoster.title}</h3>
+                <h3 className="mt-1 text-lg font-semibold">{activePoster.title}</h3>
               </div>
               <button
                 type="button"
@@ -179,15 +179,15 @@ export function DesignWork() {
                 ) : null}
               </div>
 
-              <div className="flex flex-col justify-between gap-8 border-t border-[#262626] p-6 lg:border-l lg:border-t-0">
+              <div className="flex flex-col justify-between gap-8 border-t border-[#262626] p-5 lg:border-l lg:border-t-0">
                 <div>
                   <p className="eyebrow mb-4">Poster {String(activePosterIndex + 1).padStart(2, "0")}</p>
-                  <h4 className="text-3xl font-semibold leading-tight">{activePoster.title}</h4>
-                  <p className="mt-4 text-lg leading-8 text-[#cfcfcf]">{activePoster.description}</p>
+                  <h4 className="text-xl font-semibold leading-tight">{activePoster.title}</h4>
+                  <p className="mt-4 text-sm leading-6 text-[#cfcfcf]">{activePoster.description}</p>
                 </div>
 
                 <div>
-                  <div className="mb-5 flex items-center justify-between text-base font-semibold text-[#999999]">
+                  <div className="mb-5 flex items-center justify-between text-sm font-semibold text-[#999999]">
                     <span>
                       {activePosterIndex + 1} of {posters.length}
                     </span>

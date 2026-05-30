@@ -12,10 +12,10 @@ export function Services() {
 
       <div className="grid auto-rows-fr gap-5 md:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
-          <article key={service.title} className="surface-card flex h-full flex-col p-8">
-            <h3 className="text-[28px] font-semibold leading-tight">{service.title}</h3>
-            <p className="mb-6 mt-5 text-lg leading-8 text-[#cfcfcf]">{service.description}</p>
-            <p className="mt-auto border-t border-[#262626] pt-5 text-base leading-7 text-[#999999]">
+          <article key={service.title} className="surface-card flex h-full flex-col p-6">
+            <h3 className="text-[23px] font-semibold leading-tight">{service.title}</h3>
+            <p className="mb-5 mt-4 text-base leading-7 text-[#cfcfcf]">{service.description}</p>
+            <p className="mt-auto border-t border-[#262626] pt-4 text-sm leading-6 text-[#999999]">
               {service.detail}
             </p>
           </article>
