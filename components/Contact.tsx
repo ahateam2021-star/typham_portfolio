@@ -1,83 +1,86 @@
-"use client";
+import Image from "next/image";
+import { services } from "@/data/site-content";
 
-import { FormEvent, useState } from "react";
+const contactServices = services.map((service) => service.title);
 
 export function Contact() {
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("sent");
-    event.currentTarget.reset();
-  }
-
   return (
     <section id="contact" className="section-shell">
-      <div className="grid gap-8 rounded-[24px] border border-[#262626] bg-[#141414] p-5 md:p-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <p className="eyebrow">Contact</p>
-          <h2 className="mt-4 text-2xl font-semibold leading-tight md:text-4xl">
-            Tell me what operation you want to improve.
-          </h2>
-          <p className="mt-5 text-sm leading-6 text-[#999999]">
-            This form is ready as a frontend contact experience. Backend delivery can be connected later with an email
-            service, CRM, or form endpoint.
-          </p>
-        </div>
+      <div className="surface-card overflow-hidden">
+        <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden border-b border-[#262626] bg-[#090909] p-6 lg:min-h-full lg:border-b-0 lg:border-r">
+            <div className="absolute inset-6 rounded-[28px] border border-[#1c1c1c]" />
+            <div className="relative z-10 aspect-square w-full max-w-[360px] overflow-hidden rounded-full border border-[#262626] bg-[#141414] shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+              <Image
+                src="/assets/portraits/about-me-poster.webp"
+                alt="Ty Pham portrait"
+                fill
+                sizes="(min-width: 1024px) 360px, 72vw"
+                className="object-cover object-center"
+                priority={false}
+              />
+            </div>
+          </div>
 
-        <form className="grid gap-4" onSubmit={handleSubmit}>
-          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
-            Name
-            <input
-              required
-              name="name"
-              className="rounded-[10px] border border-[#262626] bg-[#090909] px-4 py-3 text-white outline-none transition focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] invalid:[&:not(:placeholder-shown)]:border-red-500"
-              placeholder="Your name"
-            />
-          </label>
-          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
-            Email
-            <input
-              required
-              type="email"
-              name="email"
-              className="rounded-[10px] border border-[#262626] bg-[#090909] px-4 py-3 text-white outline-none transition focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] invalid:[&:not(:placeholder-shown)]:border-red-500"
-              placeholder="you@example.com"
-            />
-          </label>
-          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
-            Project type
-            <select
-              name="projectType"
-              className="rounded-[10px] border border-[#262626] bg-[#090909] px-4 py-3 text-white outline-none transition focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff]"
-              defaultValue="Automation workflow"
-            >
-              <option>Automation workflow</option>
-              <option>Internal operations system</option>
-              <option>Data processing pipeline</option>
-              <option>Internal dashboard</option>
-              <option>Ecommerce operations support</option>
-            </select>
-          </label>
-          <label className="grid gap-2 text-sm font-semibold text-[#cfcfcf]">
-            Message
-            <textarea
-              required
-              name="message"
-              rows={5}
-              className="resize-none rounded-[10px] border border-[#262626] bg-[#090909] px-4 py-3 text-white outline-none transition focus:border-[#0099ff] focus:ring-1 focus:ring-[#0099ff] invalid:[&:not(:placeholder-shown)]:border-red-500"
-              placeholder="Tell me what manual process, spreadsheet, order flow, or reporting problem you want to improve."
-            />
-          </label>
-          <button className="pill-primary w-fit" type="submit">
-            Send Request
-          </button>
-          {status === "sent" ? (
-            <p className="rounded-[10px] border border-[#22c55e]/40 bg-[#22c55e]/10 px-4 py-3 text-sm text-[#b9f6ca]">
-              Thanks. The frontend form is working. Connect a delivery service before launch.
+          <div className="p-5 md:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="eyebrow">Contact ID</p>
+                <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight md:text-[42px]">
+                  Work with me to clean up your daily operations.
+                </h2>
+              </div>
+              <span className="rounded-full border border-[#262626] px-4 py-2 text-xs font-semibold uppercase text-[#999999]">
+                Available
+              </span>
+            </div>
+
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#cfcfcf]">
+              If your business depends on spreadsheets, WordPress stores, manual order work, or repeated reporting
+              tasks, contact me and I can help turn that process into a clearer system.
             </p>
-          ) : null}
-        </form>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              <a
+                href="tel:+84942192416"
+                className="rounded-[16px] border border-[#262626] bg-[#090909] p-4 transition hover:border-[#0099ff]"
+              >
+                <span className="block text-xs font-semibold uppercase text-[#777777]">Phone</span>
+                <span className="mt-2 block text-lg font-semibold text-white">(+84) 942192416</span>
+              </a>
+              <a
+                href="mailto:thanhy0208@gmail.com?subject=Service%20inquiry%20from%20portfolio"
+                className="rounded-[16px] border border-[#262626] bg-[#090909] p-4 transition hover:border-[#0099ff]"
+              >
+                <span className="block text-xs font-semibold uppercase text-[#777777]">Gmail</span>
+                <span className="mt-2 block break-all text-lg font-semibold text-white">thanhy0208@gmail.com</span>
+              </a>
+            </div>
+
+            <div className="mt-7 border-t border-[#262626] pt-6">
+              <p className="text-xs font-semibold uppercase text-[#777777]">Services</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {contactServices.map((service) => (
+                  <span
+                    key={service}
+                    className="inline-flex items-center rounded-full border border-[#2b2b2b] bg-[#090909] px-4 py-2 text-sm font-semibold text-[#d8d8d8]"
+                  >
+                    {service}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a className="pill-primary" href="mailto:thanhy0208@gmail.com?subject=Service%20inquiry%20from%20portfolio">
+                Email Me
+              </a>
+              <a className="pill-secondary" href="tel:+84942192416">
+                Call Me
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
