@@ -31,7 +31,7 @@ export function Projects() {
                 <span>{project.date}</span>
               </div>
               <h3 className="mt-3 text-3xl font-semibold leading-tight">{project.title}</h3>
-              <p className="mt-4 text-[15px] leading-6 text-[#cfcfcf]">{project.description}</p>
+              <p className="mt-4 text-base leading-7 text-[#cfcfcf]">{project.description}</p>
             </div>
           </article>
         ))}

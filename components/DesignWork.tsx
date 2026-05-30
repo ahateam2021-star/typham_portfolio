@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { collections } from "@/data/site-content";
 import { SectionHeading } from "@/components/SectionHeading";
 import type { Collection } from "@/data/site-content";
@@ -9,6 +9,7 @@ import type { Collection } from "@/data/site-content";
 export function DesignWork() {
   const [activeCollection, setActiveCollection] = useState<Collection | null>(null);
   const [activePosterIndex, setActivePosterIndex] = useState(0);
+  const modalContentRef = useRef<HTMLDivElement>(null);
 
   const posters = activeCollection?.posters ?? [];
   const activePoster = posters[activePosterIndex];
@@ -55,11 +56,24 @@ export function DesignWork() {
       }
     };
 
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+
+      if (!(target instanceof Node) || modalContentRef.current?.contains(target)) {
+        return;
+      }
+
+      setActiveCollection(null);
+      setActivePosterIndex(0);
+    };
+
     document.body.style.overflow = "hidden";
+    document.addEventListener("pointerdown", handlePointerDown, true);
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("pointerdown", handlePointerDown, true);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [activeCollection, posters.length]);
@@ -95,7 +109,7 @@ export function DesignWork() {
             <div className="p-5">
               <p className="text-xs font-semibold uppercase text-[#999999]">{collection.date}</p>
               <h3 className="mt-3 text-2xl font-semibold leading-tight">{collection.title}</h3>
-              <p className="mt-3 text-sm leading-5 text-[#cfcfcf]">{collection.description}</p>
+              <p className="mt-3 text-base leading-7 text-[#cfcfcf]">{collection.description}</p>
               {collection.posters?.length ? (
                 <span className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
                   View posters
@@ -108,15 +122,14 @@ export function DesignWork() {
 
       {activeCollection && activePoster ? (
         <div
-          className="fixed inset-0 z-[100] grid place-items-center bg-black/82 px-4 py-6 backdrop-blur-xl"
+          className="fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-black/82 px-4 py-6 backdrop-blur-xl"
           role="dialog"
           aria-modal="true"
           aria-label={`${activeCollection.title} poster carousel`}
-          onClick={closeCollection}
         >
           <div
-            className="max-h-[calc(100vh-3rem)] w-full max-w-6xl overflow-hidden rounded-[24px] border border-[#262626] bg-[#101010] shadow-2xl shadow-black/60"
-            onClick={(event) => event.stopPropagation()}
+            ref={modalContentRef}
+            className="max-h-[calc(100vh-3rem)] w-full max-w-6xl cursor-default overflow-hidden rounded-[24px] border border-[#262626] bg-[#101010] shadow-2xl shadow-black/60"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#262626] px-5 py-4">
               <div>
@@ -170,11 +183,11 @@ export function DesignWork() {
                 <div>
                   <p className="eyebrow mb-4">Poster {String(activePosterIndex + 1).padStart(2, "0")}</p>
                   <h4 className="text-3xl font-semibold leading-tight">{activePoster.title}</h4>
-                  <p className="mt-4 text-base leading-7 text-[#cfcfcf]">{activePoster.description}</p>
+                  <p className="mt-4 text-lg leading-8 text-[#cfcfcf]">{activePoster.description}</p>
                 </div>
 
                 <div>
-                  <div className="mb-5 flex items-center justify-between text-sm font-semibold text-[#999999]">
+                  <div className="mb-5 flex items-center justify-between text-base font-semibold text-[#999999]">
                     <span>
                       {activePosterIndex + 1} of {posters.length}
                     </span>

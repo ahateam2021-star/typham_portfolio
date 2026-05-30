@@ -29,7 +29,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
   return (
     <div className="project-slider surface-card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#101010] px-5 py-4">
-        <p className="text-sm font-semibold text-white">{activeImage.alt}</p>
+        <p className="text-base font-semibold text-white">{activeImage.alt}</p>
         <p className="rounded-full border border-[#262626] px-3 py-1 text-xs font-semibold uppercase text-[#999999]">
           {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
         </p>
@@ -56,7 +56,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
               alt={image.alt}
               width={image.width}
               height={image.height}
-              sizes="(max-width: 1199px) 100vw, 1139px"
+              sizes="(max-width: 1540px) 100vw, 1492px"
               className="h-auto max-h-full w-auto max-w-full object-contain"
               priority={index === 0}
             />

@@ -77,9 +77,6 @@ export default async function WordPressProjectPage({ params }: PageProps) {
               <span className="text-[#444444]">/</span>
               <span className="text-white">{detail.title}</span>
             </div>
-            <a href={detail.sourceHref} target="_blank" rel="noreferrer" className="pill-primary">
-              View Original Detail
-            </a>
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[1.04fr_0.96fr] lg:items-stretch">
@@ -189,7 +186,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                 <p className="eyebrow mb-4">Homepage showcase</p>
                 <h2 className="section-title">Separated homepage sections.</h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#999999]">
+              <p className="max-w-sm text-base leading-7 text-[#999999]">
                 Each capture is kept in its own frame so the homepage structure stays easy to scan.
               </p>
             </div>
@@ -225,7 +222,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                 <p className="eyebrow mb-4">Full page capture</p>
                 <h2 className="section-title">Website page detail.</h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#999999]">
+              <p className="max-w-sm text-base leading-7 text-[#999999]">
                 Long screenshots are presented as browser captures to make the page flow clearer.
               </p>
             </div>

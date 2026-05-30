@@ -5,7 +5,7 @@ import { navItems } from "@/data/site-content";
 export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-[#090909]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1199px] items-center justify-between px-5 md:px-[30px]">
+      <div className="mx-auto flex h-16 max-w-[1540px] items-center justify-between px-5 md:px-6">
         <Link href="/" className="flex items-center gap-3" aria-label="Typhm home">
           <span className="grid size-9 place-items-center rounded-full bg-white">
             <Image

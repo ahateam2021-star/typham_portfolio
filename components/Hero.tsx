@@ -28,12 +28,12 @@ export function Hero() {
             {stats.map((stat) => (
               <div key={stat.label} className="surface-card p-5">
                 <p className="text-3xl font-semibold">{stat.value}</p>
-                <p className="mt-2 text-sm leading-5 text-[#999999]">{stat.label}</p>
+                <p className="mt-2 text-base leading-6 text-[#999999]">{stat.label}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex items-center gap-4 text-sm text-[#999999]">
+          <div className="mt-8 flex items-center gap-4 text-base leading-6 text-[#999999]">
             <Image
               src="/assets/portraits/me-thumb.png"
               alt="Typhm avatar"

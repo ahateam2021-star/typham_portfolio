@@ -51,7 +51,7 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
                 <span>{project.date}</span>
               </div>
               <h3 className="mt-3 text-2xl font-semibold leading-tight">{project.title}</h3>
-              <p className="mt-3 text-sm leading-5 text-[#cfcfcf]">{project.description}</p>
+              <p className="mt-3 text-base leading-7 text-[#cfcfcf]">{project.description}</p>
             </div>
           </Link>
         ))}
