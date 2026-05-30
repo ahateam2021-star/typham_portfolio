@@ -125,93 +125,93 @@ export const webProjects: Project[] = [
 export const wordpressProjects: Project[] = [
   {
     title: "Controses",
-    date: "Jan 21, 2025",
-    category: "Floral ecommerce",
+    date: "Sep 20, 2023",
+    category: "Online bookstore",
     image: "/assets/projects/controses.jpg",
     href: "/wordpress-websites/controses",
     description:
-      "A polished online store concept for floral products, built around soft visuals, clear browsing paths, and product-focused presentation.",
+      "A minimalist online bookstore with a clean layout, prominent homepage book slider, quick-view browsing sections, and a neutral visual system that keeps book covers in focus.",
   },
   {
     title: "AHAGroup Agency",
-    date: "Jan 17, 2025",
+    date: "Mar 10, 2024",
     category: "Agency website",
     image: "/assets/projects/ahagroup.webp",
     href: "/wordpress-websites/ahagroup-agency",
     description:
-      "A refined agency website using modular sections, high contrast, and sharp typography to present services clearly.",
+      "A refined agency website with a monochromatic palette, bold accent color, sharp typography, sleek transitions, and modular sections that balance professionalism with creativity.",
   },
   {
     title: "Feetlux",
-    date: "Jan 17, 2025",
-    category: "Footwear ecommerce",
+    date: "Sep 9, 2024",
+    category: "eBook store",
     image: "/assets/projects/feetlux.webp",
     href: "/wordpress-websites/feetlux",
     description:
-      "A footwear storefront with product-led layouts, strong visual merchandising, and a clear path from browsing to purchase.",
+      "A vibrant eBook storefront using calming green accents, bold typography, nature-inspired hero imagery, and clear calls to action for browsing digital books.",
   },
   {
     title: "NaturalGiftsCo",
-    date: "Jan 17, 2025",
+    date: "Dec 10, 2024",
     category: "Natural products",
     image: "/assets/projects/natural-gifts.webp",
     href: "/wordpress-websites/naturalgiftsco",
     description:
-      "A calm product catalog using natural visual cues, organized navigation, and a simple structure for online shopping.",
+      "A clean ecommerce experience with earthy tones, high-quality product imagery, intuitive navigation, and separated homepage sections for sliders, categories, and full-page browsing.",
   },
   {
     title: "CraftAura",
-    date: "Jan 16, 2025",
+    date: "Jan 7, 2025",
     category: "Bags and luggage",
     image: "/assets/projects/craftaura.webp",
     href: "/wordpress-websites/craftaura",
     description:
-      "A polished store for bags and travel goods with a premium visual system and straightforward product discovery.",
+      "A premium bags and luggage storefront with minimalist structure, rich textures, bold red hero visuals, and smooth navigation for product discovery.",
   },
   {
     title: "TimeLessCrafts",
-    date: "Jan 16, 2025",
-    category: "Handmade store",
+    date: "Jan 10, 2025",
+    category: "Lighting ecommerce",
     image: "/assets/projects/timelesscrafts.webp",
     href: "/wordpress-websites/timelesscrafts",
     description:
-      "A warm ecommerce experience for handmade products, combining soft visual tone with clean product presentation.",
+      "An elegant lighting storefront with warm earthy tones, classic typography, refined product imagery, and a polished shopping flow for handmade, vintage-inspired pieces.",
   },
   {
     title: "ShoeJS US",
-    date: "Jan 16, 2025",
-    category: "Sports footwear",
+    date: "May 10, 2024",
+    category: "Sports apparel ecommerce",
     image: "/assets/projects/shoejs-us.webp",
     href: "/wordpress-websites/shoejs-us",
     description:
-      "A sports-focused footwear store with bold product visuals, category-driven browsing, and a performance retail feel.",
+      "A sleek sports apparel storefront with bold typography, vibrant product imagery, minimalist structure, and smooth navigation for jersey-focused shopping.",
   },
   {
     title: "Gear4FanSports",
-    date: "Jan 16, 2025",
+    date: "Jul 29, 2024",
     category: "Sports merch ecommerce",
     image: "/assets/projects/gear4fansports.webp",
     href: "/wordpress-websites/gear4fansport",
     description:
-      "A fan gear ecommerce concept designed around team merchandise, collection browsing, and strong storefront energy.",
+      "A dynamic sports merchandise storefront with vibrant product accents, clear apparel categories, high-quality imagery, and smooth shopping paths for fan gear.",
   },
   {
     title: "Printsyfy",
-    date: "Jan 16, 2025",
+    date: "Jan 3, 2025",
     category: "Camping ecommerce",
     image: "/assets/projects/printsyfy.webp",
     href: "/wordpress-websites/printsyfy",
     description:
-      "A WordPress ecommerce site for outdoor gear, built around strong product visuals, clear category paths, and a practical shopping flow.",
+      "A clean camping ecommerce site with neutral tones, high-quality outdoor product visuals, and clear categories for backpacks, accessories, clothing, footwear, and sleeping gear.",
   },
   {
-    title: "FashionMarshall",
-    date: "Feb 22, 2024",
+    title: "Fashion Marshall",
+    date: "Nov 6, 2023",
     category: "Sneaker ecommerce",
     image: "/assets/projects/fashion-marshall.jpg",
     href: "/wordpress-websites/fashion-marshall",
     description:
-      "A bold sneaker storefront with product-first composition, visual energy, and a layout made for browsing footwear collections.",
+      "A dynamic sneaker storefront with a visually rich interface, bold product imagery, and an energetic layout for browsing the latest footwear collections.",
   },
 ];
 

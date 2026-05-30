@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ProjectImageSlider } from "@/components/ProjectImageSlider";
 import { wordpressProjects } from "@/data/site-content";
 import { getWordPressProjectDetail, wordpressProjectDetails } from "@/data/wordpress-details";
 
@@ -44,7 +45,13 @@ export default async function WordPressProjectPage({ params }: PageProps) {
   }
 
   const project = wordpressProjects.find((item) => item.title === detail.title);
-  const heroImage = detail.galleryImages[0] ?? detail.screenshots[0];
+  const useSliderShowcase = Boolean(detail.showcaseTitle);
+  const useSectionShowcase = Boolean(detail.showcaseSections?.length);
+  const heroImage = useSliderShowcase || useSectionShowcase ? undefined : detail.galleryImages[0] ?? detail.screenshots[0];
+  const projectDescription =
+    detail.description ??
+    project?.description ??
+    "A WordPress website project recreated from the original portfolio detail page with local imagery and project context.";
 
   return (
     <>
@@ -66,10 +73,10 @@ export default async function WordPressProjectPage({ params }: PageProps) {
               <h1 className="section-title">{detail.title}</h1>
             </div>
             <div className="grid gap-5">
-              <p className="body-lead">
-                {project?.description ??
-                  "A WordPress website project recreated from the original portfolio detail page with local imagery and project context."}
-              </p>
+              <div>
+                <h2 className="mb-3 text-2xl font-semibold leading-tight">{detail.title} Project</h2>
+                <p className="body-lead">{projectDescription}</p>
+              </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="surface-card p-5">
                   <p className="text-xs font-semibold uppercase text-[#999999]">Created Date</p>
@@ -80,6 +87,22 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                   <p className="mt-2 text-xl font-semibold">{project?.category ?? "WordPress website"}</p>
                 </div>
               </div>
+              {detail.tools?.length || detail.theme ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {detail.tools?.length ? (
+                    <div className="surface-card p-5">
+                      <p className="text-xs font-semibold uppercase text-[#999999]">Tools</p>
+                      <p className="mt-2 text-lg font-semibold">{detail.tools.join(", ")}</p>
+                    </div>
+                  ) : null}
+                  {detail.theme ? (
+                    <div className="surface-card p-5">
+                      <p className="text-xs font-semibold uppercase text-[#999999]">Theme</p>
+                      <p className="mt-2 text-lg font-semibold">{detail.theme}</p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </div>
 
@@ -97,7 +120,18 @@ export default async function WordPressProjectPage({ params }: PageProps) {
           ) : null}
         </section>
 
-        {detail.galleryImages.length > 1 ? (
+        {useSliderShowcase && detail.galleryImages.length ? (
+          <section className="section-shell pt-0">
+            <div className="mb-6">
+              <p className="eyebrow mb-4">Homepage showcase</p>
+              <h2 className="text-2xl font-semibold leading-tight">{detail.showcaseTitle}</h2>
+            </div>
+
+            <ProjectImageSlider images={detail.galleryImages} />
+          </section>
+        ) : null}
+
+        {!useSliderShowcase && detail.galleryImages.length > 1 ? (
           <section className="section-shell pt-0">
             <div className="mb-8">
               <p className="eyebrow mb-4">Visual system</p>
@@ -115,6 +149,34 @@ export default async function WordPressProjectPage({ params }: PageProps) {
                     className="h-full w-full object-cover"
                   />
                 </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {detail.showcaseSections?.length ? (
+          <section className="section-shell pt-0">
+            <div className="mb-8">
+              <p className="eyebrow mb-4">Homepage showcase</p>
+              <h2 className="section-title">Separated homepage sections.</h2>
+            </div>
+
+            <div className="grid gap-10">
+              {detail.showcaseSections.map((section) => (
+                <article key={section.title} className="grid gap-4">
+                  <h3 className="border-l-4 border-[#0099ff] pl-4 text-xl font-semibold leading-tight">
+                    {section.title}
+                  </h3>
+                  <div className="surface-card overflow-hidden">
+                    <Image
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      width={section.image.width}
+                      height={section.image.height}
+                      className="h-auto w-full"
+                    />
+                  </div>
+                </article>
               ))}
             </div>
           </section>

@@ -207,6 +207,11 @@ textarea {
   transform: scale(1.045);
 }
 
+.project-slider:hover img {
+  filter: none;
+  transform: none;
+}
+
 .spotlight-card {
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.38), transparent 10rem),
