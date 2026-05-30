@@ -279,20 +279,186 @@ export const collections: Collection[] = [
     image: "/assets/collections/numerical.jpg",
     description:
       "A poster collection that combines team spirit, athlete movement, and stylized numbers.",
+    posters: [
+      {
+        title: "Philadelphia Eagles Number One",
+        image: "/assets/collections/athletic-numerical/eagles.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A clean NFL poster built around a translucent number one, layered Eagles athletes, and a soft stadium texture for depth.",
+      },
+      {
+        title: "Boston Bruins Number Two",
+        image: "/assets/collections/athletic-numerical/bruins.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A hockey composition with Bruins black and gold, stacked player movement, and a large numeral anchor behind the roster group.",
+      },
+      {
+        title: "Cleveland Cavaliers Number Three",
+        image: "/assets/collections/athletic-numerical/cavaliers.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A basketball poster using Cavaliers wine tones, three-player motion, and a bold numeric base to create a strong team showcase.",
+      },
+      {
+        title: "Texas Rangers Number Four",
+        image: "/assets/collections/athletic-numerical/rangers.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A baseball layout with Rangers blue accents, multiple player cutouts, and a wide number four shape filled with cloud texture.",
+      },
+      {
+        title: "NCAA Number Five",
+        image: "/assets/collections/athletic-numerical/ncaa.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A collegiate multi-sport poster combining baseball, football, and basketball athletes around a large red number five centerpiece.",
+      },
+    ],
   },
   {
-    title: "Sporting Legends",
+    title: "Sporting Legends: A Tribute in Squares",
     date: "Dec 4-6, 2023",
     image: "/assets/collections/square-concept.jpg",
     description:
       "A square-based sports concept with iconic athletes, bold spacing, and clean editorial composition.",
+    posters: [
+      {
+        title: "Milwaukee Brewers Square Tribute",
+        image: "/assets/collections/sporting-legends/brewers.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A baseball poster using Milwaukee blue and gold, repeated script lettering, and a cheese-square motif to frame layered Brewers player cutouts.",
+      },
+      {
+        title: "Toronto Maple Leafs Ice Block",
+        image: "/assets/collections/sporting-legends/maple-leafs.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A hockey poster built around an icy square block, frosted texture, and vertical Maple Leafs typography to create a cold, high-energy composition.",
+      },
+      {
+        title: "Tampa Bay Buccaneers Fire Square",
+        image: "/assets/collections/sporting-legends/buccaneers.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A football poster using gray smoke, red vertical structure, flame accents, and square framing to give the quarterback artwork a cinematic finish.",
+      },
+    ],
   },
   {
-    title: "Cubed Horizons",
+    title: "Cubed Horizons: A Landpieces Collection",
     date: "Aug-Oct 2022",
     image: "/assets/collections/cubed-horizons.jpg",
     description:
       "A landscape collection presented as cubic dioramas, mixing real places with playful surreal scenes.",
+    posters: [
+      {
+        title: "Landpieces 01: Ha Long Bay",
+        image: "/assets/collections/cubed-horizons/ha-long-bay.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A floating cube diorama of Ha Long Bay, blending limestone cliffs, green water, boats, and an underwater side view into one compact landscape.",
+      },
+      {
+        title: "Landpieces 02: Hoan Kiem Lake",
+        image: "/assets/collections/cubed-horizons/hoan-kiem-lake.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A dreamlike Hoan Kiem Lake scene with the tower lit at the center, reflected water, birds, and turtles visible through the cube walls.",
+      },
+      {
+        title: "Landpieces 03: Ocean",
+        image: "/assets/collections/cubed-horizons/ocean.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A compact ocean island with turquoise water, fish-filled sides, a small sailboat, and a quiet mountain rising from the cube surface.",
+      },
+      {
+        title: "Landpieces 04: Desert",
+        image: "/assets/collections/cubed-horizons/desert.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A warm desert block with layered sand, camels, dry branches, rock towers, and a bird overhead for a cinematic arid-world study.",
+      },
+      {
+        title: "Landpieces 05: Rome",
+        image: "/assets/collections/cubed-horizons/rome.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A Roman cube featuring the Colosseum, stone paths, earth-cut sides, glowing windows, and birds to frame the ancient landmark.",
+      },
+      {
+        title: "Landpieces 06: Moon",
+        image: "/assets/collections/cubed-horizons/moon.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A lunar landscape block with cratered rock, satellites, a lander, and an astronaut, turning the moon surface into a miniature stage.",
+      },
+      {
+        title: "Landpieces 07: Cursed Tree",
+        image: "/assets/collections/cubed-horizons/cursed-tree.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A dry cursed-tree diorama with cracked ground, skeletal remains, an owl, and muted sand tones for a stark survival mood.",
+      },
+      {
+        title: "Landpieces 08: Frozen Lake",
+        image: "/assets/collections/cubed-horizons/frozen-lake.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A frozen lake cube with icy mountain walls, a red cabin, deep blue shadows, and a carved block edge that emphasizes the cold depth.",
+      },
+      {
+        title: "Landpieces 09: Hakone Shrine",
+        image: "/assets/collections/cubed-horizons/hakone-shrine.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A calm shrine scene with torii gates standing over reflective water, pink atmosphere, birds, and stone textures inside the cube.",
+      },
+      {
+        title: "Landpieces 10: Halloween",
+        image: "/assets/collections/cubed-horizons/halloween.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A Halloween cube with twisted trees, glowing pumpkins, a central grave marker, and warm orange light over dark soil textures.",
+      },
+      {
+        title: "Landpieces 11: Farm",
+        image: "/assets/collections/cubed-horizons/farm.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A farm landscape block with golden grass, hay bales, a red barn, a windmill, and a cow placed in a quiet rural composition.",
+      },
+      {
+        title: "Landpieces 12: UFO Farm",
+        image: "/assets/collections/cubed-horizons/ufo-farm.webp",
+        width: 1000,
+        height: 1250,
+        description:
+          "A surreal farm cube where a UFO beam lifts objects above an abandoned house, mixing rural textures with a playful sci-fi twist.",
+      },
+    ],
   },
 ];
 
