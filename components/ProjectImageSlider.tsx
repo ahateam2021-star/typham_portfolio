@@ -28,8 +28,14 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
 
   return (
     <div className="project-slider surface-card overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#101010] px-5 py-4">
+        <p className="text-sm font-semibold text-white">{activeImage.alt}</p>
+        <p className="rounded-full border border-[#262626] px-3 py-1 text-xs font-semibold uppercase text-[#999999]">
+          {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+        </p>
+      </div>
       <div
-        className="relative grid place-items-center bg-[#1c1c1c]"
+        className="relative grid place-items-center bg-[#0f0f0f]"
         style={{
           aspectRatio: `${frameAspectRatio}`,
           maxHeight: "760px",
@@ -42,7 +48,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
             className={`absolute inset-0 flex items-center justify-center p-0 transition duration-700 ease-out ${
               index === activeIndex
                 ? "translate-x-0 scale-100 opacity-100"
-                : "pointer-events-none translate-x-4 scale-[0.985] opacity-0"
+                : "pointer-events-none translate-x-6 scale-[0.985] opacity-0"
             }`}
           >
             <Image
@@ -63,7 +69,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
               type="button"
               aria-label="Show previous slide"
               onClick={showPrevious}
-              className="absolute left-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/45 text-3xl leading-none text-white backdrop-blur transition hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+              className="absolute left-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
             >
               <span aria-hidden="true">‹</span>
             </button>
@@ -71,7 +77,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
               type="button"
               aria-label="Show next slide"
               onClick={showNext}
-              className="absolute right-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/45 text-3xl leading-none text-white backdrop-blur transition hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+              className="absolute right-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
             >
               <span aria-hidden="true">›</span>
             </button>
@@ -80,7 +86,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
       </div>
 
       {images.length > 1 ? (
-        <div className="flex items-center justify-center gap-2 border-t border-[#262626] bg-[#141414] px-5 py-4">
+        <div className="flex items-center justify-center gap-2 border-t border-[#262626] bg-[#101010] px-5 py-4">
           {images.map((image, index) => (
             <button
               key={image.src}
