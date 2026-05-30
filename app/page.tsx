@@ -1,4 +1,3 @@
-import { AutomationWorkflow } from "@/components/AutomationWorkflow";
 import { Contact } from "@/components/Contact";
 import { DesignWork } from "@/components/DesignWork";
 import { Footer } from "@/components/Footer";
@@ -20,7 +19,6 @@ export default function Home() {
         <Projects />
         <WordPressWebsites />
         <DesignWork />
-        <AutomationWorkflow />
         <Contact />
       </main>
       <Footer />

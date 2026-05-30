@@ -18,6 +18,15 @@ export type Collection = {
   date: string;
   image: string;
   description: string;
+  posters?: CollectionPoster[];
+};
+
+export type CollectionPoster = {
+  title: string;
+  image: string;
+  description: string;
+  height: number;
+  width: number;
 };
 
 export type AutomationStep = {
@@ -31,7 +40,6 @@ export const navItems = [
   { label: "Services", href: "/#services" },
   { label: "Systems", href: "/#projects" },
   { label: "Websites", href: "/wordpress-websites" },
-  { label: "Workflow", href: "/#automation" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -222,6 +230,48 @@ export const collections: Collection[] = [
     image: "/assets/collections/torn-paper.jpg",
     description:
       "A sports poster series using torn-paper framing to create energy, motion, and strong athlete focus.",
+    posters: [
+      {
+        title: "Edmonton Oilers Torn Ice",
+        image: "/assets/collections/ripped-roster/oilers.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "An NHL poster built around sharp orange tear marks, arena texture, and a forward-driving athlete cutout for a high-impact game-day feel.",
+      },
+      {
+        title: "Golden State Warriors Thirty",
+        image: "/assets/collections/ripped-roster/warriors.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A bold basketball composition using Warriors yellow and blue, oversized numbering, scratched texture, and vertical player typography.",
+      },
+      {
+        title: "Purdue Court Motion",
+        image: "/assets/collections/ripped-roster/purdue.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A college basketball poster with court-diagram overlays, black-and-gold torn-paper layers, and an action pose centered on speed.",
+      },
+      {
+        title: "Kansas City Chiefs Red Line",
+        image: "/assets/collections/ripped-roster/chiefs.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A football poster using deep red energy, torn white negative space, and flame-like accents to frame a quarterback-focused layout.",
+      },
+      {
+        title: "New York Yankees Blue Break",
+        image: "/assets/collections/ripped-roster/yankees.webp",
+        width: 1000,
+        height: 1414,
+        description:
+          "A baseball poster with a saturated Yankees blue field, ripped edge details, bat and ball elements, and a clean editorial athlete crop.",
+      },
+    ],
   },
   {
     title: "Athletic Numerical Showcase",
