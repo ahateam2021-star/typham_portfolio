@@ -122,7 +122,7 @@ export function DesignWork() {
 
       {activeCollection && activePoster ? (
         <div
-          className="fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-black/82 px-4 py-6 backdrop-blur-xl"
+          className="fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-black/86 px-4 py-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${activeCollection.title} poster carousel`}
@@ -162,7 +162,7 @@ export function DesignWork() {
                     <button
                       type="button"
                       onClick={showPreviousPoster}
-                      className="absolute left-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/60 text-3xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+                      className="absolute left-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/72 text-3xl leading-none text-white transition hover:border-[#0099ff] hover:bg-black/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
                       aria-label="Show previous poster"
                     >
                       ‹
@@ -170,7 +170,7 @@ export function DesignWork() {
                     <button
                       type="button"
                       onClick={showNextPoster}
-                      className="absolute right-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/60 text-3xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+                      className="absolute right-4 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/72 text-3xl leading-none text-white transition hover:border-[#0099ff] hover:bg-black/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
                       aria-label="Show next poster"
                     >
                       ›

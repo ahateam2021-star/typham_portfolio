@@ -4,7 +4,7 @@ export function Process() {
   return (
     <section className="section-shell pt-0">
       <div className="spotlight-card overflow-hidden p-7 md:p-10">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div>
             <p className="text-sm font-semibold uppercase text-white/80">Process</p>
             <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-none md:text-6xl">
@@ -13,7 +13,7 @@ export function Process() {
           </div>
           <div className="grid gap-3">
             {processSteps.map((step, index) => (
-              <article key={step.title} className="rounded-[20px] bg-black/24 p-5 backdrop-blur">
+              <article key={step.title} className="rounded-[16px] border border-white/10 bg-black/24 p-5">
                 <div className="flex items-center gap-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-sm font-semibold text-black">
                     {index + 1}

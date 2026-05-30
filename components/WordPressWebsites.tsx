@@ -26,7 +26,7 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
         </div>
       ) : null}
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid auto-rows-fr gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visibleProjects.map((project, index) => (
           <Link
             key={project.title}
@@ -40,11 +40,11 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
                 alt={`${project.title} WordPress website preview`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                className="object-cover"
                 priority={index < 2}
               />
             </div>
-            <div className="p-5">
+            <div className="p-6">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase text-[#999999]">
                 <span>{project.category}</span>
                 <span className="text-[#262626]">/</span>
