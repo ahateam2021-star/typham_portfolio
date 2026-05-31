@@ -21,6 +21,7 @@ export function DesignWork() {
   const [activeCollection, setActiveCollection] = useState<Collection | null>(null);
   const [activePosterIndex, setActivePosterIndex] = useState(0);
   const modalContentRef = useRef<HTMLDivElement>(null);
+  const posterFrameRef = useRef<HTMLDivElement>(null);
 
   const posters = activeCollection?.posters ?? [];
   const activePoster = posters[activePosterIndex];
@@ -88,6 +89,24 @@ export function DesignWork() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [activeCollection, posters.length]);
+
+  useEffect(() => {
+    if (!activeCollection || !activePoster) {
+      return;
+    }
+
+    const animationFrame = window.requestAnimationFrame(() => {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+      modalContentRef.current?.focus({ preventScroll: true });
+      posterFrameRef.current?.scrollIntoView({
+        block: isMobile ? "start" : "center",
+        inline: "nearest",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [activeCollection, activePoster]);
 
   return (
     <section className="section-shell">
@@ -191,13 +210,14 @@ export function DesignWork() {
 
       {activeCollection && activePoster ? (
         <div
-          className="fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-black/86 px-4 py-6"
+          className="fixed inset-0 z-[100] grid cursor-pointer items-start justify-items-center bg-black/86 px-4 pb-6 pt-3 md:place-items-center md:py-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${activeCollection.title} poster carousel`}
         >
           <div
             ref={modalContentRef}
+            tabIndex={-1}
             className="max-h-[calc(100vh-3rem)] w-full max-w-6xl cursor-default overflow-hidden rounded-[24px] border border-[#262626] bg-[#101010] shadow-2xl shadow-black/60"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#262626] px-5 py-4">
@@ -216,7 +236,7 @@ export function DesignWork() {
             </div>
 
             <div className="grid max-h-[calc(100vh-8rem)] gap-0 overflow-y-auto lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,0.48fr)]">
-              <div className="relative grid min-h-[480px] place-items-center bg-[#080808] p-4 sm:p-6">
+              <div ref={posterFrameRef} className="relative grid min-h-[480px] place-items-center bg-[#080808] p-4 sm:p-6">
                 <Image
                   src={activePoster.image}
                   alt={`${activePoster.title} poster`}

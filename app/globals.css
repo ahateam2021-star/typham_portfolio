@@ -59,8 +59,6 @@ textarea {
   margin: 0 auto;
   max-width: 1240px;
   padding: 68px 28px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 780px;
 }
 
 .eyebrow {

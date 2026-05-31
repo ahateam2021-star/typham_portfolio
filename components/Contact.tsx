@@ -1,7 +1,4 @@
 import Image from "next/image";
-import { services } from "@/data/site-content";
-
-const contactServices = services.map((service) => service.title);
 
 export function Contact() {
   return (
@@ -55,20 +52,6 @@ export function Contact() {
                 <span className="block text-xs font-semibold uppercase text-[#777777]">Gmail</span>
                 <span className="mt-2 block break-all text-lg font-semibold text-white">thanhy0208@gmail.com</span>
               </a>
-            </div>
-
-            <div className="mt-7 border-t border-[#262626] pt-6">
-              <p className="text-xs font-semibold uppercase text-[#777777]">Services</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {contactServices.map((service) => (
-                  <span
-                    key={service}
-                    className="inline-flex items-center rounded-full border border-[#2b2b2b] bg-[#090909] px-4 py-2 text-sm font-semibold text-[#d8d8d8]"
-                  >
-                    {service}
-                  </span>
-                ))}
-              </div>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
