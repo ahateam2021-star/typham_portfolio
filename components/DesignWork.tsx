@@ -6,6 +6,17 @@ import { collections } from "@/data/site-content";
 import { SectionHeading } from "@/components/SectionHeading";
 import type { Collection } from "@/data/site-content";
 
+const collectionLayouts = [
+  "md:col-span-6 lg:col-span-7 lg:row-span-2",
+  "md:col-span-3 lg:col-span-5",
+  "md:col-span-3 lg:col-span-5",
+  "md:col-span-6 lg:col-span-12",
+];
+
+function getCollectionLayout(index: number) {
+  return collectionLayouts[index] ?? "md:col-span-3 lg:col-span-4";
+}
+
 export function DesignWork() {
   const [activeCollection, setActiveCollection] = useState<Collection | null>(null);
   const [activePosterIndex, setActivePosterIndex] = useState(0);
@@ -86,38 +97,96 @@ export function DesignWork() {
         description="Creative work stays as supporting proof: campaign visuals, poster systems, and web assets that can support ecommerce and internal-tool launches."
       />
 
-      <div className="grid gap-5 lg:grid-cols-4">
-        {collections.map((collection, index) => (
-          <button
-            key={collection.title}
-            type="button"
-            onClick={() => openCollection(collection)}
-            className={`surface-card overflow-hidden text-left ${
-              index === 0 ? "lg:col-span-2" : ""
-            } ${collection.posters?.length ? "cursor-pointer" : "cursor-default"}`}
-            aria-haspopup={collection.posters?.length ? "dialog" : undefined}
-          >
-            <div className="relative aspect-[16/9] overflow-hidden bg-[#1c1c1c]">
-              <Image
-                src={collection.image}
-                alt={`${collection.title} design collection`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 25vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="p-5">
-              <p className="text-xs font-semibold uppercase text-[#999999]">{collection.date}</p>
-              <h3 className="mt-3 text-xl font-semibold leading-tight">{collection.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-[#cfcfcf]">{collection.description}</p>
-              {collection.posters?.length ? (
-                <span className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
-                  View posters
-                </span>
-              ) : null}
-            </div>
-          </button>
-        ))}
+      <div className="grid gap-5 md:grid-cols-6 lg:auto-rows-[250px] lg:grid-cols-12">
+        {collections.map((collection, index) => {
+          const isFeature = index === 0;
+          const isWide = index === 3;
+          const canOpen = Boolean(collection.posters?.length);
+
+          if (isFeature) {
+            return (
+              <button
+                key={collection.title}
+                type="button"
+                onClick={() => openCollection(collection)}
+                className={`surface-card group relative flex min-h-[520px] w-full overflow-hidden text-left focus:outline-none focus-visible:border-[#0099ff] focus-visible:ring-2 focus-visible:ring-[#0099ff]/45 ${getCollectionLayout(index)} ${
+                  canOpen ? "cursor-pointer" : "cursor-default"
+                }`}
+                aria-haspopup={canOpen ? "dialog" : undefined}
+              >
+                <Image
+                  src={collection.image}
+                  alt={`${collection.title} design collection`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 58vw"
+                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#090909]/76 via-[#090909]/18 to-transparent" />
+                <div className="relative z-10 mt-auto max-w-2xl p-5 sm:p-7">
+                  <p className="text-xs font-semibold uppercase text-[#cfcfcf]">{collection.date}</p>
+                  <h3 className="mt-3 max-w-[13ch] text-4xl font-semibold leading-none sm:text-5xl">
+                    {collection.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-6 text-[#e5e5e5] sm:text-base">{collection.description}</p>
+                  {canOpen ? (
+                    <span className="mt-6 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black">
+                      View posters
+                    </span>
+                  ) : null}
+                </div>
+              </button>
+            );
+          }
+
+          return (
+            <button
+              key={collection.title}
+              type="button"
+              onClick={() => openCollection(collection)}
+              className={`surface-card group grid w-full overflow-hidden text-left focus:outline-none focus-visible:border-[#0099ff] focus-visible:ring-2 focus-visible:ring-[#0099ff]/45 ${
+                isWide ? "lg:grid-cols-[0.9fr_1.1fr]" : "lg:min-h-0 lg:grid-cols-[0.92fr_1.08fr]"
+              } ${canOpen ? "cursor-pointer" : "cursor-default"} ${getCollectionLayout(index)}`}
+              aria-haspopup={canOpen ? "dialog" : undefined}
+            >
+              <div
+                className={`relative overflow-hidden bg-[#1c1c1c] ${
+                  isWide ? "min-h-[260px]" : "min-h-[220px] lg:min-h-0"
+                }`}
+              >
+                <Image
+                  src={collection.image}
+                  alt={`${collection.title} design collection`}
+                  fill
+                  sizes={
+                    isWide
+                      ? "(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 45vw"
+                      : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 22vw"
+                  }
+                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-5 sm:p-6">
+                <p className="text-xs font-semibold uppercase text-[#999999]">{collection.date}</p>
+                <h3 className={`${isWide ? "max-w-[18ch] text-3xl" : "text-xl"} mt-3 font-semibold leading-tight`}>
+                  {collection.title}
+                </h3>
+                <p
+                  className={`mt-3 overflow-hidden text-sm leading-6 text-[#cfcfcf] [display:-webkit-box] [-webkit-box-orient:vertical] ${
+                    isWide ? "max-w-2xl [-webkit-line-clamp:3]" : "[-webkit-line-clamp:2]"
+                  }`}
+                >
+                  {collection.description}
+                </p>
+                {canOpen ? (
+                  <span className="mt-4 inline-flex w-fit rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">
+                    View posters
+                  </span>
+                ) : null}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {activeCollection && activePoster ? (
