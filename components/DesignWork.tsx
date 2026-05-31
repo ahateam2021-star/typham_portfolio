@@ -236,15 +236,30 @@ export function DesignWork() {
             </div>
 
             <div className="grid max-h-[calc(100vh-8rem)] gap-0 overflow-y-auto lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,0.48fr)]">
-              <div ref={posterFrameRef} className="relative grid min-h-[480px] place-items-center bg-[#080808] p-4 sm:p-6">
-                <Image
-                  src={activePoster.image}
-                  alt={`${activePoster.title} poster`}
-                  width={activePoster.width}
-                  height={activePoster.height}
-                  className="h-auto max-h-[72vh] w-auto max-w-full rounded-[14px] object-contain shadow-2xl shadow-black/50"
-                  priority
-                />
+              <div
+                ref={posterFrameRef}
+                className="relative grid h-[calc(100vh-12rem)] min-h-[420px] max-h-[720px] place-items-center bg-[#080808] p-4 sm:p-6"
+              >
+                {posters.map((poster, index) => (
+                  <div
+                    key={poster.title}
+                    aria-hidden={index === activePosterIndex ? undefined : true}
+                    className={`absolute inset-0 flex items-center justify-center p-4 transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 ${
+                      index === activePosterIndex
+                        ? "translate-y-0 scale-100 blur-0 opacity-100"
+                        : "pointer-events-none translate-y-5 scale-[0.985] blur-md opacity-0"
+                    }`}
+                  >
+                    <Image
+                      src={poster.image}
+                      alt={`${poster.title} poster`}
+                      width={poster.width}
+                      height={poster.height}
+                      className="h-auto max-h-full w-auto max-w-full rounded-[14px] object-contain shadow-2xl shadow-black/50"
+                      priority={index === 0}
+                    />
+                  </div>
+                ))}
 
                 {posters.length > 1 ? (
                   <>

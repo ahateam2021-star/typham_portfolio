@@ -45,10 +45,10 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
           <div
             key={image.src}
             aria-hidden={index === activeIndex ? undefined : true}
-            className={`absolute inset-0 flex items-center justify-center p-0 transition duration-700 ease-out ${
+            className={`absolute inset-0 flex items-center justify-center p-0 transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               index === activeIndex
-                ? "translate-x-0 scale-100 opacity-100"
-                : "pointer-events-none translate-x-6 scale-[0.985] opacity-0"
+                ? "translate-x-0 scale-100 blur-0 opacity-100"
+                : "pointer-events-none translate-x-6 scale-[0.985] blur-md opacity-0"
             }`}
           >
             <Image

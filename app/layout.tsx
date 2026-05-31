@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ScrollEffects } from "@/components/ScrollEffects";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <ScrollEffects />
       </body>
     </html>
   );
