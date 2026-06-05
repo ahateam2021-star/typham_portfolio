@@ -36,11 +36,100 @@ export type AutomationStep = {
   description: string;
 };
 
+export type OperationFocus = {
+  title: string;
+  description: string;
+  tags: string[];
+};
+
+export type OperationProcessStep = {
+  title: string;
+  description: string;
+};
+
+export type OperationProject = {
+  title: string;
+  category: string;
+  image: string;
+  description: string;
+  tags: string[];
+};
+
 export const navItems = [
-  { label: "Services", href: "/#services" },
-  { label: "Systems", href: "/#projects" },
+  { label: "Systems", href: "/#systems" },
   { label: "Websites", href: "/wordpress-websites" },
   { label: "Contact", href: "/#contact" },
+];
+
+export const operationFocus: OperationFocus[] = [
+  {
+    title: "Automation & data systems engineering",
+    description:
+      "N8N workflows, AI-integrated systems, Python, SQL, CSV/Excel processing, web scraping, scheduled jobs, and repeatable logic for automating manual business tasks.",
+    tags: ["Python", "SQL", "N8N", "AI systems","Scheduled jobs"],
+  },
+  {
+    title: "Google Sheets & Apps Script systems",
+    description:
+      "Google Sheets database design, Apps Script automation, formulas, mapped columns, dashboards, and reporting workflows for teams that need fast operational visibility.",
+    tags: ["Google Sheets", "Apps Script", "Formulas", "Dashboards", "Reports"],
+  },
+  {
+    title: "Ecommerce operations support",
+    description:
+      "Building WordPress and Shopify websites, then supporting the operational problems behind them: product data, order tracking, troubleshooting, and backend workflows.",
+    tags: ["WordPress", "Shopify", "Website builds", "Product data", "Order workflows"],
+  },
+];
+
+export const operationProcess: OperationProcessStep[] = [
+  {
+    title: "Map",
+    description: "Find manual steps, data sources, and bottlenecks.",
+  },
+  {
+    title: "Structure",
+    description: "Design sheets, fields, statuses, formulas, and reports.",
+  },
+  {
+    title: "Automate",
+    description: "Connect N8N, APIs, Apps Script, AI tools, and schedules.",
+  },
+  {
+    title: "Handoff",
+    description: "Test real cases, document the workflow, and prepare team use.",
+  },
+];
+
+export const operationProjects: OperationProject[] = [
+  {
+    title: "Order Management System",
+    category: "Internal dashboard",
+    image: "/assets/automation/order-management-web-app.jpg",
+    description: "Dashboard for order details, customer data, and workflow status.",
+    tags: ["Orders", "Workflow status"],
+  },
+  {
+    title: "Automated Reporting Workflow",
+    category: "N8N + AI automation",
+    image: "/assets/automation/n8n-workflow-illustration-1.jpg",
+    description: "N8N workflow for turning repetitive manual reporting into scheduled, cleaner views.",
+    tags: ["N8N", "AI-ready"],
+  },
+  {
+    title: "Google Sheets Operations Database",
+    category: "Sheets + Apps Script",
+    image: "/assets/automation/orders-sheet.jpg",
+    description: "Structured Google Sheets system with mapped columns, formulas, statuses, and Apps Script automation.",
+    tags: ["Sheets", "Apps Script"],
+  },
+  {
+    title: "Ecommerce Workflow Integration",
+    category: "Store operations",
+    image: "/assets/projects/Home-web-port-thumb-6naturalcraft.webp",
+    description: "WordPress / Shopify website builds connected to backend tracking, product data, and fulfillment workflows.",
+    tags: ["WordPress", "Shopify"],
+  },
 ];
 
 export const services: Service[] = [

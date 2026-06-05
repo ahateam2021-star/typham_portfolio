@@ -14,7 +14,7 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#projects" className="pill-primary">
+            <a href="#systems" className="pill-primary">
               View Systems
             </a>
             <a href="#contact" className="pill-secondary">
