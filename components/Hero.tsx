@@ -1,7 +1,23 @@
 import Image from "next/image";
 import { stats } from "@/data/site-content";
 
-const workflowSteps = ["Map inputs", "Clean data", "Automate handoff"];
+const workflowSteps = [
+  {
+    label: "01",
+    title: "Map",
+    description: "Inputs, owners, rules",
+  },
+  {
+    label: "02",
+    title: "Structure",
+    description: "Clean fields and logic",
+  },
+  {
+    label: "03",
+    title: "Automate",
+    description: "Handoff and reporting",
+  },
+];
 
 export function Hero() {
   return (
@@ -34,55 +50,55 @@ export function Hero() {
         <aside className="hero-console surface-card is-visible w-full max-w-[500px] p-3 shadow-2xl shadow-black/45 lg:justify-self-end" aria-label="Portfolio highlights">
           <div className="flex items-start justify-between gap-5 border-b border-white/10 pb-3">
             <div>
-              <p className="text-sm font-semibold uppercase text-[#999999]">Operations OS</p>
-              <h2 className="mt-2 text-[22px] font-semibold leading-tight">Workflow control room</h2>
+              <p className="text-xs font-semibold uppercase text-[#999999]">Operations OS</p>
+              <h2 className="mt-2 text-[22px] font-semibold leading-tight">Workflow command layer</h2>
             </div>
-            <span className="rounded-full border border-white/10 bg-white px-3 py-1 text-xs font-semibold text-black">
+            <span className="rounded-full border border-white/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-black">
               Active
             </span>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="mt-3 grid grid-cols-3 gap-2.5">
             {stats.map((stat) => (
-              <div key={stat.label} className="rounded-[16px] border border-white/10 bg-[#101010]/88 p-3">
-                <p className="text-xl font-semibold leading-tight">{stat.value}</p>
-                <p className="mt-2 text-xs leading-5 text-[#999999]">{stat.label}</p>
+              <div key={stat.label} className="rounded-[14px] border border-white/10 bg-[#0d0d0d]/88 p-2.5">
+                <p className="text-lg font-semibold leading-tight">{stat.value}</p>
+                <p className="mt-1.5 text-xs leading-5 text-[#999999]">{stat.label}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-3 rounded-[16px] border border-white/10 bg-[#101010]/88 p-3">
+          <div className="mt-3 rounded-[18px] border border-white/10 bg-[#0d0d0d]/88 p-3">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-semibold">Automation pipeline</p>
-              <p className="text-xs font-semibold text-[#999999]">3 stages</p>
+              <p className="text-sm font-semibold">Automation blueprint</p>
+              <p className="rounded-full border border-white/10 px-2.5 py-1 text-xs font-semibold text-[#999999]">
+                3-part system
+              </p>
             </div>
-            <div className="mt-5 grid gap-3">
+
+            <div className="mt-3 grid grid-cols-3 gap-2.5">
               {workflowSteps.map((step, index) => (
-                <div key={step} className="grid grid-cols-[32px_minmax(0,1fr)] items-center gap-3">
-                  <span className="grid size-8 place-items-center rounded-full bg-white text-xs font-semibold text-black">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <p className="text-sm font-semibold">{step}</p>
-                      <p className="text-xs text-[#999999]">Ready</p>
-                    </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                      <div className="h-full rounded-full bg-white" style={{ width: `${90 - index * 14}%` }} />
-                    </div>
+                <div key={step.title} className="relative rounded-[14px] border border-white/10 bg-white/[0.035] p-2.5">
+                  {index < workflowSteps.length - 1 ? (
+                    <span className="absolute right-[-11px] top-1/2 z-10 h-px w-5 bg-white/20" />
+                  ) : null}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase text-[#777777]">{step.label}</span>
+                    <span className="size-2 rounded-full bg-white/70" />
                   </div>
+                  <p className="mt-3 text-base font-semibold leading-tight">{step.title}</p>
+                  <p className="mt-1.5 min-h-10 text-xs leading-5 text-[#a8a8a8]">{step.description}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-4 rounded-[16px] border border-white/10 bg-[#101010]/88 p-3 text-sm leading-6 text-[#b8b8b8]">
+          <div className="mt-3 flex items-center gap-4 rounded-[18px] border border-white/10 bg-[#0d0d0d]/88 p-2.5 text-sm leading-6 text-[#b8b8b8]">
             <Image
               src="/assets/portraits/me-thumb.png"
               alt="Typhm avatar"
               width={54}
               height={54}
-              className="size-[54px] rounded-full border border-white/10 bg-white object-cover"
+              className="size-[50px] rounded-full border border-white/10 bg-white object-cover"
             />
             <p className="max-w-[28ch] sm:max-w-md">
               I work across operations, data, automation, APIs, and AI-assisted development.
