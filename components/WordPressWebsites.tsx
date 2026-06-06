@@ -62,6 +62,8 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
         {visibleProjects.map((project, index) => {
           const isFeature = index === 0;
           const isCompact = index === 1 || index === 2;
+          const hideAfterMobilePreview = showAllButton && index > 2;
+          const cardVisibilityClass = hideAfterMobilePreview ? "hidden md:grid" : "grid";
 
           if (isFeature) {
             return (
@@ -100,7 +102,7 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
             <Link
               key={project.title}
               href={project.href ?? "/wordpress-websites"}
-              className={`surface-card group grid h-full min-h-[340px] overflow-hidden focus:outline-none focus-visible:border-[#0099ff] focus-visible:ring-2 focus-visible:ring-[#0099ff]/45 ${
+              className={`surface-card group ${cardVisibilityClass} h-full min-h-[340px] overflow-hidden focus:outline-none focus-visible:border-[#0099ff] focus-visible:ring-2 focus-visible:ring-[#0099ff]/45 ${
                 isCompact ? "lg:grid-cols-[0.95fr_1.05fr] lg:min-h-0" : "content-start"
               } ${getBentoLayout(index)}`}
               aria-label={`View ${project.title} WordPress website project`}
