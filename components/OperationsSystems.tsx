@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { operationFocus, operationProcess, operationProjects } from "@/data/site-content";
+import { OperationProjectStack } from "@/components/OperationProjectStack";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const focusLabels = ["Automation focus", "Sheets focus", "Store support"];
@@ -52,40 +52,7 @@ export function OperationsSystems() {
         ))}
       </div>
 
-      <div className="mt-4 surface-card divide-y divide-[#262626]">
-        {operationProjects.map((project, index) => (
-          <article
-            key={project.title}
-            className="grid gap-4 p-4 transition hover:bg-[#1c1c1c] md:grid-cols-[44px_minmax(0,1fr)_180px] md:items-center md:p-5"
-          >
-            <div className="text-sm font-semibold text-[#777777]">{String(index + 1).padStart(2, "0")}</div>
-
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase leading-5 text-[#999999]">{project.category}</p>
-              <h3 className="mt-2 text-lg font-semibold leading-tight">{project.title}</h3>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#cfcfcf]">{project.description}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="text-xs font-semibold text-[#999999]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-[#1c1c1c] md:order-last">
-              <Image
-                src={project.image}
-                alt={`${project.title} preview`}
-                fill
-                sizes="(max-width: 768px) 100vw, 180px"
-                className="object-cover"
-                priority={index < 2}
-              />
-            </div>
-          </article>
-        ))}
-      </div>
+      <OperationProjectStack projects={operationProjects} />
     </section>
   );
 }
