@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { OperationProject } from "@/data/site-content";
 import { useSwipeNavigation } from "@/components/useSwipeNavigation";
@@ -16,14 +16,20 @@ function wrapIndex(index: number, length: number) {
 
 export function OperationProjectStack({ projects }: OperationProjectStackProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [departingIndex, setDepartingIndex] = useState<number | null>(null);
+  const [slideDirection, setSlideDirection] = useState<"next" | "previous">("next");
   const projectCount = projects.length;
   const activeProject = projects[activeIndex];
 
   const showPrevious = () => {
+    setDepartingIndex(activeIndex);
+    setSlideDirection("previous");
     setActiveIndex((current) => wrapIndex(current - 1, projectCount));
   };
 
   const showNext = () => {
+    setDepartingIndex(activeIndex);
+    setSlideDirection("next");
     setActiveIndex((current) => wrapIndex(current + 1, projectCount));
   };
 
@@ -33,9 +39,33 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
     onPrevious: showPrevious,
   });
 
+  useEffect(() => {
+    if (departingIndex === null) {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setDepartingIndex(null);
+    }, 760);
+
+    return () => window.clearTimeout(timeout);
+  }, [departingIndex]);
+
   if (!activeProject) {
     return null;
   }
+
+  const showProject = (index: number) => {
+    if (index === activeIndex) {
+      return;
+    }
+
+    const forwardDistance = wrapIndex(index - activeIndex, projectCount);
+    const backwardDistance = wrapIndex(activeIndex - index, projectCount);
+    setDepartingIndex(activeIndex);
+    setSlideDirection(forwardDistance <= backwardDistance ? "next" : "previous");
+    setActiveIndex(index);
+  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
@@ -61,25 +91,86 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
           const isActive = stackPosition === 0;
           const isFirstPeek = stackPosition === 1;
           const isSecondPeek = stackPosition === 2;
-          const isVisible = isActive || isFirstPeek || isSecondPeek;
-          const activeTransform = isDragging
-            ? `translateX(${dragOffset * 0.22}px) scale(${1 - dragProgress * 0.01})`
-            : undefined;
+          const isStagedPrevious = stackPosition === projectCount - 1;
+          const isDeparting = departingIndex === index && !isActive;
+          const isVisible = isActive || isFirstPeek || isSecondPeek || isStagedPrevious || isDeparting;
+          const activeDragX = isDragging ? dragOffset * 0.24 : 0;
+          const activeScale = isDragging ? 1 - dragProgress * 0.012 : 1;
+          const activeRotate = isDragging ? dragOffset * 0.004 : 0;
+          const cardState = (() => {
+            if (isActive) {
+              return {
+                opacity: 1,
+                transform: `translate3d(${activeDragX}px, 0, 0) scale(${activeScale}) rotate(${activeRotate}deg)`,
+                zIndex: 40,
+              };
+            }
+
+            if (isDeparting) {
+              return {
+                opacity: slideDirection === "next" ? 0 : 0.52,
+                transform:
+                  slideDirection === "next"
+                    ? "translate3d(-72px, -8px, 0) scale(0.982) rotate(-1.8deg)"
+                    : "translate3d(0, 18px, 0) scale(0.976) rotate(0deg)",
+                zIndex: slideDirection === "next" ? 45 : 30,
+              };
+            }
+
+            if (isFirstPeek) {
+              return {
+                opacity: 0.6,
+                transform: "translate3d(0, 18px, 0) scale(0.976) rotate(0deg)",
+                zIndex: 30,
+              };
+            }
+
+            if (isSecondPeek) {
+              return {
+                opacity: 0.34,
+                transform: "translate3d(0, 36px, 0) scale(0.952) rotate(0deg)",
+                zIndex: 20,
+              };
+            }
+
+            if (isStagedPrevious) {
+              return {
+                opacity: slideDirection === "previous" ? 0.18 : 0,
+                transform:
+                  slideDirection === "previous"
+                    ? "translate3d(-22px, 14px, 0) scale(0.966) rotate(-0.8deg)"
+                    : "translate3d(-54px, 4px, 0) scale(0.982) rotate(-1.6deg)",
+                zIndex: 15,
+              };
+            }
+
+            return {
+              opacity: 0,
+              transform:
+                slideDirection === "next"
+                  ? "translate3d(0, 52px, 0) scale(0.94) rotate(0deg)"
+                  : "translate3d(-44px, -2px, 0) scale(0.985) rotate(-1.2deg)",
+              zIndex: 0,
+            };
+          })();
 
           return (
             <article
               key={project.title}
               aria-hidden={!isActive}
-              className={`absolute inset-x-0 top-0 grid overflow-hidden rounded-[18px] border bg-[#101010] transition-[transform,opacity,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid-cols-[minmax(0,1fr)_280px] ${
+              className={`absolute inset-x-0 top-0 grid origin-top overflow-hidden rounded-[18px] border bg-[#101010] transition-[transform,opacity,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform motion-reduce:transition-none md:grid-cols-[minmax(0,1fr)_280px] ${
                 isActive
                   ? "z-30 border-[#2f2f2f] opacity-100 shadow-2xl shadow-black/45"
-                  : "pointer-events-none border-[#262626] opacity-0"
-              } ${isFirstPeek ? "z-20 translate-y-5 scale-[0.975] opacity-55" : ""} ${
-                isSecondPeek ? "z-10 translate-y-10 scale-[0.95] opacity-28" : ""
-              } ${!isVisible ? "translate-y-12 scale-[0.94]" : ""} ${
+                  : "pointer-events-none border-[#262626]"
+              } ${
                 isActive && projectCount > 1 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""
               }`}
-              style={isActive ? { transform: activeTransform } : undefined}
+              style={{
+                opacity: cardState.opacity,
+                transform: cardState.transform,
+                zIndex: cardState.zIndex,
+                visibility: isVisible ? "visible" : "hidden",
+              }}
               {...(isActive ? swipeHandlers : {})}
             >
               <div className="grid min-h-[236px] content-between gap-5 p-5 sm:p-6 md:min-h-[300px]">
@@ -133,7 +224,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
                   type="button"
                   aria-label={`Show ${project.title}`}
                   aria-current={index === activeIndex ? "true" : undefined}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => showProject(index)}
                   className={`h-2.5 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] ${
                     index === activeIndex ? "w-9 bg-white" : "w-2.5 bg-[#555555] hover:bg-[#999999]"
                   }`}
