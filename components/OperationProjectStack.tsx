@@ -82,7 +82,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
   return (
     <section className="mt-4" aria-label="Featured systems projects">
       <div
-        className="relative min-h-[430px] select-none outline-none sm:min-h-[390px] md:min-h-[380px]"
+        className="relative min-h-[550px] select-none outline-none sm:min-h-[500px] md:min-h-[380px]"
         tabIndex={0}
         onKeyDown={handleKeyDown}
       >
@@ -222,7 +222,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
         })}
 
         {projectCount > 1 ? (
-          <div className="absolute inset-x-4 bottom-3 z-40 flex items-center justify-between gap-3 rounded-full border border-[#2f2f2f] bg-[#101010]/88 px-2.5 py-2 shadow-[0_18px_48px_rgba(0,0,0,0.42)] backdrop-blur-md sm:inset-x-5 sm:bottom-4 sm:w-auto sm:max-w-[360px] md:bottom-auto md:top-[318px]">
+          <div className="absolute inset-x-4 top-[482px] z-40 flex items-center justify-between gap-3 rounded-full border border-[#2f2f2f] bg-[#101010]/88 px-2.5 py-2 shadow-[0_18px_48px_rgba(0,0,0,0.42)] backdrop-blur-md sm:inset-x-5 sm:top-[432px] sm:w-auto sm:max-w-[360px] md:top-[318px]">
             <div className="flex items-center gap-1.5 pl-1.5">
               {projects.map((project, index) => (
                 <button
