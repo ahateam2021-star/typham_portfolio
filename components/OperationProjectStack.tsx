@@ -82,7 +82,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
   return (
     <section className="mt-4" aria-label="Featured systems projects">
       <div
-        className="relative min-h-[430px] select-none outline-none sm:min-h-[390px] md:min-h-[340px]"
+        className="relative min-h-[430px] select-none outline-none sm:min-h-[390px] md:min-h-[380px]"
         tabIndex={0}
         onKeyDown={handleKeyDown}
       >
@@ -175,8 +175,14 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
             >
               <div className="grid min-h-[236px] content-between gap-5 p-5 sm:p-6 md:min-h-[300px]">
                 <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs font-semibold uppercase leading-5 text-[#999999]">{project.category}</p>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex min-w-0 flex-col items-start gap-2">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#0099ff]/50 bg-[#0099ff]/10 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_24px_rgba(0,153,255,0.16)]">
+                        <span className="size-1.5 rounded-full bg-[#0099ff]" aria-hidden="true" />
+                        Working project sample
+                      </span>
+                      <p className="text-xs font-semibold uppercase leading-5 text-[#999999]">{project.category}</p>
+                    </div>
                     <p className="text-sm font-semibold text-[#777777]">
                       {String(index + 1).padStart(2, "0")} / {String(projectCount).padStart(2, "0")}
                     </p>
@@ -216,8 +222,8 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
         })}
 
         {projectCount > 1 ? (
-          <div className="absolute inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 px-4 pb-4 sm:px-5">
-            <div className="flex items-center gap-2">
+          <div className="absolute inset-x-4 bottom-3 z-40 flex items-center justify-between gap-3 rounded-full border border-[#2f2f2f] bg-[#101010]/88 px-2.5 py-2 shadow-[0_18px_48px_rgba(0,0,0,0.42)] backdrop-blur-md sm:inset-x-5 sm:bottom-4 sm:w-auto sm:max-w-[360px] md:bottom-auto md:top-[318px]">
+            <div className="flex items-center gap-1.5 pl-1.5">
               {projects.map((project, index) => (
                 <button
                   key={project.title}
@@ -225,19 +231,21 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
                   aria-label={`Show ${project.title}`}
                   aria-current={index === activeIndex ? "true" : undefined}
                   onClick={() => showProject(index)}
-                  className={`h-2.5 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] ${
-                    index === activeIndex ? "w-9 bg-white" : "w-2.5 bg-[#555555] hover:bg-[#999999]"
+                  className={`h-2 rounded-full border transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] ${
+                    index === activeIndex
+                      ? "w-9 border-[#0099ff] bg-[#0099ff] shadow-[0_0_18px_rgba(0,153,255,0.2)]"
+                      : "w-2 border-[#4a4a4a] bg-[#2a2a2a] hover:border-[#0099ff]/70 hover:bg-[#777777]"
                   }`}
                 />
               ))}
             </div>
 
-            <div className="flex gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={showPrevious}
                 aria-label="Show previous project"
-                className="grid size-10 place-items-center rounded-full border border-white/15 bg-black/45 text-2xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+                className="grid size-9 place-items-center rounded-full border border-[#343434] bg-[#181818] text-xl leading-none text-white shadow-inner shadow-white/5 transition duration-300 hover:border-[#0099ff] hover:bg-[#0099ff] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
               >
                 ‹
               </button>
@@ -245,7 +253,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
                 type="button"
                 onClick={showNext}
                 aria-label="Show next project"
-                className="grid size-10 place-items-center rounded-full border border-white/15 bg-black/45 text-2xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+                className="grid size-9 place-items-center rounded-full border border-[#343434] bg-[#181818] text-xl leading-none text-white shadow-inner shadow-white/5 transition duration-300 hover:border-[#0099ff] hover:bg-[#0099ff] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
               >
                 ›
               </button>
