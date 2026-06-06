@@ -24,6 +24,23 @@ function getBentoLayout(index: number) {
   return bentoLayouts[index] ?? "md:col-span-3 lg:col-span-4 lg:row-span-2";
 }
 
+function ViewAllWordPressButton({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      href="/wordpress-websites"
+      className={`group inline-flex items-center justify-center gap-3 rounded-full border border-[#0099ff] bg-white px-5 py-3 text-sm font-semibold !text-[#090909] shadow-[0_0_0_1px_rgba(0,153,255,0.32),0_18px_50px_rgba(0,153,255,0.18)] transition duration-300 hover:-translate-y-0.5 hover:border-[#0099ff] hover:bg-white hover:!text-[#090909] hover:shadow-[0_0_0_2px_rgba(0,153,255,0.42),0_22px_60px_rgba(0,153,255,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909] ${className}`}
+    >
+      <span>View All WordPress Websites</span>
+      <span
+        aria-hidden="true"
+        className="grid size-7 place-items-center rounded-full bg-black text-base leading-none text-white transition duration-300 group-hover:translate-x-0.5 group-hover:bg-[#0099ff] group-hover:text-white"
+      >
+        &rarr;
+      </span>
+    </Link>
+  );
+}
+
 export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesProps) {
   const visibleProjects = showAllButton ? wordpressProjects.slice(0, 6) : wordpressProjects;
 
@@ -36,10 +53,8 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
       />
 
       {showAllButton ? (
-        <div className="-mt-4 mb-8 flex justify-start md:justify-end">
-          <Link href="/wordpress-websites" className="pill-secondary">
-            View All WordPress Websites
-          </Link>
+        <div className="-mt-4 mb-8 hidden justify-end md:flex">
+          <ViewAllWordPressButton />
         </div>
       ) : null}
 
@@ -127,6 +142,12 @@ export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesPro
           );
         })}
       </div>
+
+      {showAllButton ? (
+        <div className="mt-6 flex md:hidden">
+          <ViewAllWordPressButton className="w-full" />
+        </div>
+      ) : null}
     </section>
   );
 }
