@@ -1,34 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #090909;
-  --surface-1: #141414;
-  --surface-2: #1c1c1c;
-  --hairline: #262626;
-  --hairline-soft: #1a1a1a;
+  --canvas: #0e0f2d;
+  --canvas-deep: #050612;
+  --surface-1: #171924;
+  --surface-2: #23272a;
+  --surface-3: #2c2f33;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-strong: rgba(255, 255, 255, 0.2);
   --ink: #ffffff;
-  --ink-muted: #999999;
-  --accent-blue: #0099ff;
-  --gradient-magenta: #d44df0;
-  --gradient-violet: #6a4cf5;
-  --gradient-orange: #ff7a3d;
-  --gradient-coral: #ff5577;
+  --ink-soft: #f6f6f6;
+  --ink-muted: #babcd9;
+  --ink-dim: #99aab5;
+  --accent-blue: #5865f2;
+  --accent-blue-dark: #3442d9;
+  --focus-blue: #00b0f4;
 }
 
 * {
   box-sizing: border-box;
 }
 
+main,
+section,
+article,
+aside,
+div {
+  min-width: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-  background: var(--canvas);
+  scroll-padding-top: 88px;
+  background: var(--canvas-deep);
   overflow-x: clip;
 }
 
 body {
   margin: 0;
-  background: var(--canvas);
+  background:
+    radial-gradient(circle at 18% 4%, rgba(88, 101, 242, 0.22), transparent 28rem),
+    radial-gradient(circle at 86% 16%, rgba(0, 176, 244, 0.14), transparent 26rem),
+    linear-gradient(180deg, var(--canvas) 0%, var(--canvas-deep) 56%, #000000 100%);
   color: var(--ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
@@ -50,90 +68,125 @@ textarea {
   letter-spacing: 0;
 }
 
+button {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-blue);
+  outline-offset: 4px;
+}
+
 ::selection {
-  background: rgba(0, 153, 255, 0.35);
+  background: rgba(88, 101, 242, 0.42);
   color: var(--ink);
 }
 
 .section-shell {
   margin: 0 auto;
   max-width: 1240px;
-  padding: 68px 28px;
+  padding: 96px 28px;
+  position: relative;
+  width: 100%;
+}
+
+.section-shell.compact-shell {
+  padding-block: 56px;
 }
 
 .eyebrow {
-  color: var(--accent-blue);
-  font-size: 13px;
-  font-weight: 600;
+  align-items: center;
+  color: var(--ink-muted);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 10px;
   line-height: 1.2;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 
+.eyebrow::before {
+  background: var(--accent-blue);
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(88, 101, 242, 0.55);
+  content: "";
+  height: 8px;
+  width: 8px;
+}
+
 .display-title {
-  font-size: clamp(32px, 4.8vw, 64px);
-  font-weight: 600;
-  line-height: 0.98;
+  color: var(--ink);
+  font-size: clamp(42px, 6.5vw, 82px);
+  font-weight: 900;
   letter-spacing: 0;
+  line-height: 0.9;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .section-title {
-  font-size: clamp(28px, 3.2vw, 42px);
-  font-weight: 600;
-  line-height: 1.04;
+  color: var(--ink);
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 900;
   letter-spacing: 0;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .body-lead {
   color: var(--ink-muted);
-  font-size: clamp(16px, 1.25vw, 18px);
-  line-height: 1.45;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.pill-primary,
+.pill-secondary,
+.pill-ghost {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 800;
+  gap: 9px;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease;
 }
 
 .pill-primary {
-  align-items: center;
   background: var(--ink);
-  border-radius: 100px;
+  border: 1px solid var(--ink);
   color: #000000;
-  display: inline-flex;
-  font-size: 14px;
-  font-weight: 600;
-  gap: 8px;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  box-shadow: 0 0 0 rgba(255, 255, 255, 0);
-  transition: box-shadow 220ms ease, transform 220ms ease, opacity 220ms ease;
 }
 
-.pill-secondary {
-  align-items: center;
-  background: var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-radius: 100px;
+.pill-secondary,
+.pill-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: var(--ink);
-  display: inline-flex;
-  font-size: 14px;
-  font-weight: 600;
-  gap: 8px;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  transition: background 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
 }
 
 .pill-primary:hover,
-.pill-secondary:hover {
+.pill-secondary:hover,
+.pill-ghost:hover {
   transform: translateY(-2px);
 }
 
 .pill-primary:hover {
-  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16);
+  background: var(--ink-soft);
 }
 
-.pill-secondary:hover {
-  background: rgba(0, 153, 255, 0.08);
-  border-color: var(--accent-blue);
+.pill-secondary:hover,
+.pill-ghost:hover {
+  border-color: var(--focus-blue);
   color: var(--ink);
 }
 
@@ -149,7 +202,7 @@ textarea {
 
 @media (max-width: 900px) {
   header nav[aria-label="Primary"],
-  header .pill-primary[href="#contact"] {
+  header .pill-primary[href="/#contact"] {
     display: none;
   }
 
@@ -158,29 +211,92 @@ textarea {
   }
 }
 
-.surface-card {
-  background: var(--surface-1);
+.surface-card,
+.stage-card,
+.app-panel {
   border: 1px solid var(--hairline);
-  border-radius: 18px;
+  color: var(--ink);
   overflow: hidden;
   position: relative;
+}
+
+.surface-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 38%),
+    rgba(23, 25, 36, 0.88);
+  border-radius: 24px;
   transition:
     background 260ms ease,
-    border-color 260ms ease;
+    border-color 260ms ease,
+    transform 260ms ease;
 }
 
 .surface-card:hover {
-  background: var(--surface-2);
-  border-color: rgba(0, 153, 255, 0.38);
+  border-color: rgba(0, 176, 244, 0.34);
 }
 
-.spotlight-card {
+.stage-card {
   background:
-    linear-gradient(135deg, rgba(0, 153, 255, 0.16), transparent 34%),
-    var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-radius: 24px;
-  color: var(--ink);
+    radial-gradient(circle at 18% 16%, rgba(88, 101, 242, 0.2), transparent 22rem),
+    linear-gradient(135deg, rgba(35, 39, 42, 0.98), rgba(14, 15, 45, 0.96));
+  border-radius: 28px;
+}
+
+.stage-card::before {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(180deg, #000, transparent 78%);
+  opacity: 0.28;
+  pointer-events: none;
+  position: absolute;
+}
+
+.stage-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.app-panel {
+  background: rgba(35, 39, 42, 0.88);
+  border-radius: 20px;
+}
+
+.meta-pill {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 8px;
+  padding: 7px 12px;
+  text-transform: uppercase;
+}
+
+.meta-pill.normal-case {
+  text-transform: none;
+}
+
+.browser-bar {
+  align-items: center;
+  background: rgba(5, 6, 18, 0.7);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+}
+
+.browser-dot {
+  border-radius: 999px;
+  height: 10px;
+  width: 10px;
 }
 
 .hero-bg {
@@ -188,37 +304,37 @@ textarea {
   overflow: hidden;
   position: relative;
   background-image:
-    linear-gradient(90deg, rgba(9, 9, 9, 0.9) 0%, rgba(9, 9, 9, 0.7) 46%, rgba(9, 9, 9, 0.34) 100%),
-    linear-gradient(180deg, rgba(9, 9, 9, 0.08), rgba(9, 9, 9, 0.72) 96%),
+    linear-gradient(90deg, rgba(14, 15, 45, 0.96) 0%, rgba(14, 15, 45, 0.82) 48%, rgba(5, 6, 18, 0.34) 100%),
+    linear-gradient(180deg, rgba(14, 15, 45, 0.18), rgba(5, 6, 18, 0.9) 96%),
     url("/assets/hero/typham-top-bg.jpg");
   background-position: center;
   background-size: cover;
 }
 
 .section-shell.hero-shell {
-  padding-block: clamp(28px, 5vw, 52px);
+  padding-block: clamp(52px, 7vw, 92px);
 }
 
 .hero-bg::before {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 24%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: auto, 96px 96px, 96px 96px;
+    radial-gradient(circle at 72% 30%, rgba(88, 101, 242, 0.22), transparent 20rem),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: auto, 92px 92px, 92px 92px;
   content: "";
   inset: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 42%, #000 86%, transparent);
-  opacity: 0.18;
+  mask-image: linear-gradient(90deg, transparent, #000 32%, #000 88%, transparent);
+  opacity: 0.34;
   pointer-events: none;
   position: absolute;
   z-index: 0;
 }
 
 .hero-bg::after {
-  background: linear-gradient(180deg, transparent 0%, var(--canvas) 100%);
+  background: linear-gradient(180deg, transparent 0%, var(--canvas-deep) 100%);
   bottom: -1px;
   content: "";
-  height: 180px;
+  height: 200px;
   inset-inline: 0;
   pointer-events: none;
   position: absolute;
@@ -228,19 +344,19 @@ textarea {
 .hero-console {
   backdrop-filter: blur(18px);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent 28%),
-    rgba(18, 18, 18, 0.78);
+    radial-gradient(circle at 18% 12%, rgba(88, 101, 242, 0.22), transparent 18rem),
+    rgba(23, 25, 36, 0.82);
 }
 
 .hero-console::before {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
   content: "";
   inset: 0;
   mask-image: linear-gradient(180deg, #000, transparent 76%);
-  opacity: 0.35;
+  opacity: 0.36;
   pointer-events: none;
   position: absolute;
 }
@@ -288,19 +404,29 @@ textarea {
   }
 
   .pill-primary:hover,
-  .pill-secondary:hover {
+  .pill-secondary:hover,
+  .pill-ghost:hover {
     transform: none;
   }
 }
 
 @media (max-width: 810px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
   .section-shell {
-    padding: 52px 18px;
+    padding: 68px 18px;
   }
 
   .display-title {
-    font-size: clamp(34px, 9vw, 40px);
-    line-height: 1.04;
+    font-size: clamp(34px, 10.8vw, 44px);
+    line-height: 0.95;
+  }
+
+  .section-title {
+    font-size: clamp(29px, 9vw, 36px);
+    line-height: 0.98;
   }
 
   .body-lead {
@@ -308,23 +434,23 @@ textarea {
   }
 
   .eyebrow {
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.35;
   }
 
   .hero-bg {
     background-image:
-      linear-gradient(180deg, rgba(9, 9, 9, 0.56), rgba(9, 9, 9, 0.72) 58%, rgba(9, 9, 9, 0.92) 100%),
+      linear-gradient(180deg, rgba(14, 15, 45, 0.68), rgba(14, 15, 45, 0.78) 48%, rgba(5, 6, 18, 0.95) 100%),
       url("/assets/hero/Top-bg-mobile.jpg");
   }
 
   .section-shell.hero-shell {
-    padding-block: 42px;
+    padding-block: 52px 68px;
   }
 
   .hero-bg::before {
     background-size: auto, 64px 64px, 64px 64px;
     mask-image: linear-gradient(180deg, #000, transparent 84%);
-    opacity: 0.12;
+    opacity: 0.18;
   }
 }

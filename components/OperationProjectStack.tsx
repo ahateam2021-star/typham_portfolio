@@ -82,7 +82,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
   return (
     <section className="mt-4" aria-label="Featured systems projects">
       <div
-        className="relative min-h-[550px] select-none outline-none sm:min-h-[500px] md:min-h-[380px]"
+        className="relative min-h-[570px] select-none outline-none sm:min-h-[510px] md:min-h-[400px]"
         tabIndex={0}
         onKeyDown={handleKeyDown}
       >
@@ -158,10 +158,10 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
             <article
               key={project.title}
               aria-hidden={!isActive}
-              className={`absolute inset-x-0 top-0 grid origin-top overflow-hidden rounded-[18px] border bg-[#101010] transition-[transform,opacity,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform motion-reduce:transition-none md:grid-cols-[minmax(0,1fr)_280px] ${
+              className={`absolute inset-x-0 top-0 grid origin-top overflow-hidden rounded-[28px] border bg-[#171924] transition-[transform,opacity,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform motion-reduce:transition-none md:grid-cols-[minmax(0,1fr)_320px] ${
                 isActive
-                  ? "z-30 border-[#2f2f2f] opacity-100 shadow-2xl shadow-black/45"
-                  : "pointer-events-none border-[#262626]"
+                  ? "z-30 border-white/20 opacity-100"
+                  : "pointer-events-none border-white/10"
               } ${
                 isActive && projectCount > 1 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""
               }`}
@@ -173,56 +173,53 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
               }}
               {...(isActive ? swipeHandlers : {})}
             >
-              <div className="grid min-h-[236px] content-between gap-5 p-5 sm:p-6 md:min-h-[300px]">
+              <div className="grid min-h-[260px] content-between gap-5 p-5 sm:p-7 md:min-h-[320px]">
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex min-w-0 flex-col items-start gap-2">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-[#0099ff]/50 bg-[#0099ff]/10 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_24px_rgba(0,153,255,0.16)]">
-                        <span className="size-1.5 rounded-full bg-[#0099ff]" aria-hidden="true" />
+                      <span className="meta-pill">
+                        <span className="size-1.5 rounded-full bg-[#5865f2]" aria-hidden="true" />
                         Working project sample
                       </span>
-                      <p className="text-xs font-semibold uppercase leading-5 text-[#999999]">{project.category}</p>
+                      <p className="text-xs font-black uppercase leading-5 text-[#babcd9]">{project.category}</p>
                     </div>
-                    <p className="text-sm font-semibold text-[#777777]">
+                    <p className="text-sm font-black text-[#99aab5]">
                       {String(index + 1).padStart(2, "0")} / {String(projectCount).padStart(2, "0")}
                     </p>
                   </div>
 
-                  <h3 className="mt-4 text-2xl font-semibold leading-tight sm:text-[30px]">{project.title}</h3>
-                  <p className="mt-3 max-w-2xl overflow-hidden text-sm leading-6 text-[#cfcfcf] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] sm:text-base sm:leading-7">
+                  <h3 className="mt-5 text-2xl font-black uppercase leading-none sm:text-[34px]">{project.title}</h3>
+                  <p className="mt-4 max-w-2xl overflow-hidden text-sm leading-6 text-[#babcd9] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] sm:text-base sm:leading-7">
                     {project.description}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[#262626] bg-[#1c1c1c] px-3 py-1 text-xs font-semibold text-[#cfcfcf]"
-                    >
+                    <span key={tag} className="meta-pill normal-case">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="relative min-h-[180px] overflow-hidden bg-[#1c1c1c] md:min-h-full">
+              <div className="relative min-h-[200px] overflow-hidden bg-[#2c2f33] md:min-h-full">
                 <Image
                   src={project.image}
                   alt={`${project.title} preview`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 280px"
+                  sizes="(max-width: 768px) 100vw, 320px"
                   className="object-cover"
                   priority={index < 2}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/20 to-transparent md:bg-gradient-to-r" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171924]/28 to-transparent md:bg-gradient-to-r" />
               </div>
             </article>
           );
         })}
 
         {projectCount > 1 ? (
-          <div className="absolute inset-x-4 top-[482px] z-40 flex items-center justify-between gap-3 rounded-full border border-[#2f2f2f] bg-[#101010]/88 px-2.5 py-2 shadow-[0_18px_48px_rgba(0,0,0,0.42)] backdrop-blur-md sm:inset-x-5 sm:top-[432px] sm:w-auto sm:max-w-[360px] md:top-[318px]">
+          <div className="absolute inset-x-4 top-[502px] z-40 flex items-center justify-between gap-3 rounded-full border border-white/15 bg-[#050612]/82 px-2.5 py-2 backdrop-blur-md sm:inset-x-5 sm:top-[442px] sm:w-auto sm:max-w-[380px] md:top-[338px]">
             <div className="flex items-center gap-1.5 pl-1.5">
               {projects.map((project, index) => (
                 <button
@@ -231,10 +228,10 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
                   aria-label={`Show ${project.title}`}
                   aria-current={index === activeIndex ? "true" : undefined}
                   onClick={() => showProject(index)}
-                  className={`h-2 rounded-full border transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] ${
+                  className={`h-2 rounded-full border transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4] ${
                     index === activeIndex
-                      ? "w-9 border-[#0099ff] bg-[#0099ff] shadow-[0_0_18px_rgba(0,153,255,0.2)]"
-                      : "w-2 border-[#4a4a4a] bg-[#2a2a2a] hover:border-[#0099ff]/70 hover:bg-[#777777]"
+                      ? "w-9 border-[#5865f2] bg-[#5865f2]"
+                      : "w-2 border-white/20 bg-white/20 hover:border-[#00b0f4]/70 hover:bg-white/55"
                   }`}
                 />
               ))}
@@ -245,7 +242,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
                 type="button"
                 onClick={showPrevious}
                 aria-label="Show previous project"
-                className="grid size-9 place-items-center rounded-full border border-[#343434] bg-[#181818] text-xl leading-none text-white shadow-inner shadow-white/5 transition duration-300 hover:border-[#0099ff] hover:bg-[#0099ff] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+                className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-xl leading-none text-white transition duration-300 hover:border-[#00b0f4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
               >
                 ‹
               </button>
@@ -253,7 +250,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
                 type="button"
                 onClick={showNext}
                 aria-label="Show next project"
-                className="grid size-9 place-items-center rounded-full border border-[#343434] bg-[#181818] text-xl leading-none text-white shadow-inner shadow-white/5 transition duration-300 hover:border-[#0099ff] hover:bg-[#0099ff] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+                className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-xl leading-none text-white transition duration-300 hover:border-[#00b0f4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
               >
                 ›
               </button>

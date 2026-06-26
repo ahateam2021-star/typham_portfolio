@@ -28,14 +28,14 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
 
   return (
     <div className="project-slider surface-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#262626] bg-[#101010] px-5 py-4">
-        <p className="text-sm font-semibold text-white">{activeImage.alt}</p>
-        <p className="rounded-full border border-[#262626] px-3 py-1 text-xs font-semibold uppercase text-[#999999]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#050612]/70 px-5 py-4">
+        <p className="text-sm font-black uppercase text-white">{activeImage.alt}</p>
+        <p className="meta-pill">
           {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
         </p>
       </div>
       <div
-        className="relative grid place-items-center bg-[#0f0f0f]"
+        className="relative grid place-items-center bg-[#050612]"
         style={{
           aspectRatio: `${frameAspectRatio}`,
           maxHeight: "760px",
@@ -69,7 +69,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
               type="button"
               aria-label="Show previous slide"
               onClick={showPrevious}
-              className="absolute left-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+              className="absolute left-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#00b0f4] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
             >
               <span aria-hidden="true">‹</span>
             </button>
@@ -77,7 +77,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
               type="button"
               aria-label="Show next slide"
               onClick={showNext}
-              className="absolute right-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#0099ff] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff]"
+              className="absolute right-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#00b0f4] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
             >
               <span aria-hidden="true">›</span>
             </button>
@@ -86,7 +86,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
       </div>
 
       {images.length > 1 ? (
-        <div className="flex items-center justify-center gap-2 border-t border-[#262626] bg-[#101010] px-5 py-4">
+        <div className="flex items-center justify-center gap-2 border-t border-white/10 bg-[#050612]/70 px-5 py-4">
           {images.map((image, index) => (
             <button
               key={image.src}
@@ -94,8 +94,8 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
               aria-label={`Show slide ${index + 1}`}
               aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => setActiveIndex(index)}
-              className={`h-2.5 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099ff] ${
-                index === activeIndex ? "w-9 bg-white" : "w-2.5 bg-[#555555] hover:bg-[#999999]"
+              className={`h-2.5 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4] ${
+                index === activeIndex ? "w-9 bg-[#5865f2]" : "w-2.5 bg-white/25 hover:bg-white/55"
               }`}
             />
           ))}

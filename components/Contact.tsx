@@ -3,11 +3,11 @@ import Image from "next/image";
 export function Contact() {
   return (
     <section id="contact" className="section-shell">
-      <div className="surface-card overflow-hidden">
+      <div className="stage-card overflow-hidden">
         <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden border-b border-[#262626] bg-[#090909] p-6 lg:min-h-full lg:border-b-0 lg:border-r">
-            <div className="absolute inset-6 rounded-[28px] border border-[#1c1c1c]" />
-            <div className="relative z-10 aspect-square w-full max-w-[360px] overflow-hidden rounded-full border border-[#262626] bg-[#141414] shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+          <div className="relative flex min-h-[380px] items-center justify-center overflow-hidden border-b border-white/10 bg-[#050612]/46 p-6 lg:min-h-full lg:border-b-0 lg:border-r">
+            <div className="absolute inset-6 rounded-[28px] border border-white/10" />
+            <div className="relative z-10 aspect-square w-full max-w-[360px] overflow-hidden rounded-full border border-white/15 bg-[#23272a]">
               <Image
                 src="/assets/portraits/about-me-poster.webp"
                 alt="Ty Pham portrait"
@@ -19,20 +19,20 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="p-5 md:p-8">
+          <div className="p-6 md:p-10">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="eyebrow">Contact ID</p>
-                <h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight md:text-[42px]">
+                <h2 className="mt-4 max-w-2xl text-4xl font-black uppercase leading-none md:text-[54px]">
                   Work with me to clean up your daily operations.
                 </h2>
               </div>
-              <span className="rounded-full border border-[#262626] px-4 py-2 text-xs font-semibold uppercase text-[#999999]">
+              <span className="meta-pill">
                 Available
               </span>
             </div>
 
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#cfcfcf]">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[#f6f6f6]">
               If your business depends on spreadsheets, WordPress stores, manual order work, or repeated reporting
               tasks, contact me and I can help turn that process into a clearer system.
             </p>
@@ -40,17 +40,17 @@ export function Contact() {
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               <a
                 href="tel:+84942192416"
-                className="rounded-[16px] border border-[#262626] bg-[#090909] p-4 transition hover:border-[#0099ff]"
+                className="rounded-[20px] border border-white/10 bg-[#050612]/58 p-4 transition hover:border-[#00b0f4]"
               >
-                <span className="block text-xs font-semibold uppercase text-[#777777]">Phone</span>
-                <span className="mt-2 block text-lg font-semibold text-white">(+84) 942192416</span>
+                <span className="block text-xs font-black uppercase text-[#babcd9]">Phone</span>
+                <span className="mt-2 block text-lg font-black text-white">(+84) 942192416</span>
               </a>
               <a
                 href="mailto:thanhy0208@gmail.com?subject=Service%20inquiry%20from%20portfolio"
-                className="rounded-[16px] border border-[#262626] bg-[#090909] p-4 transition hover:border-[#0099ff]"
+                className="rounded-[20px] border border-white/10 bg-[#050612]/58 p-4 transition hover:border-[#00b0f4]"
               >
-                <span className="block text-xs font-semibold uppercase text-[#777777]">Gmail</span>
-                <span className="mt-2 block break-all text-lg font-semibold text-white">thanhy0208@gmail.com</span>
+                <span className="block text-xs font-black uppercase text-[#babcd9]">Gmail</span>
+                <span className="mt-2 block break-all text-lg font-black text-white">thanhy0208@gmail.com</span>
               </a>
             </div>
 
