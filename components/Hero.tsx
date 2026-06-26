@@ -47,7 +47,7 @@ export function Hero() {
           </div>
 
           <div className="mt-8 grid max-w-2xl grid-cols-2 gap-3 text-sm text-[#babcd9] sm:grid-cols-4">
-            {["N8N", "Sheets", "Apps Script", "Next.js"].map((item) => (
+            {["N8N", "Sheets", "Websites", "Python"].map((item) => (
               <span key={item} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-2 text-center font-bold">
                 {item}
               </span>

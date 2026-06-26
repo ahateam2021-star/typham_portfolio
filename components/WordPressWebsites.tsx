@@ -7,6 +7,8 @@ type WordPressWebsitesProps = {
   showAllButton?: boolean;
 };
 
+const featuredWebsiteTitle = "AHAGroup Agency";
+
 function ViewAllWordPressButton({ className = "" }: { className?: string }) {
   return (
     <Link href="/wordpress-websites" className={`pill-primary ${className}`}>
@@ -18,8 +20,9 @@ function ViewAllWordPressButton({ className = "" }: { className?: string }) {
 
 export function WordPressWebsites({ showAllButton = true }: WordPressWebsitesProps) {
   const visibleProjects = showAllButton ? wordpressProjects.slice(0, 7) : wordpressProjects;
-  const featuredProject = visibleProjects[0];
-  const supportingProjects = visibleProjects.slice(1);
+  const featuredProject =
+    visibleProjects.find((project) => project.title === featuredWebsiteTitle) ?? visibleProjects[0];
+  const supportingProjects = visibleProjects.filter((project) => project.title !== featuredProject?.title);
 
   return (
     <section id="wordpress-websites" className={`section-shell ${showAllButton ? "" : "pt-28"}`}>
