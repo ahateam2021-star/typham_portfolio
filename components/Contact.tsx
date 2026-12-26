@@ -18,7 +18,7 @@ export function Contact() {
           <div className="mt-10 flex items-start gap-4 lg:mt-auto lg:pt-16">
             <Image src="/assets/portraits/me-thumb.png" alt="" width={64} height={64} className="size-16 shrink-0 rounded-full bg-ash object-cover p-1" />
             <div>
-              <p className="text-[18px] font-medium">Ty Pham</p>
+              <p className="text-[18px] font-medium">TyPham</p>
               <p className="text-smoke">Automation and internal tools developer</p>
               <a href={`mailto:${contactInfo.email}`} className="text-link mt-2 flex min-h-11 w-fit items-center break-all">
                 {contactInfo.email}
