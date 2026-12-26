@@ -1,22 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
-import { ScrollEffects } from "@/components/ScrollEffects";
+import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const bodyFont = Inter({
+// A free typeface close to Aeonik Pro, which the design system names but which needs a paid license.
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-host",
 });
 
-const displayFont = Archivo({
-  axes: ["wdth"],
-  subsets: ["latin"],
-  variable: "--font-display",
-});
-
-const title = "Typhm | AI-Assisted Business Tools and Workflow Automation";
+const title = "Typhm | Custom Business Tools and Workflow Automation";
 const description =
-  "Ty Pham uses AI tools such as Claude and Codex to build internal and external business tools, automate workflows, and create online stores.";
+  "Ty Pham uses Claude and Codex to build internal tools, customer apps, automated workflows, and online stores for small businesses.";
 
 export const metadata: Metadata = {
   title,
@@ -35,6 +29,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#fcfbf8",
 };
 
 export default function RootLayout({
@@ -43,16 +38,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html lang="en" className={hostGrotesk.variable}>
       <body>
         <a
           href="#main"
-          className="sr-only z-[60] rounded-full bg-white px-5 py-3 text-sm font-bold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[60] rounded-button bg-ink px-6 py-3 font-medium text-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
         {children}
-        <ScrollEffects />
       </body>
     </html>
   );

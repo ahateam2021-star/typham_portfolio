@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Arrow } from "@/components/ui";
+import { Wordmark } from "@/components/Wordmark";
 import { navItems } from "@/data/site-content";
 
-const homeSectionIds = ["services", "solutions", "tools", "systems", "process", "wordpress-websites", "contact"];
+const homeSectionIds = ["services", "tools", "automation", "systems", "wordpress-websites", "process", "contact"];
 
 export function Header() {
   const pathname = usePathname();
@@ -82,34 +83,24 @@ export function Header() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
+  // The contact section has its own orange button, so the header steps back there.
+  const isAtContact = pathname === "/" && activeSection === "contact";
+
   return (
-    <header
-      ref={headerRef}
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#050612]/80 backdrop-blur-xl"
-    >
-      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 md:px-7">
-        <Link href="/" onClick={closeMenu} className="flex items-center gap-3" aria-label="Typhm home">
-          <span className="grid size-10 place-items-center rounded-full bg-white">
-            <Image
-              src="/assets/brand/typhm-icon-black.png"
-              alt=""
-              width={22}
-              height={22}
-              className="size-5 object-contain"
-              priority
-            />
-          </span>
-          <span className="text-[15px] font-black uppercase text-white">typhm.</span>
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 bg-canvas">
+      <div className="shell flex h-[72px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" onClick={closeMenu} className="inline-flex min-h-11 items-center justify-self-start" aria-label="Typhm home">
+          <Wordmark />
         </Link>
 
-        <nav className="hidden items-center gap-1 text-sm font-semibold lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "true" : undefined}
-              className={`rounded-full px-4 py-2 transition-colors hover:bg-white/[0.06] hover:text-white ${
-                isActive(item.href) ? "bg-white/10 text-white" : "text-[#babcd9]"
+              className={`inline-flex min-h-11 items-center border-b-2 transition-colors hover:border-ink ${
+                isActive(item.href) ? "border-ink" : "border-transparent"
               }`}
             >
               {item.label}
@@ -117,9 +108,13 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href="/#contact" onClick={closeMenu} className="pill-primary min-h-11 whitespace-nowrap px-4 sm:px-5">
-            Get in touch
+        <div className="flex items-center gap-2 justify-self-end">
+          <Link
+            href="/#contact"
+            onClick={closeMenu}
+            className={`cta transition-opacity ${isAtContact ? "pointer-events-none invisible opacity-0" : ""}`}
+          >
+            Start a project
           </Link>
           <button
             ref={menuButtonRef}
@@ -128,9 +123,9 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             onClick={() => setIsMenuOpen((current) => !current)}
-            className="grid size-11 place-items-center rounded-full border border-white/20 bg-white/[0.06] lg:hidden"
+            className="-mr-2 grid size-11 place-items-center rounded-full lg:hidden"
           >
-            <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg viewBox="0 0 20 20" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
               {isMenuOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 7h14M3 13h14" />}
             </svg>
           </button>
@@ -138,22 +133,16 @@ export function Header() {
       </div>
 
       {isMenuOpen ? (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile"
-          className="border-t border-white/10 bg-[#050612] px-5 pb-6 pt-2 lg:hidden"
-        >
+        <nav id="mobile-menu" aria-label="Mobile" className="shell h-[calc(100dvh-72px)] overflow-y-auto bg-canvas pb-6 pt-4 lg:hidden">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={closeMenu}
-              className="flex min-h-14 items-center justify-between border-b border-white/10 text-lg font-bold text-white"
+              className="flex min-h-18 items-center justify-between border-b border-mist text-[32px] font-medium tracking-[-0.02em]"
             >
               {item.label}
-              <span aria-hidden="true" className="text-[#babcd9]">
-                →
-              </span>
+              <Arrow className="size-5" />
             </Link>
           ))}
         </nav>

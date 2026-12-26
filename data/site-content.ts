@@ -1,5 +1,12 @@
 import { tools } from "@/data/tools";
 
+export type Offer = {
+  title: string;
+  description: string;
+  examples: string[];
+  href: string;
+};
+
 export type Service = {
   title: string;
   description: string;
@@ -74,11 +81,10 @@ export type OperationProject = {
 
 export const navItems = [
   { label: "Services", href: "/#services" },
-  { label: "Solutions", href: "/#solutions" },
   { label: "Tools", href: "/tools" },
-  { label: "Systems", href: "/#systems" },
-  { label: "Process", href: "/#process" },
+  { label: "Automation", href: "/#automation" },
   { label: "Websites", href: "/wordpress-websites" },
+  { label: "Process", href: "/#process" },
 ];
 
 export const contactInfo = {
@@ -87,85 +93,84 @@ export const contactInfo = {
   phoneHref: "tel:+84942192416",
 };
 
-export const contactTopics = [
-  "Internal tool",
-  "Customer-facing tool",
-  "Workflow automation",
-  "Reporting",
-  "Product data",
-  "Website or online store",
-];
+export const contactTopics = ["Internal tool", "Customer tool", "Workflow automation", "Reporting", "Website or store"];
 
-export const toolServices = [
+export const offers: Offer[] = [
   {
     title: "Internal tools",
-    description: "Private applications that give your team one reliable place to manage daily operations.",
-    examples: [
-      "Dashboards for tasks, inventory, and requests",
-      "Approval, data entry, and status tracking tools",
-      "Reporting views for managers and finance",
-    ],
+    description: "One private place for your team to manage requests, approvals, and reports.",
+    examples: ["Dashboards", "Approvals", "Data entry"],
+    href: "/#systems",
   },
   {
-    title: "External tools",
-    description: "Customer-facing applications that make it easier to buy from you, work with you, and get answers.",
-    examples: [
-      "Order tracking pages and client portals",
-      "Quote, booking, and request forms",
-      "Online stores and product selection tools",
-    ],
+    title: "Customer tools",
+    description: "Pages where customers can order, book, and track without emailing you.",
+    examples: ["Order tracking", "Booking forms", "Client portals"],
+    href: "/tools/custom-product-fields",
+  },
+  {
+    title: "Workflow automation",
+    description: "Your apps pass data to each other and ask a person only when it matters.",
+    examples: ["Reports", "Data sync", "Notifications"],
+    href: "/#automation",
+  },
+  {
+    title: "Websites and stores",
+    description: "WordPress and Shopify stores that are easy to shop and easy to update.",
+    examples: ["Storefronts", "Product pages", "Plugins"],
+    href: "/wordpress-websites",
   },
 ];
 
 export const workflowServices = [
   {
     area: "Finance",
-    tasks: "Organize files and prepare recurring reports.",
+    tasks: "Recurring reports, ready to approve",
     steps: [
       { label: "Trigger", text: "A new file arrives, or the reporting date is reached." },
       { label: "Check", text: "Required fields and totals are checked." },
-      { label: "Update", text: "Records are added to the correct sheet or database." },
-      { label: "Review", text: "You receive a summary to approve." },
+      { label: "Update", text: "Records go to the right sheet or database." },
+      { label: "Review", text: "You approve the summary." },
     ],
   },
   {
     area: "Customer support",
-    tasks: "Sort incoming requests and prepare draft replies.",
+    tasks: "Requests sorted, replies drafted",
     steps: [
-      { label: "Trigger", text: "A customer sends an email or completes a form." },
-      { label: "Check", text: "AI identifies the topic and the urgency." },
-      { label: "Update", text: "A request is created and assigned to the right person." },
-      { label: "Review", text: "Your team edits the draft and sends the reply." },
+      { label: "Trigger", text: "A customer sends an email or a form." },
+      { label: "Check", text: "AI finds the topic and the urgency." },
+      { label: "Update", text: "The request goes to the right person." },
+      { label: "Review", text: "Your team edits the draft and sends it." },
     ],
   },
   {
     area: "Marketing",
-    tasks: "Prepare campaign drafts and content schedules.",
+    tasks: "Campaign drafts, on schedule",
     steps: [
-      { label: "Trigger", text: "A new product or campaign is added to the plan." },
+      { label: "Trigger", text: "A product is added to the plan." },
       { label: "Check", text: "Product facts and brand rules are collected." },
-      { label: "Update", text: "Text and image drafts are placed in the schedule." },
-      { label: "Review", text: "Your team approves the content before it is published." },
+      { label: "Update", text: "Text and image drafts fill the schedule." },
+      { label: "Review", text: "You approve before anything is published." },
     ],
   },
   {
-    area: "Data management",
-    tasks: "Clean and synchronize data between applications.",
+    area: "Data",
+    tasks: "One record, the same in every app",
     steps: [
-      { label: "Trigger", text: "A record changes in one of your applications." },
-      { label: "Check", text: "Formats, duplicates, and missing values are checked." },
-      { label: "Update", text: "The same record is updated in the connected applications." },
-      { label: "Review", text: "Exceptions are listed for a person to decide." },
+      { label: "Trigger", text: "A record changes in one app." },
+      { label: "Check", text: "Formats, duplicates, and gaps are checked." },
+      { label: "Update", text: "Every connected app gets the change." },
+      { label: "Review", text: "Exceptions are listed for you to decide." },
     ],
   },
   {
     area: "Operations",
-    tasks: "Keep requests, orders, and tasks up to date.",
+    tasks: "Requests and tasks, always up to date",
     steps: [
       { label: "Trigger", text: "A request, order, or task is created." },
-      { label: "Check", text: "The details are validated against your rules." },
-      { label: "Update", text: "The status is recorded in one shared place." },
-      { label: "Notify", text: "The responsible person is notified." },
+      { label: "Check", text: "The details are checked against your rules." },
+      { label: "Update", text: "The status is saved in one shared place." },
+      { label: "Notify", text: "The right person gets a message." },
     ],
   },
 ];
@@ -260,23 +265,23 @@ export const solutions: Solution[] = [
 export const operationProcess: OperationProcessStep[] = [
   {
     title: "Discover",
-    description: "We review your current process, data sources, and business goals.",
-    outcome: "A documented workflow and project scope",
+    description: "We map your current process and the data behind it.",
+    outcome: "A written scope",
   },
   {
     title: "Design",
-    description: "I define the data structure, business rules, and user experience.",
-    outcome: "A clear plan to approve before the build",
+    description: "I plan the data, the rules, and the screens.",
+    outcome: "A plan to approve",
   },
   {
     title: "Build",
-    description: "I develop the solution with Claude and Codex, review the code, and test real cases.",
-    outcome: "A tested, working system",
+    description: "I build with Claude and Codex, review the code, and test real cases.",
+    outcome: "A working system",
   },
   {
     title: "Deliver",
-    description: "I launch the system, document how it works, and train your team.",
-    outcome: "A complete handover with user guidance",
+    description: "I launch it, document it, and train your team.",
+    outcome: "A full handover",
   },
 ];
 
@@ -284,57 +289,57 @@ export const operationProjects: OperationProject[] = [
   {
     id: "system-reporting",
     shortTitle: "Reporting",
-    title: "Automated Reporting Workflow",
-    image: "/assets/automation/n8n-workflow-illustration-1.jpg",
-    imageAlt: "n8n workflow canvas beside a list of published workflows",
-    problem: "File handling, uploads, and finance reports required the same manual steps every time.",
-    built: "n8n workflows that start from a Telegram message or a schedule, organize files in Google Drive, and record data in Google Sheets.",
-    result: "Routine steps run automatically, and the team receives a summary in chat.",
+    title: "Reporting workflow",
+    image: "/assets/systems/reporting.webp",
+    imageAlt: "n8n workflow that sorts files in Google Drive and adds rows to Google Sheets",
+    problem: "Files, uploads, and finance reports were repeated by hand.",
+    built: "n8n flows that start from Telegram or a schedule, sort files in Drive, and record data in Sheets.",
+    result: "The team gets a finished summary in chat.",
     tags: ["n8n", "Telegram", "Google Drive"],
   },
   {
     id: "system-dashboard",
     shortTitle: "Order dashboard",
-    title: "Order Management System",
+    title: "Order dashboard",
     image: "/assets/tools/orders-hub.webp",
-    imageAlt: "Order dashboard with status filters, an order list, and tracking details for a sample order",
-    problem: "Order details, customer information, and supplier notes were stored in separate sheets.",
-    built: "A private web application, developed with AI-assisted coding, that reads each supplier sheet, matches customers by order ID, and groups related orders.",
-    result: "A single place to search orders, check their status, and open tracking pages.",
+    imageAlt: "Order dashboard with status filters, an order list, and tracking for a sample order",
+    problem: "Orders, customers, and supplier notes lived in separate sheets.",
+    built: "A private web app that reads each supplier sheet and matches records by order ID.",
+    result: "Search, status, and tracking share one screen.",
     tags: ["Next.js", "Tailwind CSS", "Google Sheets"],
   },
   {
     id: "system-sheets",
     shortTitle: "Operations sheet",
-    title: "Google Sheets Operations Database",
-    image: "/assets/automation/orders-sheet.jpg",
+    title: "Operations sheet",
+    image: "/assets/systems/operations-sheet.webp",
     imageAlt: "Order spreadsheet with status colors beside its Apps Script code",
-    problem: "Long order lists were difficult to read, filter, and follow up.",
-    built: "A structured spreadsheet with mapped columns, status controls, color rules, and an Apps Script menu for carrier tracking.",
-    result: "Refunds and open orders are easy to identify, with tracking available from the sheet.",
-    tags: ["Google Sheets", "Apps Script", "Formulas"],
+    problem: "Long order lists were hard to read and filter.",
+    built: "A structured Google Sheet with status rules, colors, and a tracking menu.",
+    result: "Refunds and open orders stand out at once.",
+    tags: ["Google Sheets", "Apps Script"],
   },
   {
     id: "system-mobile",
     shortTitle: "Mobile app",
-    title: "Mobile Order Application",
-    image: "/assets/automation/appsheet-interface.jpg",
-    imageAlt: "Phone screens of an AppSheet order app with order list and product detail",
-    problem: "The full order spreadsheet was difficult to use on a mobile device.",
-    built: "An AppSheet application with orders grouped by date, product photos, delivery status, and filters.",
-    result: "The team can review order information from any location.",
+    title: "Mobile order app",
+    image: "/assets/systems/mobile-app.webp",
+    imageAlt: "Phone screens of an AppSheet app with an order list and a product detail",
+    problem: "The full spreadsheet did not work on a phone.",
+    built: "An AppSheet app with product photos, delivery status, and filters.",
+    result: "The team checks orders from anywhere.",
     tags: ["AppSheet", "Google Sheets"],
   },
   {
     id: "system-export",
     shortTitle: "Order export",
-    title: "Automated Order Export",
-    image: "/assets/automation/automation-dashboard.jpg",
-    imageAlt: "Automation that sends WooCommerce orders to Google Sheets and Telegram",
-    problem: "Store orders were exported and copied into the tracking sheet by hand.",
-    built: "A daily automation that reads WooCommerce orders, maps each field, and sends the data to Google Sheets and Telegram.",
-    result: "New orders are recorded each day without manual data entry.",
-    tags: ["WooCommerce", "Make", "Telegram"],
+    title: "Daily order export",
+    image: "/assets/systems/order-export.webp",
+    imageAlt: "Make scenario that sends WooCommerce orders to Google Sheets and Telegram",
+    problem: "Store orders were copied into a sheet by hand.",
+    built: "A daily automation that maps each WooCommerce order to Sheets and Telegram.",
+    result: "New orders are recorded every day without typing.",
+    tags: ["Make", "WooCommerce", "Telegram"],
   },
 ];
 
@@ -434,7 +439,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/bestsportsteam.webp",
     href: "/wordpress-websites/bestsportsteam",
     description:
-      "A fan apparel store with a custom WooCommerce theme, shopping by sport or team, and personalized jerseys.",
+      "Shop by sport or team, with personalized jerseys and a custom theme.",
   },
   {
     title: "Gear4FanSport Redesign",
@@ -444,7 +449,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/gear4fansport.webp",
     href: "/wordpress-websites/gear4fansport-redesign",
     description:
-      "A campaign-style homepage with a full-width stadium photo, one featured product, and direct category links.",
+      "A campaign-style homepage with one featured product and direct category links.",
   },
   {
     title: "Controses",
@@ -454,7 +459,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/controses.jpg",
     href: "/wordpress-websites/controses",
     description:
-      "An online bookstore with a featured homepage slider, quick-view sections, and a layout that highlights book covers.",
+      "A calm white layout that lets the book covers stand out.",
   },
   {
     title: "AHAGroup Agency",
@@ -464,7 +469,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/ahagroup.webp",
     href: "/wordpress-websites/ahagroup-agency",
     description:
-      "An agency website with a monochrome palette, a bold accent color, and large product visuals.",
+      "A monochrome agency site with one bold accent and large product visuals.",
   },
   {
     title: "Feetlux",
@@ -474,7 +479,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/feetlux.webp",
     href: "/wordpress-websites/feetlux",
     description:
-      "An eBook store with green accents, nature-inspired visuals, and direct access to each category.",
+      "Green, nature-inspired visuals with direct access to each category.",
   },
   {
     title: "NaturalGiftsCo",
@@ -484,7 +489,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/natural-gifts.webp",
     href: "/wordpress-websites/naturalgiftsco",
     description:
-      "A natural products store with earthy tones, a vertical slider, and prominent category panels.",
+      "Earthy tones, a vertical slider, and large category panels.",
   },
   {
     title: "CraftAura",
@@ -494,7 +499,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/craftaura.webp",
     href: "/wordpress-websites/craftaura",
     description:
-      "A bags and luggage store with rich textures, a red hero section, and simple product navigation.",
+      "A bold red opening and simple navigation for bags and luggage.",
   },
   {
     title: "TimeLessCrafts",
@@ -504,7 +509,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/timelesscrafts.webp",
     href: "/wordpress-websites/timelesscrafts",
     description:
-      "A lighting store with warm tones and classic typography for handmade, vintage-inspired products.",
+      "Warm tones and classic type for handmade, vintage-inspired lighting.",
   },
   {
     title: "ShoeJS US",
@@ -514,7 +519,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/shoejs-us.webp",
     href: "/wordpress-websites/shoejs-us",
     description:
-      "A sports apparel store with bold typography and bright product imagery, centered on jerseys.",
+      "Bold type and bright product images, centered on jerseys.",
   },
   {
     title: "Gear4FanSports",
@@ -524,7 +529,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/gear4fansports.webp",
     href: "/wordpress-websites/gear4fansport",
     description:
-      "A fan merchandise store with strong team colors and clearly organized apparel categories.",
+      "Strong team colors and clearly organized apparel categories.",
   },
   {
     title: "Printsyfy",
@@ -534,7 +539,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/printsyfy.webp",
     href: "/wordpress-websites/printsyfy",
     description:
-      "A camping store with neutral tones and organized categories for packs, clothing, footwear, and sleeping gear.",
+      "Camping gear sorted into packs, clothing, footwear, and sleep.",
   },
   {
     title: "Fashion Marshall",
@@ -544,7 +549,7 @@ export const wordpressProjects: Project[] = [
     image: "/assets/projects/fashion-marshall.jpg",
     href: "/wordpress-websites/fashion-marshall",
     description:
-      "A sneaker store with large product images and a bold layout for new releases.",
+      "Large product images and a bold layout for new sneaker releases.",
   },
 ];
 

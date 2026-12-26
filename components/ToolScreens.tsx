@@ -17,9 +17,9 @@ function DialogButton({ label, onClick, path }: { label: string; onClick: () => 
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border border-white/20 transition-colors hover:border-white"
+      className="grid size-11 place-items-center rounded-full border border-mist transition-colors hover:border-ink"
     >
-      <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={path} />
       </svg>
     </button>
@@ -37,7 +37,7 @@ export function ToolScreens({ screens }: ToolScreensProps) {
   }
 
   // Side panels are tall and narrow, so they need a taller stage on small screens.
-  const stageClass = screens.every(isPortrait) ? "aspect-[4/5] sm:aspect-[16/11]" : "aspect-[16/11]";
+  const stageClass = screens.every(isPortrait) ? "aspect-[4/5] sm:aspect-[16/12]" : "aspect-[16/11]";
 
   const step = (offset: number) => (activeIndex + offset + screens.length) % screens.length;
 
@@ -81,7 +81,7 @@ export function ToolScreens({ screens }: ToolScreensProps) {
 
   return (
     <>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-8">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-10">
         <div
           role="tablist"
           aria-label="Screens"
@@ -107,15 +107,18 @@ export function ToolScreens({ screens }: ToolScreensProps) {
                   setActiveIndex(index);
                   event.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
                 }}
-                className={`min-h-11 shrink-0 snap-center rounded-full border px-5 text-left text-sm font-semibold transition-colors lg:rounded-none lg:border-0 lg:border-t lg:border-white/15 lg:px-0 lg:py-4 lg:text-lg lg:font-bold lg:last:border-b ${
+                className={`min-h-11 shrink-0 snap-center rounded-pill border px-5 text-left font-medium transition-colors lg:rounded-none lg:border-0 lg:border-t lg:border-mist lg:px-0 lg:py-4 lg:text-[18px] lg:last:border-b ${
                   isActive
-                    ? "border-white bg-white text-black lg:bg-transparent lg:text-white"
-                    : "border-white/20 text-[#babcd9] hover:text-white"
+                    ? "border-ink bg-ink text-canvas lg:bg-transparent lg:text-ink"
+                    : "border-mist hover:border-ink lg:hover:underline lg:hover:underline-offset-4"
                 }`}
               >
-                {screen.title}
+                <span className="flex items-center gap-3">
+                  <span aria-hidden="true" className={`hidden size-2 shrink-0 rounded-full lg:block ${isActive ? "bg-ember" : "bg-mist"}`} />
+                  {screen.title}
+                </span>
                 {isActive ? (
-                  <span className="mt-1.5 hidden text-base font-normal leading-7 text-[#babcd9] lg:block">
+                  <span className="mt-1 hidden pl-5 text-[16px] font-normal leading-normal text-smoke lg:block">
                     {screen.description}
                   </span>
                 ) : null}
@@ -129,7 +132,7 @@ export function ToolScreens({ screens }: ToolScreensProps) {
             type="button"
             onClick={openDialog}
             aria-label={`Enlarge screen: ${activeScreen.title}`}
-            className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-[24px] border border-white/12 bg-[#171924] ${stageClass}`}
+            className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-card bg-ash ${stageClass}`}
           >
             <Image
               key={activeScreen.src}
@@ -137,18 +140,18 @@ export function ToolScreens({ screens }: ToolScreensProps) {
               alt={activeScreen.alt}
               fill
               sizes="(max-width: 1024px) 100vw, 1000px"
-              className={`flow-in object-contain ${isPortrait(activeScreen) ? "p-3 sm:p-6" : "p-2 sm:p-4"}`}
+              className={`swap-in object-contain ${isPortrait(activeScreen) ? "p-4 sm:p-6" : "p-3 sm:p-6"}`}
             />
             <span
               aria-hidden="true"
-              className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-[#050612] text-white transition-colors group-hover:bg-white group-hover:text-black sm:bottom-5 sm:right-5"
+              className="absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-ink text-canvas sm:bottom-5 sm:right-5"
             >
-              <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" />
               </svg>
             </span>
           </button>
-          <p className="mt-4 leading-7 text-[#babcd9] lg:hidden">{activeScreen.description}</p>
+          <p className="mt-4 text-smoke lg:hidden">{activeScreen.description}</p>
         </div>
       </div>
 
@@ -160,13 +163,13 @@ export function ToolScreens({ screens }: ToolScreensProps) {
         onClose={() => {
           document.documentElement.style.overflow = "";
         }}
-        className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-[1500px] overflow-hidden rounded-[24px] border border-white/15 bg-[#171924] text-white backdrop:bg-[#050612]/90"
+        className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-[1500px] overflow-hidden rounded-card bg-canvas text-ink backdrop:bg-ink/80"
       >
         <div className="flex h-[calc(100dvh-1.5rem)] flex-col">
-          <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6">
-            <p className="min-w-0 font-bold" aria-live="polite">
+          <div className="flex items-center justify-between gap-4 border-b border-mist px-4 py-3 sm:px-6">
+            <p className="min-w-0 font-medium" aria-live="polite">
               {activeScreen.title}
-              <span className="block text-sm font-normal tabular-nums text-[#babcd9] sm:ml-3 sm:inline">
+              <span className="block font-normal tabular-nums text-smoke sm:ml-3 sm:inline">
                 {activeIndex + 1} of {screens.length}
               </span>
             </p>
@@ -177,7 +180,7 @@ export function ToolScreens({ screens }: ToolScreensProps) {
             </div>
           </div>
           {/* On phones, wide screens keep a readable size and scroll sideways. */}
-          <div key={activeScreen.src} className="flex min-h-0 flex-1 overflow-auto overscroll-contain bg-[#050612] p-2 sm:p-4">
+          <div key={activeScreen.src} className="flex min-h-0 flex-1 overflow-auto overscroll-contain bg-ash p-2 sm:p-4">
             <Image
               src={activeScreen.src}
               alt={activeScreen.alt}
@@ -188,7 +191,7 @@ export function ToolScreens({ screens }: ToolScreensProps) {
               }`}
             />
           </div>
-          <p className="border-t border-white/10 px-4 py-3 text-sm leading-6 text-[#babcd9] sm:px-6">
+          <p className="border-t border-mist px-4 py-3 text-smoke sm:px-6">
             {activeScreen.description}
             {isPortrait(activeScreen) ? null : <span className="sm:hidden"> Swipe the image to see all of it.</span>}
           </p>

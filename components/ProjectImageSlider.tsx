@@ -2,11 +2,18 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Arrow } from "@/components/ui";
 import type { DetailImage } from "@/data/wordpress-details";
 
 type ProjectImageSliderProps = {
   images: DetailImage[];
 };
+
+/** "CraftAura homepage slider featuring hiking bags" reads as "Hiking bags" under the picture. */
+function toCaption(alt: string) {
+  const caption = alt.replace(/^.*homepage slider featuring (an? )?/, "");
+  return caption.charAt(0).toUpperCase() + caption.slice(1);
+}
 
 export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -27,80 +34,51 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
   };
 
   return (
-    <div className="project-slider surface-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#050612]/70 px-5 py-4">
-        <p className="text-sm font-semibold text-white">{activeImage.alt}</p>
-        <p className="meta-pill">
-          {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
-        </p>
-      </div>
-      <div
-        className="relative grid place-items-center bg-[#050612]"
-        style={{
-          aspectRatio: `${frameAspectRatio}`,
-          maxHeight: "760px",
-        }}
-      >
+    <div>
+      <div className="stage grid place-items-center border border-mist" style={{ aspectRatio: `${frameAspectRatio}`, maxHeight: "760px" }}>
         {images.map((image, index) => (
-          <div
+          <Image
             key={image.src}
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(max-width: 1248px) 100vw, 1200px"
             aria-hidden={index === activeIndex ? undefined : true}
-            className={`absolute inset-0 flex items-center justify-center p-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              index === activeIndex
-                ? "translate-x-0 scale-100 blur-0 opacity-100"
-                : "pointer-events-none translate-x-6 scale-[0.985] opacity-0"
+            className={`absolute inset-0 size-full object-contain transition-opacity duration-300 ${
+              index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              sizes="(max-width: 1540px) 100vw, 1492px"
-              className="h-auto max-h-full w-auto max-w-full object-contain"
-              priority={index === 0}
-            />
-          </div>
+            priority={index === 0}
+          />
         ))}
+      </div>
 
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className="text-smoke" aria-live="polite">
+          {toCaption(activeImage.alt)}
+        </p>
         {images.length > 1 ? (
-          <>
-            <button
-              type="button"
-              aria-label="Show previous slide"
-              onClick={showPrevious}
-              className="absolute left-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#00b0f4] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
-            >
-              <span aria-hidden="true">‹</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Show next slide"
-              onClick={showNext}
-              className="absolute right-4 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-3xl leading-none text-white backdrop-blur transition hover:border-[#00b0f4] hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
-            >
-              <span aria-hidden="true">›</span>
-            </button>
-          </>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <p className="mr-2 tabular-nums">
+              {activeIndex + 1} of {images.length}
+            </p>
+            {[
+              { direction: "left", label: "Previous image", onClick: showPrevious },
+              { direction: "right", label: "Next image", onClick: showNext },
+            ].map((button) => (
+              <button
+                key={button.label}
+                type="button"
+                aria-label={button.label}
+                onClick={button.onClick}
+                className="grid size-11 place-items-center rounded-full border border-mist transition-colors hover:border-ink"
+              >
+                <Arrow direction={button.direction === "left" ? "left" : "right"} className="size-4" />
+              </button>
+            ))}
+          </div>
         ) : null}
       </div>
-
-      {images.length > 1 ? (
-        <div className="flex items-center justify-center gap-2 border-t border-white/10 bg-[#050612]/70 px-5 py-4">
-          {images.map((image, index) => (
-            <button
-              key={image.src}
-              type="button"
-              aria-label={`Show slide ${index + 1}`}
-              aria-current={index === activeIndex ? "true" : undefined}
-              onClick={() => setActiveIndex(index)}
-              className={`h-2.5 rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4] ${
-                index === activeIndex ? "w-9 bg-[#5865f2]" : "w-2.5 bg-white/25 hover:bg-white/55"
-              }`}
-            />
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { ContactPrompt } from "@/components/ContactPrompt";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { SectionHeading } from "@/components/SectionHeading";
+import { PageHeading } from "@/components/PageHeading";
 import { WebsiteGallery } from "@/components/WebsiteGallery";
 
 export const metadata: Metadata = {
   title: "WordPress Websites | Typhm Portfolio",
-  description: "WordPress ecommerce and business website projects by Typhm.",
+  description: "WordPress stores and business websites designed and built by Typhm.",
 };
 
 export default function WordPressWebsitesPage() {
@@ -15,14 +15,13 @@ export default function WordPressWebsitesPage() {
     <>
       <Header />
       <main id="main">
-        <section className="section-shell pt-32 md:pt-36">
-          <SectionHeading
-            as="h1"
-            title="WordPress stores and business websites"
-            description="Browse projects by industry and open each one to review its homepage, key screens, and full page design."
+        <div className="shell">
+          <PageHeading
+            title="Stores and business websites"
+            description="A selection of WordPress projects. Open one to see its key screens and full page design."
           />
           <WebsiteGallery />
-        </section>
+        </div>
         <ContactPrompt />
       </main>
       <Footer />

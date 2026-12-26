@@ -1,41 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Wordmark } from "@/components/Wordmark";
 import { contactInfo, navItems } from "@/data/site-content";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#050612]/70">
-      <div className="mx-auto grid max-w-[1240px] gap-8 px-5 py-12 md:grid-cols-[1.2fr_0.8fr_0.8fr] md:px-7">
-        <div>
-          <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-full bg-white">
-              <Image src="/assets/brand/typhm-icon-black.png" alt="" width={22} height={22} className="size-5" />
-            </span>
-            <p className="text-lg font-black uppercase">typhm.</p>
-          </div>
-          <p className="mt-4 max-w-md text-sm leading-6 text-[#babcd9]">
-            AI-assisted internal and external tools, workflow automation, and websites for growing businesses.
-          </p>
-        </div>
-
-        <nav className="grid gap-3 text-sm text-[#babcd9]" aria-label="Footer">
-          <p className="font-bold text-white">Explore</p>
+    <footer className="shell mt-24">
+      <div className="flex flex-col gap-x-10 gap-y-4 border-t border-mist py-10 lg:flex-row lg:items-center lg:justify-between">
+        <Link href="/" aria-label="Typhm home" className="inline-flex min-h-11 w-fit items-center">
+          <Wordmark />
+        </Link>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="w-fit hover:text-white">
+            <Link key={item.href} href={item.href} className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">
               {item.label}
             </Link>
           ))}
         </nav>
-
-        <div className="grid content-start gap-3 text-sm text-[#babcd9]">
-          <p className="font-bold text-white">Contact</p>
-          <a href={`mailto:${contactInfo.email}`} className="break-all hover:text-white">
-            {contactInfo.email}
-          </a>
-          <a href={contactInfo.phoneHref} className="hover:text-white">
-            {contactInfo.phoneLabel}
-          </a>
-        </div>
+        <a href={`mailto:${contactInfo.email}`} className="text-link inline-flex min-h-11 w-fit items-center break-all">
+          {contactInfo.email}
+        </a>
       </div>
     </footer>
   );

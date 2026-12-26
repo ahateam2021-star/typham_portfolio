@@ -37,61 +37,53 @@ export function ContactForm() {
   };
 
   return (
-    <div className="mt-8">
+    <div className="rounded-card border border-mist p-5 md:p-8">
       <fieldset>
-        <legend className="font-semibold">Which services do you need?</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {contactTopics.map((topic) => {
-            const isSelected = selectedTopics.includes(topic);
-
-            return (
-              <button
-                key={topic}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => toggleTopic(topic)}
-                className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  isSelected
-                    ? "border-white bg-white text-black"
-                    : "border-white/25 text-[#f6f6f6] hover:border-white"
-                }`}
-              >
-                {topic}
-              </button>
-            );
-          })}
+        <legend className="text-[18px] font-medium">What do you need?</legend>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {contactTopics.map((topic) => (
+            <button
+              key={topic}
+              type="button"
+              aria-pressed={selectedTopics.includes(topic)}
+              onClick={() => toggleTopic(topic)}
+              className="choice"
+            >
+              {topic}
+            </button>
+          ))}
         </div>
       </fieldset>
 
-      <label htmlFor="contact-details" className="mt-7 block font-semibold">
-        Describe your current process <span className="font-normal text-[#babcd9]">(optional)</span>
+      <label htmlFor="contact-details" className="mt-8 block text-[18px] font-medium">
+        How does it work today? <span className="font-normal">(optional)</span>
       </label>
       <textarea
         id="contact-details"
-        rows={3}
+        rows={4}
         value={details}
         onChange={(event) => {
           setCopyStatus("idle");
           setDetails(event.target.value);
         }}
-        placeholder="Example: our team exports orders each morning and copies them into a spreadsheet."
-        className="mt-3 block w-full resize-y rounded-2xl border border-white/25 bg-[#050612] p-4 text-base leading-7 text-white placeholder:text-[#99aab5]"
+        placeholder="We copy data from emails into a sheet every morning."
+        className="mt-4 block w-full resize-y rounded-xl border border-smoke/60 bg-transparent p-4 placeholder:text-smoke/70"
       />
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <a className="pill-primary" href={mailHref}>
-          Prepare email
+        <a className="cta" href={mailHref}>
+          Open email draft
         </a>
-        <button type="button" className="pill-secondary" onClick={copyMessage}>
+        <button type="button" className="ghost" onClick={copyMessage}>
           {copyStatus === "copied" ? "Message copied" : "Copy message"}
         </button>
       </div>
-      <p className="mt-4 text-sm leading-6 text-[#babcd9]" role="status">
+      <p className="mt-5 text-smoke" role="status">
         {copyStatus === "failed"
           ? `Your browser blocked copying. Please email ${contactInfo.email} directly.`
           : copyStatus === "copied"
             ? `Paste it into an email to ${contactInfo.email}.`
-            : "This opens your email app with the message ready. Nothing is sent until you send it."}
+            : "Nothing is sent until you press send in your email app."}
       </p>
     </div>
   );

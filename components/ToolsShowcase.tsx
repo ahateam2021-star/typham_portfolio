@@ -1,21 +1,22 @@
-import Link from "next/link";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ToolGallery } from "@/components/ToolGallery";
+import { SectionHeader } from "@/components/SectionHeader";
+import { ToolCard } from "@/components/ToolCard";
+import { ArrowPill } from "@/components/ui";
 import { featuredTools } from "@/data/tools";
+
+// Wide and narrow cards take turns, so the rows do not read as a plain grid.
+const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
 
 export function ToolsShowcase() {
   return (
-    <section id="tools" className="section-shell">
-      <SectionHeading
-        title="Custom tools and applications"
-        description="A selection of desktop applications, browser extensions, and store plugins, each built to remove a specific manual task. Screens show sample data."
-      />
-      <ToolGallery tools={featuredTools} />
-      <div className="mt-10">
-        <Link href="/tools" className="pill-primary">
-          Browse all tools
-          <span aria-hidden="true">→</span>
-        </Link>
+    <section id="tools" className="shell section">
+      <SectionHeader label="Tools" count="16+" title="Each tool removes one slow, manual step" />
+      <div className="grid gap-x-6 gap-y-12 md:grid-cols-12 md:gap-y-16">
+        {featuredTools.map((tool, index) => (
+          <ToolCard key={tool.id} tool={tool} className={spans[index]} coverClassName="aspect-[4/3] md:aspect-auto md:h-[300px] lg:h-[440px]" />
+        ))}
+      </div>
+      <div className="mt-14 flex justify-center">
+        <ArrowPill href="/tools">All tools</ArrowPill>
       </div>
     </section>
   );

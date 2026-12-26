@@ -11,7 +11,6 @@ export type ToolNote = {
 };
 
 export type ToolDetail = {
-  overview: string;
   outcome: string;
   steps: ToolNote[];
   screens: ToolScreen[];
@@ -22,8 +21,6 @@ export type ToolDetail = {
 // Kept apart from tools.ts, so the gallery does not send this text to the browser.
 export const toolDetails: Record<string, ToolDetail> = {
   "productops-studio": {
-    overview:
-      "ProductOps Studio brings the full catalog process into one desktop application. It is organized in the order the work happens: get products, prepare them, then publish. Each area opens as a short guided setup with a review step before anything runs.",
     outcome: "A catalog can move from source pages to a store-ready import in one place, with a record of every run.",
     steps: [
       { title: "Get products", description: "Collect items from supported store pages, or build new products from options and templates." },
@@ -93,9 +90,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       { title: "Many store platforms", description: "Reads catalogs from Shopify, WooCommerce, Etsy, BigCommerce, Magento, Wix, and several marketplaces." },
       { title: "AI-assisted page reading", description: "Claude or Codex can identify how a store page is built, so less setup is needed." },
       { title: "Audit and repair", description: "Finds catalog errors and shows a trial run before it changes a file." },
-      { title: "Resumable work", description: "Long jobs save their progress and can continue after an interruption." },
       { title: "Image hosting", description: "Uploads image folders, replaces links in a CSV, and tests that each link opens." },
-      { title: "Product creation", description: "Builds variants from options, pricing rules, and reusable templates." },
     ],
     safeguards: [
       "Nothing is collected or published until the user starts the run.",
@@ -103,8 +98,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "product-link-miner": {
-    overview:
-      "Product Link Miner works in the browser side panel, next to the store page being reviewed. It offers three clear tasks: discover links, extract details, and create a store import. Each task follows the same path from source to results.",
     outcome: "Product research becomes a repeatable process with clean files at the end.",
     steps: [
       { title: "Choose a task", description: "Start with links, product details, or a store import file." },
@@ -157,9 +150,7 @@ export const toolDetails: Record<string, ToolDetail> = {
     features: [
       { title: "Handles different page types", description: "Supports single pages, next buttons, load more buttons, and infinite scroll." },
       { title: "Current page or batch", description: "Works on the open tab or on a list of links." },
-      { title: "Editable selectors", description: "Advanced users can correct a field with their own page selector." },
       { title: "Run history", description: "Compare runs, retry failed pages, and return to earlier results." },
-      { title: "Saved site profiles", description: "Settings for each site can be used again." },
       { title: "Flexible export", description: "CSV, text file, or a direct copy to a spreadsheet." },
     ],
     safeguards: [
@@ -167,8 +158,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "etsy-order-studio": {
-    overview:
-      "Etsy Order Studio reads Etsy sale notifications in Gmail and turns them into structured rows. The user selects the emails and the column layout, checks the preview, then exports.",
     outcome: "Order details reach the tracking sheet in a consistent layout, without retyping.",
     steps: [
       { title: "Select emails", description: "Use the open email or choose several from the inbox." },
@@ -212,8 +201,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "custom-product-fields": {
-    overview:
-      "Custom Product Fields lets a store team create personalization forms without editing each product. A preset holds the fields and the rules that decide where the form appears. Shoppers see a live preview of the name and number as they type.",
     outcome: "One preset can serve many products, and each request arrives with the order.",
     steps: [
       { title: "Create a preset", description: "Name it and write the heading that shoppers will see." },
@@ -273,10 +260,8 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
     features: [
       { title: "Seven field types", description: "Text, long text, number, dropdown, radio, checkbox, and image upload." },
-      { title: "Clear priority", description: "When several presets match, the first one in the list is used." },
       { title: "Live preview", description: "The back of the jersey updates as the shopper types." },
       { title: "Saved with the order", description: "Answers appear in the cart, the order, and the order emails." },
-      { title: "Portable setup", description: "Import and export presets as a JSON file." },
       { title: "Checked uploads", description: "Customer image files are verified before they are accepted." },
     ],
     safeguards: [
@@ -285,8 +270,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "promptdeck": {
-    overview:
-      "PromptDeck stores the prompts and reference images a team uses to create product visuals in ChatGPT. A user picks a template, adds the new design, and pastes the complete request in one step.",
     outcome: "Image requests stay consistent between products and between team members.",
     steps: [
       { title: "Pick a template", description: "Each template holds a prompt and its images in a fixed order." },
@@ -340,7 +323,6 @@ export const toolDetails: Record<string, ToolDetail> = {
       { title: "Ordered reference images", description: "Images are attached in the same order every time." },
       { title: "Follow-up phases", description: "Add up to five prompts to run after the first one." },
       { title: "Smart placeholders", description: "Image counts are filled into the prompt automatically." },
-      { title: "Popup or side panel", description: "Use the layout that suits the screen." },
       { title: "Portable library", description: "Export or import templates, prompts, and images as a ZIP file." },
     ],
     safeguards: [
@@ -349,8 +331,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "epub-to-pdf": {
-    overview:
-      "EPUB to PDF Studio gives real control over how an eBook looks as a PDF. The preview uses the same engine as the final file, so the page on screen matches the page that is saved.",
     outcome: "Several books can be converted in one batch, with a content check after each one.",
     steps: [
       { title: "Add books", description: "Drop in one or more files to build a queue." },
@@ -401,9 +381,7 @@ export const toolDetails: Record<string, ToolDetail> = {
       },
     ],
     features: [
-      { title: "Reading presets", description: "Book, tablet, phone, print, and night layouts." },
       { title: "Accurate preview", description: "The preview and the final file use the same layout engine." },
-      { title: "Batch queue", description: "One design can be applied to every book in the list." },
       { title: "Content check", description: "Text and images are compared after conversion." },
       { title: "Searchable scans", description: "Text recognition makes scanned pages searchable." },
       { title: "More formats", description: "Also accepts CBZ, FB2, HTML, and plain text files." },
@@ -414,8 +392,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "parceltrack-extractor": {
-    overview:
-      "ParcelTrack Extractor supports the full tracking check. It splits long lists into batches that carriers accept, reads the results page, and combines everything into one table.",
     outcome: "Delivery statuses from several carriers end up in one clean export.",
     steps: [
       { title: "Prepare batches", description: "Paste all tracking numbers and copy each batch in order." },
@@ -460,8 +436,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "catalog-crawler": {
-    overview:
-      "Catalog Crawler Automation runs a four-step pipeline for a multi-team sports catalog. Each step has its own card, status, and output folder, and one button runs the full process.",
     outcome: "A long manual routine becomes one supervised run, with every step visible.",
     steps: [
       { title: "Collect links", description: "Read the source file and gather new product links." },
@@ -506,8 +480,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "sports-sheet-studio": {
-    overview:
-      "Sports Sheet Studio opens beside a Google Sheet and prepares product rows for a Shopify import. It suggests the team from the sheet title, checks the data, and shows the planned changes for approval.",
     outcome: "Product sheets follow the same naming, tagging, and SKU rules before import.",
     steps: [
       { title: "Confirm the team", description: "The extension suggests the team and league. The user confirms." },
@@ -551,11 +523,9 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
     features: [
       { title: "Team recognition", description: "Knows more than 1,000 college teams and the major professional leagues." },
-      { title: "Inline corrections", description: "Fix product titles inside the review panel." },
       { title: "Unique SKUs", description: "Creates readable codes and checks that none are repeated." },
       { title: "Size decisions", description: "The user decides whether unsupported sizes stay or go." },
       { title: "One safe update", description: "Changes are applied together, not cell by cell." },
-      { title: "Quick filters", description: "Focus on one product type at a time." },
     ],
     safeguards: [
       "Nothing is written to the sheet until the user approves the review.",
@@ -563,8 +533,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "sheet-image-viewer": {
-    overview:
-      "Sheet Image Viewer is a small macOS window that sits beside a spreadsheet. It turns columns of image links into real pictures, grouped by row, so visual checks are quick.",
     outcome: "Wrong, missing, or duplicate product photos are easier to find before publishing.",
     steps: [
       { title: "Open a source", description: "Connect to Excel, open a file, or paste a copied range." },
@@ -609,7 +577,6 @@ export const toolDetails: Record<string, ToolDetail> = {
       { title: "Works with common files", description: "Excel, CSV, XLS, and ODS, plus copied ranges." },
       { title: "Live Excel connection", description: "Reads the workbook that is already open." },
       { title: "Detailed conditions", description: "Combine up to eight field conditions." },
-      { title: "Edit with undo", description: "Change a link in place and undo it within 60 seconds." },
       { title: "Large sheets", description: "Stays responsive with 10,000 rows." },
     ],
     safeguards: [
@@ -617,8 +584,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "image-copy": {
-    overview:
-      "Image Copy and Sheets Viewer collects product images from web pages and places them into a sheet in the right order. Three tabs cover the work: copying, page images, and sheet images.",
     outcome: "Image collection takes fewer clicks and keeps its order.",
     steps: [
       { title: "Point and copy", description: "Hover over an image and use the normal copy shortcut." },
@@ -663,7 +628,6 @@ export const toolDetails: Record<string, ToolDetail> = {
       { title: "Link or image", description: "Copy the image address or the picture itself." },
       { title: "Session history", description: "Keeps the last 50 copies." },
       { title: "Gallery detection", description: "Recognizes the main product gallery on a page." },
-      { title: "Sheet preview", description: "View, filter, and group images from Google Sheets." },
       { title: "Export", description: "Save image lists as CSV or JSON." },
     ],
     safeguards: [
@@ -671,8 +635,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "image-compressor": {
-    overview:
-      "Auto Image Compressor runs quietly in the macOS menu bar. It watches a folder, compresses each new image that matches the rules, and checks the result before it is kept.",
     outcome: "New images are ready for the web without a manual conversion step.",
     steps: [
       { title: "Choose folders", description: "A four-step setup selects the source and output folders." },
@@ -734,8 +696,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "size-chart": {
-    overview:
-      "Size Chart Popup places the right size chart where shoppers need it, next to the size options. The store team manages charts by product category and can use a table, a custom layout, or a shortcode.",
     outcome: "Shoppers can check measurements without leaving the product page.",
     steps: [
       { title: "Create a chart", description: "Add a table or custom content in WordPress." },
@@ -787,8 +747,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "product-blocks": {
-    overview:
-      "Category Product Blocks manages shared content in one place, such as care instructions, delivery details, or seasonal notices. Each block is linked to product categories and appears on every matching product.",
     outcome: "One edit updates every related product page.",
     steps: [
       { title: "Write the block", description: "Use the WordPress editor or Elementor." },
@@ -833,8 +791,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
   },
   "video-downloader": {
-    overview:
-      "Video Download Manager guides the user through four steps: link, options, download, and done. It suits teams that save their own or permitted videos for editing, training, or reference.",
     outcome: "Saving, trimming, and captioning happen in one application.",
     steps: [
       { title: "Add a link", description: "Paste one link, several links, or a playlist." },
@@ -880,17 +836,13 @@ export const toolDetails: Record<string, ToolDetail> = {
       { title: "Quality choice", description: "Save up to 2160p when the source provides it." },
       { title: "Audio only", description: "Export MP3 or M4A files." },
       { title: "Short clips", description: "Set a start and end time to save only one part." },
-      { title: "Subtitle options", description: "Save as a file, include in the video, or display permanently." },
       { title: "Playlists", description: "Add up to 500 items at once." },
-      { title: "Compatible files", description: "Convert videos that standard players cannot open." },
     ],
     safeguards: [
       "Intended for videos the user owns or has permission to save.",
     ],
   },
   "speech-api": {
-    overview:
-      "This project turns an open-source speech model into a private service that other applications can use. An application sends a short English text and receives an MP3 file.",
     outcome: "Applications can add spoken audio without a fee for each request.",
     steps: [
       { title: "Send a request", description: "The application sends text, a voice, and a speed." },
@@ -934,7 +886,6 @@ export const toolDetails: Record<string, ToolDetail> = {
     ],
     features: [
       { title: "Protected access", description: "Each request needs a secret token and uses HTTPS." },
-      { title: "Two voices", description: "American and British English, with adjustable speed." },
       { title: "Clear errors", description: "Each error code explains the cause and the fix." },
       { title: "Standard hosting", description: "Runs in Docker without a graphics card." },
       { title: "Developer documentation", description: "Covers setup, limits, errors, and examples." },

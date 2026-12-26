@@ -13,6 +13,8 @@ export type Tool = {
   title: string;
   type: string;
   group: ToolGroup;
+  /** One wide screen, or two tall side panels. */
+  cover: string[];
   image: string;
   imageAlt: string;
   summary: string;
@@ -25,6 +27,7 @@ export type Tool = {
 export const tools: Tool[] = [
   {
     id: "productops-studio",
+    cover: ["/assets/tools/productops-studio/home.webp"],
     title: "ProductOps Studio",
     type: "Desktop application",
     group: "Product data",
@@ -36,6 +39,7 @@ export const tools: Tool[] = [
   },
   {
     id: "product-link-miner",
+    cover: ["/assets/tools/product-link-miner/tasks.webp", "/assets/tools/product-link-miner/results.webp"],
     title: "Product Link Miner",
     type: "Chrome extension",
     group: "Product data",
@@ -47,6 +51,7 @@ export const tools: Tool[] = [
   },
   {
     id: "etsy-order-studio",
+    cover: ["/assets/tools/etsy-order-studio/orders.webp"],
     title: "Etsy Order Studio",
     type: "Chrome extension",
     group: "Order operations",
@@ -58,6 +63,7 @@ export const tools: Tool[] = [
   },
   {
     id: "custom-product-fields",
+    cover: ["/assets/tools/custom-product-fields/mobile.webp", "/assets/tools/custom-product-fields/rules-panel.webp"],
     title: "Custom Product Fields",
     type: "WooCommerce plugin",
     group: "WooCommerce plugins",
@@ -69,6 +75,7 @@ export const tools: Tool[] = [
   },
   {
     id: "promptdeck",
+    cover: ["/assets/tools/promptdeck/library.webp"],
     title: "PromptDeck",
     type: "Chrome extension",
     group: "Images and content",
@@ -80,6 +87,7 @@ export const tools: Tool[] = [
   },
   {
     id: "epub-to-pdf",
+    cover: ["/assets/tools/epub-to-pdf/design.webp"],
     title: "EPUB to PDF Studio",
     type: "Desktop application",
     group: "Documents and media",
@@ -91,6 +99,7 @@ export const tools: Tool[] = [
   },
   {
     id: "parceltrack-extractor",
+    cover: ["/assets/tools/parceltrack-extractor/results.webp"],
     title: "ParcelTrack Extractor",
     type: "Chrome extension",
     group: "Order operations",
@@ -102,6 +111,7 @@ export const tools: Tool[] = [
   },
   {
     id: "catalog-crawler",
+    cover: ["/assets/tools/catalog-crawler/complete.webp"],
     title: "Catalog Crawler Automation",
     type: "Desktop application",
     group: "Product data",
@@ -113,6 +123,7 @@ export const tools: Tool[] = [
   },
   {
     id: "sports-sheet-studio",
+    cover: ["/assets/tools/sports-sheet-studio/overview.webp", "/assets/tools/sports-sheet-studio/review.webp"],
     title: "Sports Sheet Studio",
     type: "Chrome extension",
     group: "Product data",
@@ -124,6 +135,7 @@ export const tools: Tool[] = [
   },
   {
     id: "sheet-image-viewer",
+    cover: ["/assets/tools/sheet-image-viewer/rows.webp"],
     title: "Sheet Image Viewer",
     type: "macOS application",
     group: "Images and content",
@@ -135,6 +147,7 @@ export const tools: Tool[] = [
   },
   {
     id: "image-copy",
+    cover: ["/assets/tools/image-copy/queue.webp", "/assets/tools/image-copy/page-images.webp"],
     title: "Image Copy and Sheets Viewer",
     type: "Chrome extension",
     group: "Images and content",
@@ -146,6 +159,7 @@ export const tools: Tool[] = [
   },
   {
     id: "image-compressor",
+    cover: ["/assets/tools/image-compressor/setup.webp"],
     title: "Auto Image Compressor",
     type: "macOS application",
     group: "Images and content",
@@ -157,6 +171,7 @@ export const tools: Tool[] = [
   },
   {
     id: "size-chart",
+    cover: ["/assets/tools/size-chart/popup.webp"],
     title: "Size Chart Popup",
     type: "WooCommerce plugin",
     group: "WooCommerce plugins",
@@ -168,6 +183,7 @@ export const tools: Tool[] = [
   },
   {
     id: "product-blocks",
+    cover: ["/assets/tools/product-blocks/editor.webp"],
     title: "Category Product Blocks",
     type: "WooCommerce plugin",
     group: "WooCommerce plugins",
@@ -179,6 +195,7 @@ export const tools: Tool[] = [
   },
   {
     id: "video-downloader",
+    cover: ["/assets/tools/video-downloader/options.webp"],
     title: "Video Download Manager",
     type: "Desktop application",
     group: "Documents and media",
@@ -190,6 +207,7 @@ export const tools: Tool[] = [
   },
   {
     id: "speech-api",
+    cover: ["/assets/tools/speech-api/start.webp"],
     title: "Speech API Deployment",
     type: "Self-hosted API",
     group: "Documents and media",
