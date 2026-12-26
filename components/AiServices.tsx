@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/SectionHeading";
-import { toolServices, workflowServices } from "@/data/site-content";
+import { WorkflowExplorer } from "@/components/WorkflowExplorer";
+import { toolServices } from "@/data/site-content";
 
 export function AiServices() {
   return (
@@ -40,14 +41,7 @@ export function AiServices() {
               happens. AI steps can read, sort, and summarize text where fixed rules are not enough.
             </p>
           </div>
-          <dl className="divide-y divide-white/12 border-y border-white/12">
-            {workflowServices.map((workflow) => (
-              <div key={workflow.area} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
-                <dt className="font-bold text-white">{workflow.area}</dt>
-                <dd className="leading-7 text-[#babcd9]">{workflow.tasks}</dd>
-              </div>
-            ))}
-          </dl>
+          <WorkflowExplorer />
         </div>
       </div>
 

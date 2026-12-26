@@ -18,7 +18,7 @@ export function WordPressWebsites() {
     <section id="wordpress-websites" className="section-shell">
       <SectionHeading
         title="Websites for stores and businesses"
-        description={`${wordpressProjects.length} WordPress projects across retail, publishing, and professional services, each with a tailored design and product structure.`}
+        description="A selection of WordPress projects across retail, publishing, and professional services, each with a tailored design and product structure."
       />
 
       <Link
@@ -60,7 +60,7 @@ export function WordPressWebsites() {
 
       <div className="mt-10">
         <Link href="/wordpress-websites" className="pill-primary">
-          View all {wordpressProjects.length} websites
+          Browse website showcases
           <span aria-hidden="true">→</span>
         </Link>
       </div>

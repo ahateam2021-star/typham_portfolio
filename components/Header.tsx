@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navItems } from "@/data/site-content";
 
-const homeSectionIds = ["services", "solutions", "systems", "process", "wordpress-websites", "design", "contact"];
+const homeSectionIds = ["services", "solutions", "tools", "systems", "process", "wordpress-websites", "contact"];
 
 export function Header() {
   const pathname = usePathname();
@@ -74,10 +74,10 @@ export function Header() {
 
   const isActive = (href: string) => {
     if (pathname !== "/") {
-      return href.startsWith("/wordpress") && pathname.startsWith(href);
+      return !href.startsWith("/#") && pathname.startsWith(href);
     }
 
-    return href === "/wordpress-websites" ? activeSection === "wordpress-websites" : href === `/#${activeSection}`;
+    return href === `/${activeSection}` || href === `/#${activeSection}`;
   };
 
   const closeMenu = () => setIsMenuOpen(false);

@@ -1,3 +1,5 @@
+import { tools } from "@/data/tools";
+
 export type Service = {
   title: string;
   description: string;
@@ -73,10 +75,10 @@ export type OperationProject = {
 export const navItems = [
   { label: "Services", href: "/#services" },
   { label: "Solutions", href: "/#solutions" },
+  { label: "Tools", href: "/tools" },
   { label: "Systems", href: "/#systems" },
   { label: "Process", href: "/#process" },
   { label: "Websites", href: "/wordpress-websites" },
-  { label: "Design", href: "/#design" },
 ];
 
 export const contactInfo = {
@@ -89,10 +91,9 @@ export const contactTopics = [
   "Internal tool",
   "Customer-facing tool",
   "Workflow automation",
-  "Order management",
   "Reporting",
+  "Product data",
   "Website or online store",
-  "Visual design",
 ];
 
 export const toolServices = [
@@ -100,7 +101,7 @@ export const toolServices = [
     title: "Internal tools",
     description: "Private applications that give your team one reliable place to manage daily operations.",
     examples: [
-      "Order, inventory, and task dashboards",
+      "Dashboards for tasks, inventory, and requests",
       "Approval, data entry, and status tracking tools",
       "Reporting views for managers and finance",
     ],
@@ -117,55 +118,72 @@ export const toolServices = [
 ];
 
 export const workflowServices = [
-  { area: "Orders", tasks: "Collect store orders, validate the details, and notify the right person." },
-  { area: "Finance", tasks: "Organize files, record transactions, and prepare recurring reports." },
-  { area: "Customer support", tasks: "Sort incoming requests and draft replies for your team to approve." },
-  { area: "Marketing", tasks: "Prepare product descriptions, campaign drafts, and content schedules." },
-  { area: "Data management", tasks: "Collect, clean, and synchronize data across sheets and applications." },
+  {
+    area: "Finance",
+    tasks: "Organize files and prepare recurring reports.",
+    steps: [
+      { label: "Trigger", text: "A new file arrives, or the reporting date is reached." },
+      { label: "Check", text: "Required fields and totals are checked." },
+      { label: "Update", text: "Records are added to the correct sheet or database." },
+      { label: "Review", text: "You receive a summary to approve." },
+    ],
+  },
+  {
+    area: "Customer support",
+    tasks: "Sort incoming requests and prepare draft replies.",
+    steps: [
+      { label: "Trigger", text: "A customer sends an email or completes a form." },
+      { label: "Check", text: "AI identifies the topic and the urgency." },
+      { label: "Update", text: "A request is created and assigned to the right person." },
+      { label: "Review", text: "Your team edits the draft and sends the reply." },
+    ],
+  },
+  {
+    area: "Marketing",
+    tasks: "Prepare campaign drafts and content schedules.",
+    steps: [
+      { label: "Trigger", text: "A new product or campaign is added to the plan." },
+      { label: "Check", text: "Product facts and brand rules are collected." },
+      { label: "Update", text: "Text and image drafts are placed in the schedule." },
+      { label: "Review", text: "Your team approves the content before it is published." },
+    ],
+  },
+  {
+    area: "Data management",
+    tasks: "Clean and synchronize data between applications.",
+    steps: [
+      { label: "Trigger", text: "A record changes in one of your applications." },
+      { label: "Check", text: "Formats, duplicates, and missing values are checked." },
+      { label: "Update", text: "The same record is updated in the connected applications." },
+      { label: "Review", text: "Exceptions are listed for a person to decide." },
+    ],
+  },
+  {
+    area: "Operations",
+    tasks: "Keep requests, orders, and tasks up to date.",
+    steps: [
+      { label: "Trigger", text: "A request, order, or task is created." },
+      { label: "Check", text: "The details are validated against your rules." },
+      { label: "Update", text: "The status is recorded in one shared place." },
+      { label: "Notify", text: "The responsible person is notified." },
+    ],
+  },
 ];
 
 export const solutions: Solution[] = [
   {
-    id: "orders",
-    problem: "Manual order entry",
-    answer: "Automated order collection and recording",
+    id: "custom-tools",
+    problem: "Software that does not fit the process",
+    answer: "A custom tool designed around how your business works",
     build: [
-      "New store orders are collected on a schedule",
-      "Each value is mapped to the correct field",
-      "The team is notified when orders arrive",
+      "Internal applications for your team",
+      "External applications for customers and partners",
+      "Integration with your existing sheets and systems",
     ],
-    before: "Staff export, paste, and correct order data by hand.",
-    after: "New orders are recorded in a consistent format, ready to process.",
-    tools: ["n8n", "Make", "WooCommerce", "Google Sheets"],
-    link: { label: "View the order export", href: "/#system-export" },
-  },
-  {
-    id: "status",
-    problem: "Limited order visibility",
-    answer: "A central dashboard for every order",
-    build: [
-      "Search by order, customer, or product",
-      "Clear statuses from new to delivered",
-      "Direct access to carrier tracking pages",
-    ],
-    before: "Order information is spread across chats, sheets, and browser tabs.",
-    after: "The full order record is available from a single search.",
-    tools: ["Next.js", "AppSheet", "Google Sheets"],
-    link: { label: "View the order dashboard", href: "/#system-dashboard" },
-  },
-  {
-    id: "sheets",
-    problem: "Inconsistent spreadsheet data",
-    answer: "A structured spreadsheet that works as a database",
-    build: [
-      "Standard columns, dropdowns, and status rules",
-      "Formulas that highlight items needing attention",
-      "Custom menu actions for repeated tasks",
-    ],
-    before: "Each team member records information differently.",
-    after: "Everyone works with the same fields, statuses, and rules.",
-    tools: ["Google Sheets", "Apps Script", "SQL"],
-    link: { label: "View the operations sheet", href: "/#system-sheets" },
+    before: "The team relies on workarounds and disconnected applications.",
+    after: "One focused tool supports the process from start to finish.",
+    tools: ["Claude", "Codex", "Next.js", "APIs"],
+    link: { label: "View custom tools", href: "/tools" },
   },
   {
     id: "reports",
@@ -182,18 +200,18 @@ export const solutions: Solution[] = [
     link: { label: "View the reporting workflow", href: "/#system-reporting" },
   },
   {
-    id: "custom-tools",
-    problem: "Software that does not fit the process",
-    answer: "A custom tool designed around how your business works",
+    id: "sheets",
+    problem: "Inconsistent spreadsheet data",
+    answer: "A structured spreadsheet that works as a database",
     build: [
-      "Internal applications for your team",
-      "External applications for customers and partners",
-      "Integration with your existing sheets and systems",
+      "Standard columns, dropdowns, and status rules",
+      "Formulas that highlight items needing attention",
+      "Custom menu actions for repeated tasks",
     ],
-    before: "The team relies on workarounds and disconnected applications.",
-    after: "One focused tool supports the process from start to finish.",
-    tools: ["Claude", "Codex", "Next.js", "APIs"],
-    link: { label: "View AI-assisted services", href: "/#services" },
+    before: "Each team member records information differently.",
+    after: "Everyone works with the same fields, statuses, and rules.",
+    tools: ["Google Sheets", "Apps Script", "SQL"],
+    link: { label: "View the operations sheet", href: "/#system-sheets" },
   },
   {
     id: "store",
@@ -208,6 +226,34 @@ export const solutions: Solution[] = [
     after: "Customers follow a clear path from homepage to checkout.",
     tools: ["WordPress", "Shopify", "Elementor", "Photoshop"],
     link: { label: "View website projects", href: "/wordpress-websites" },
+  },
+  {
+    id: "orders",
+    problem: "Repeated manual data entry",
+    answer: "Automated data collection and recording",
+    build: [
+      "New records are collected on a schedule",
+      "Each value is mapped to the correct field",
+      "The team is notified when something new arrives",
+    ],
+    before: "Staff export, paste, and correct data by hand.",
+    after: "New records are saved in a consistent format, ready to use.",
+    tools: ["n8n", "Make", "WooCommerce", "Google Sheets"],
+    link: { label: "View an example", href: "/#system-export" },
+  },
+  {
+    id: "status",
+    problem: "Limited visibility of daily work",
+    answer: "A central dashboard for daily operations",
+    build: [
+      "Search by record, customer, or product",
+      "Clear statuses from start to finish",
+      "Direct links to related files and pages",
+    ],
+    before: "Information is spread across chats, sheets, and browser tabs.",
+    after: "The full record is available from a single search.",
+    tools: ["Next.js", "AppSheet", "Google Sheets"],
+    link: { label: "View an example", href: "/#system-dashboard" },
   },
 ];
 
@@ -236,17 +282,6 @@ export const operationProcess: OperationProcessStep[] = [
 
 export const operationProjects: OperationProject[] = [
   {
-    id: "system-dashboard",
-    shortTitle: "Order dashboard",
-    title: "Order Management System",
-    image: "/assets/automation/order-management-masked.webp",
-    imageAlt: "Order dashboard screens with order list, order detail, and loading progress",
-    problem: "Order details, customer information, and supplier notes were stored in separate sheets.",
-    built: "A private web application, developed with AI-assisted coding, that reads each supplier sheet, matches customers by order ID, and groups related orders.",
-    result: "A single place to search orders, check their status, and open tracking pages.",
-    tags: ["Next.js", "Tailwind CSS", "Google Sheets"],
-  },
-  {
     id: "system-reporting",
     shortTitle: "Reporting",
     title: "Automated Reporting Workflow",
@@ -256,6 +291,17 @@ export const operationProjects: OperationProject[] = [
     built: "n8n workflows that start from a Telegram message or a schedule, organize files in Google Drive, and record data in Google Sheets.",
     result: "Routine steps run automatically, and the team receives a summary in chat.",
     tags: ["n8n", "Telegram", "Google Drive"],
+  },
+  {
+    id: "system-dashboard",
+    shortTitle: "Order dashboard",
+    title: "Order Management System",
+    image: "/assets/tools/orders-hub.webp",
+    imageAlt: "Order dashboard with status filters, an order list, and tracking details for a sample order",
+    problem: "Order details, customer information, and supplier notes were stored in separate sheets.",
+    built: "A private web application, developed with AI-assisted coding, that reads each supplier sheet, matches customers by order ID, and groups related orders.",
+    result: "A single place to search orders, check their status, and open tracking pages.",
+    tags: ["Next.js", "Tailwind CSS", "Google Sheets"],
   },
   {
     id: "system-sheets",
@@ -269,17 +315,6 @@ export const operationProjects: OperationProject[] = [
     tags: ["Google Sheets", "Apps Script", "Formulas"],
   },
   {
-    id: "system-export",
-    shortTitle: "Order export",
-    title: "Automated Order Export",
-    image: "/assets/automation/automation-dashboard.jpg",
-    imageAlt: "Automation that sends WooCommerce orders to Google Sheets and Telegram",
-    problem: "Store orders were exported and copied into the tracking sheet by hand.",
-    built: "A daily automation that reads WooCommerce orders, maps each field, and sends the data to Google Sheets and Telegram.",
-    result: "New orders are recorded each day without manual data entry.",
-    tags: ["WooCommerce", "Make", "Telegram"],
-  },
-  {
     id: "system-mobile",
     shortTitle: "Mobile app",
     title: "Mobile Order Application",
@@ -289,6 +324,17 @@ export const operationProjects: OperationProject[] = [
     built: "An AppSheet application with orders grouped by date, product photos, delivery status, and filters.",
     result: "The team can review order information from any location.",
     tags: ["AppSheet", "Google Sheets"],
+  },
+  {
+    id: "system-export",
+    shortTitle: "Order export",
+    title: "Automated Order Export",
+    image: "/assets/automation/automation-dashboard.jpg",
+    imageAlt: "Automation that sends WooCommerce orders to Google Sheets and Telegram",
+    problem: "Store orders were exported and copied into the tracking sheet by hand.",
+    built: "A daily automation that reads WooCommerce orders, maps each field, and sends the data to Google Sheets and Telegram.",
+    result: "New orders are recorded each day without manual data entry.",
+    tags: ["WooCommerce", "Make", "Telegram"],
   },
 ];
 
@@ -380,6 +426,26 @@ export const webProjects: Project[] = [
 ];
 
 export const wordpressProjects: Project[] = [
+  {
+    title: "Bestsportsteam",
+    date: "Dec 7, 2026",
+    category: "Fan apparel store",
+    group: "Sports and fashion",
+    image: "/assets/projects/bestsportsteam.webp",
+    href: "/wordpress-websites/bestsportsteam",
+    description:
+      "A fan apparel store with a custom WooCommerce theme, shopping by sport or team, and personalized jerseys.",
+  },
+  {
+    title: "Gear4FanSport Redesign",
+    date: "Nov 27, 2026",
+    category: "Homepage redesign",
+    group: "Sports and fashion",
+    image: "/assets/projects/gear4fansport.webp",
+    href: "/wordpress-websites/gear4fansport-redesign",
+    description:
+      "A campaign-style homepage with a full-width stadium photo, one featured product, and direct category links.",
+  },
   {
     title: "Controses",
     date: "Sep 20, 2023",
@@ -752,10 +818,9 @@ export const automationSteps: AutomationStep[] = [
   },
 ];
 
-const posterCount = collections.reduce((total, collection) => total + (collection.posters?.length ?? 0), 0);
-
+// The site shows selected work only, so each total ends with "+".
 export const proofLinks = [
-  { value: operationProjects.length, label: "business systems", href: "/#systems" },
-  { value: wordpressProjects.length, label: "websites", href: "/#wordpress-websites" },
-  { value: posterCount, label: "posters", href: "/#design" },
+  { value: `${tools.length}+`, label: "custom tools", href: "/#tools" },
+  { value: `${operationProjects.length}+`, label: "business systems", href: "/#systems" },
+  { value: `${wordpressProjects.length}+`, label: "websites", href: "/#wordpress-websites" },
 ];

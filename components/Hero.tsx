@@ -1,6 +1,20 @@
 import Image from "next/image";
-import { OrderFlowDemo } from "@/components/OrderFlowDemo";
+import { HeroTools } from "@/components/HeroTools";
 import { proofLinks } from "@/data/site-content";
+import { tools } from "@/data/tools";
+
+const heroTools = [
+  { id: "productops-studio", label: "Desktop app" },
+  { id: "promptdeck", label: "Browser extension" },
+  { id: "custom-product-fields", label: "Store plugin" },
+  { id: "speech-api", label: "API service" },
+].flatMap(({ id, label }) => {
+  const tool = tools.find((item) => item.id === id);
+
+  return tool
+    ? [{ id, label, image: tool.image, imageAlt: tool.imageAlt, summary: tool.summary, title: tool.title }]
+    : [];
+});
 
 export function Hero() {
   return (
@@ -32,7 +46,7 @@ export function Hero() {
             <a href="#contact" className="pill-primary">
               Discuss a project
             </a>
-            <a href="#systems" className="pill-secondary">
+            <a href="#tools" className="pill-secondary">
               View selected work
             </a>
           </div>
@@ -51,7 +65,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <OrderFlowDemo />
+        <HeroTools items={heroTools} />
       </div>
     </section>
   );

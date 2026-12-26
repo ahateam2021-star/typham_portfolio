@@ -80,7 +80,8 @@ export default async function WordPressProjectPage({ params }: PageProps) {
 
           <div className="mt-4 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
             <div>
-              <h1 className="section-title">{detail.title}</h1>
+              {/* Smaller than other page titles, so long store names stay on one line. */}
+              <h1 className="section-title !text-[clamp(22px,7vw,44px)] lg:!text-[clamp(32px,3.2vw,44px)]">{detail.title}</h1>
               <p className="mt-5 max-w-[60ch] leading-7 text-[#f6f6f6]">{projectDescription}</p>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6">
                 {facts.map((fact) => (
@@ -109,7 +110,7 @@ export default async function WordPressProjectPage({ params }: PageProps) {
 
         {detail.galleryImages.length ? (
           <section className="section-shell py-10 md:py-12">
-            <h2 className="card-title mb-6">Homepage slider</h2>
+            <h2 className="card-title mb-6">{detail.galleryTitle ?? "Homepage slider"}</h2>
             <ProjectImageSlider images={detail.galleryImages} />
           </section>
         ) : null}

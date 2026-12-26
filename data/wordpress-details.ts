@@ -17,7 +17,8 @@ export type WordPressProjectDetail = {
   showcaseSections?: DetailSection[];
   screenshots: DetailImage[];
   slug: string;
-  sourceHref: string;
+  galleryTitle?: string;
+  sourceHref?: string;
   showcaseTitle?: string;
   theme?: string;
   title: string;
@@ -25,6 +26,68 @@ export type WordPressProjectDetail = {
 };
 
 export const wordpressProjectDetails: WordPressProjectDetail[] = [
+  {
+    slug: "bestsportsteam",
+    title: "Bestsportsteam",
+    createdDate: "Dec 7, 2026",
+    description:
+      "Bestsportsteam is a fan apparel store with a theme built from the ground up for WooCommerce. Visitors can shop by sport, team, or collection. Product pages include name and number personalization, a size chart, and estimated delivery dates.",
+    theme: "Custom theme",
+    tools: ["WooCommerce", "PHP", "JavaScript", "Custom plugins"],
+    galleryTitle: "Key screens",
+    galleryImages: [
+      {
+        src: "/assets/wordpress-details/bestsportsteam/fh_top.webp",
+        alt: "Bestsportsteam homepage with a stadium photo and links to each sport",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/assets/wordpress-details/bestsportsteam/fs_top.webp",
+        alt: "Bestsportsteam shop page with sport filters and product cards",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/assets/wordpress-details/bestsportsteam/wp_product.webp",
+        alt: "Bestsportsteam product page with size options and a personalization form",
+        width: 1440,
+        height: 900,
+      },
+    ],
+    screenshots: [
+      {
+        src: "/assets/wordpress-details/bestsportsteam/homepage-full.webp",
+        alt: "Bestsportsteam full homepage",
+        width: 1440,
+        height: 5508,
+      },
+      {
+        src: "/assets/wordpress-details/bestsportsteam/shop-full.webp",
+        alt: "Bestsportsteam full shop page",
+        width: 1440,
+        height: 2952,
+      },
+    ],
+  },
+  {
+    slug: "gear4fansport-redesign",
+    title: "Gear4FanSport Redesign",
+    createdDate: "Nov 27, 2026",
+    description:
+      "This homepage redesign gives Gear4FanSport the feel of a sports campaign. A full-width stadium photo leads into category links, a featured hoodie, a filterable product selection, and a personalization section.",
+    theme: "WoodMart",
+    tools: ["Elementor", "WooCommerce", "HTML", "CSS"],
+    galleryImages: [],
+    screenshots: [
+      {
+        src: "/assets/wordpress-details/gear4fansport/homepage-full.webp",
+        alt: "Gear4FanSport redesigned homepage",
+        width: 1424,
+        height: 4196,
+      },
+    ],
+  },
   {
     slug: "controses",
     title: "Controses",

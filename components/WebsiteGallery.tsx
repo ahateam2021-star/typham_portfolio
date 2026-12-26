@@ -32,7 +32,7 @@ export function WebsiteGallery() {
                 : "border-white/20 text-[#babcd9] hover:border-white hover:text-white"
             }`}
           >
-            {filter} <span className="tabular-nums opacity-70">{getProjects(filter).length}</span>
+            {filter}
           </button>
         ))}
       </div>
