@@ -30,7 +30,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "Controses",
     createdDate: "Sep 20, 2023",
     description:
-      "Controses is a minimalist online bookstore with a clean, user-friendly layout. The homepage highlights featured books in a prominent slider, followed by quick-view sections for easy browsing. A neutral white background emphasizes vibrant book covers, while contrasting buttons enhance navigation. The site uses a modern, cohesive design with intuitive menus for a seamless shopping experience.",
+      "Controses is an online bookstore with a minimalist layout. A homepage slider presents featured books, followed by quick-view sections for easier browsing. The white background keeps attention on the covers, while contrasting buttons and simple menus support navigation.",
     sourceHref: "https://typham.id.vn/portfolio/controses/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Woodmart",
@@ -57,7 +57,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/controses/screencapture-controses-2025-01-21-14_55_26.png",
+        src: "/assets/wordpress-details/controses/screencapture-controses-2025-01-21-14_55_26.webp",
         alt: "Controses full page screenshot",
         width: 1993,
         height: 6543,
@@ -69,7 +69,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "AHAGroup Agency",
     createdDate: "Mar 10, 2024",
     description:
-      "AHAGroup Agency's website exudes a refined and contemporary elegance, merging a monochromatic palette with bold accent hues that draw attention to key elements. The design flows effortlessly with sleek transitions, sharp typography, and a modular layout that balances professionalism with creativity, inviting users to explore with a sense of purpose and intrigue.",
+      "The AHAGroup Agency website combines a monochrome palette with a bold accent color to highlight key content. Large visuals, strong typography, and a modular layout present the agency and its products in a clear, consistent way.",
     sourceHref: "https://typham.id.vn/portfolio/ahagroup-agency/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Bridge",
@@ -102,13 +102,13 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/ahagroup-agency/screencapture-ahagroupagency-2025-01-17-16_04_21.png",
+        src: "/assets/wordpress-details/ahagroup-agency/screencapture-ahagroupagency-2025-01-17-16_04_21.webp",
         alt: "AHAGroup homepage full page screenshot",
         width: 1920,
         height: 5331,
       },
       {
-        src: "/assets/wordpress-details/ahagroup-agency/screencapture-ahagroupagency-about-us-2025-01-21-11_10_08.png",
+        src: "/assets/wordpress-details/ahagroup-agency/screencapture-ahagroupagency-about-us-2025-01-21-11_10_08.webp",
         alt: "AHAGroup about page full page screenshot",
         width: 1920,
         height: 3881,
@@ -120,7 +120,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "Feetlux",
     createdDate: "Sep 9, 2024",
     description:
-      "Feetlux stands out with a chic and vibrant aesthetic, blending calming green and dynamic accents to create a visually engaging experience. The seamless layout harmonizes bold typography with intuitive navigation, ensuring every component, from product images to call-to-action buttons, enhances both style and functionality.",
+      "Feetlux combines calm green tones with bright accents. Bold typography, clear navigation, and visible action buttons guide visitors from the homepage to each product category.",
     sourceHref: "https://typham.id.vn/portfolio/feetlux/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Woodmart",
@@ -141,7 +141,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/feetlux/screencapture-feetlux-2025-01-17-15_19_46-e1737428663189.png",
+        src: "/assets/wordpress-details/feetlux/screencapture-feetlux-2025-01-17-15_19_46-e1737428663189.webp",
         alt: "Feetlux full page screenshot",
         width: 1920,
         height: 6778,
@@ -153,7 +153,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "NaturalGiftsCo",
     createdDate: "Dec 10, 2024",
     description:
-      "NaturalGiftsCo features a harmonious blend of earthy tones, such as soft greens and browns, reflecting its commitment to natural and eco-friendly products. The layout is clean and organized, with high-quality images and intuitive navigation, creating a cohesive and inviting user experience.",
+      "NaturalGiftsCo uses soft greens and browns to reflect its natural product range. A clean layout, large category panels, and quality images help visitors browse the store with ease.",
     sourceHref: "https://typham.id.vn/portfolio/naturalgiftsco/",
     theme: "Hub",
     tools: ["Elementor", "WordPress", "Photoshop"],
@@ -180,7 +180,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
       {
         title: "Full Page (Homepage)",
         image: {
-          src: "/assets/wordpress-details/naturalgiftsco/screencapture-naturalgiftsco-2025-01-17-11_33_411-e1737431893943.png",
+          src: "/assets/wordpress-details/naturalgiftsco/screencapture-naturalgiftsco-2025-01-17-11_33_411-e1737431893943.webp",
           alt: "NaturalGiftsCo homepage full page showcase",
           width: 1927,
           height: 7008,
@@ -194,7 +194,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "CraftAura",
     createdDate: "Jan 7, 2025",
     description:
-      "CraftAura's website radiates contemporary elegance, blending minimalist design with rich textures that echo the artistry of their premium bags and luggage. The harmonious color palette, striking visuals, and seamless navigation create an experience as stylish and functional as the products themselves.",
+      "CraftAura pairs a minimalist layout with rich textures that suit its bags and luggage. A focused color palette, large visuals, and simple navigation keep attention on the products.",
     sourceHref: "https://typham.id.vn/portfolio/craftaura/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Rey",
@@ -221,7 +221,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/craftaura/screencapture-craftaura-us-2025-01-16-16_34_02-e1737021056379.png",
+        src: "/assets/wordpress-details/craftaura/screencapture-craftaura-us-2025-01-16-16_34_02-e1737021056379.webp",
         alt: "CraftAura full page screenshot",
         width: 1920,
         height: 7870,
@@ -233,7 +233,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "TimeLessCrafts",
     createdDate: "Jan 10, 2025",
     description:
-      "TimeLessCrafts showcases a charming and elegant design that celebrates artisanal craftsmanship with a warm, earthy color palette. The site pairs classic typography with high-quality visuals, offering an immersive shopping experience for handmade and vintage-inspired products.",
+      "TimeLessCrafts uses warm, earthy colors and classic typography to present handmade and vintage-inspired products. Large images and a simple structure support comfortable browsing.",
     sourceHref: "https://typham.id.vn/portfolio/timelesscrafts/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Rey",
@@ -254,7 +254,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/timelesscrafts/screencapture-timelesscrafts-us-2025-01-16-15_57_59.png",
+        src: "/assets/wordpress-details/timelesscrafts/screencapture-timelesscrafts-us-2025-01-16-15_57_59.webp",
         alt: "TimeLessCrafts full page screenshot",
         width: 1920,
         height: 6096,
@@ -266,7 +266,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "ShoeJS US",
     createdDate: "May 10, 2024",
     description:
-      "ShoeJSUS's website exudes a sleek, contemporary vibe, blending bold typography with vibrant accents that make the product imagery pop. Its minimalist layout, paired with smooth navigation, creates an immersive shopping experience where style meets simplicity, captivating sneaker enthusiasts at every click.",
+      "The ShoeJS US website combines bold typography with bright accents that draw attention to product images. A minimalist layout and simple navigation make the collection easy to browse.",
     sourceHref: "https://typham.id.vn/portfolio/shoejs-us/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Woodmart",
@@ -287,7 +287,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/shoejs-us/screencapture-shoejsus-2025-01-16-14_47_15.png",
+        src: "/assets/wordpress-details/shoejs-us/screencapture-shoejsus-2025-01-16-14_47_15.webp",
         alt: "ShoeJS US full page screenshot",
         width: 1920,
         height: 5973,
@@ -299,26 +299,26 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "Gear4FanSports",
     createdDate: "Jul 29, 2024",
     description:
-      "Gear4FanSports's website features a dynamic and user-friendly design, utilizing a neutral color palette with vibrant accents to highlight key products and promotions. The site employs high-quality imagery and intuitive navigation, categorizing items such as apparel, shoes, and home accessories, facilitating a seamless shopping experience for sports enthusiasts.",
+      "Gear4FanSports uses a neutral base with bright accents to highlight key products and promotions. Clear categories for apparel, shoes, and home accessories help sports fans find items quickly.",
     sourceHref: "https://typham.id.vn/portfolio/gear4fansport/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Woodmart",
     tools: ["Elementor", "WordPress", "Photoshop"],
     galleryImages: [
       {
-        src: "/assets/wordpress-details/gear4fansport/GF-slider-2.png",
+        src: "/assets/wordpress-details/gear4fansport/GF-slider-2.webp",
         alt: "Gear4FanSports homepage slider featuring fan favorite sports t-shirts",
         width: 1170,
         height: 493,
       },
       {
-        src: "/assets/wordpress-details/gear4fansport/GF-slider-1.png",
+        src: "/assets/wordpress-details/gear4fansport/GF-slider-1.webp",
         alt: "Gear4FanSports homepage slider featuring athletic fan gear sweaters",
         width: 1170,
         height: 493,
       },
       {
-        src: "/assets/wordpress-details/gear4fansport/GF-Slider-3.png",
+        src: "/assets/wordpress-details/gear4fansport/GF-Slider-3.webp",
         alt: "Gear4FanSports homepage slider featuring team spirit hoodies",
         width: 1170,
         height: 493,
@@ -326,7 +326,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/gear4fansport/screencapture-gear4fansport-2025-01-16-11_15_54-e1737427194927.png",
+        src: "/assets/wordpress-details/gear4fansport/screencapture-gear4fansport-2025-01-16-11_15_54-e1737427194927.webp",
         alt: "Gear4FanSports full page screenshot",
         width: 1920,
         height: 6125,
@@ -338,14 +338,14 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "Printsyfy",
     createdDate: "Jan 3, 2025",
     description:
-      "Printsyfy's website features a clean and user-friendly design, with a neutral color palette that emphasizes product images and essential information. The homepage showcases high-quality visuals of camping gear, organized into categories like backpacks, accessories, clothing, footwear, and sleeping equipment, facilitating easy navigation for users seeking specific items.",
+      "Printsyfy uses a neutral palette that keeps attention on product images and essential information. Camping products are organized into backpacks, accessories, clothing, footwear, and sleeping equipment.",
     sourceHref: "https://typham.id.vn/portfolio/printsyfy/",
     theme: "Betheme",
     tools: ["Elementor", "WordPress", "Photoshop"],
     galleryImages: [],
     screenshots: [
       {
-        src: "/assets/wordpress-details/printsyfy/screencapture-printsyfy-2025-01-16-09_18_35.png",
+        src: "/assets/wordpress-details/printsyfy/screencapture-printsyfy-2025-01-16-09_18_35.webp",
         alt: "Printsyfy full page screenshot",
         width: 1920,
         height: 6129,
@@ -357,7 +357,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     title: "Fashion Marshall",
     createdDate: "Nov 6, 2023",
     description:
-      "FashionMarshall is an online sneaker haven, crafted through WordPress, boasting a dynamic and visually rich interface that highlights the latest in footwear fashion with a design as bold and striking as the sneakers themselves.",
+      "Fashion Marshall is a WordPress sneaker store with a bold, image-led interface. Large product visuals and a strong layout present new footwear releases.",
     sourceHref: "https://typham.id.vn/portfolio/fashion-marshall/",
     showcaseTitle: "Slider (Homepage)",
     theme: "Woodmart",
@@ -384,7 +384,7 @@ export const wordpressProjectDetails: WordPressProjectDetail[] = [
     ],
     screenshots: [
       {
-        src: "/assets/wordpress-details/fashion-marshall/fashionmarshall-us-2025-01-16-09_38_15-e1737431496326.png",
+        src: "/assets/wordpress-details/fashion-marshall/fashionmarshall-us-2025-01-16-09_38_15-e1737431496326.webp",
         alt: "Fashion Marshall full page screenshot",
         width: 1910,
         height: 6091,

@@ -11,6 +11,7 @@ export function DesignWork() {
   const [activePosterIndex, setActivePosterIndex] = useState(0);
   const modalContentRef = useRef<HTMLDivElement>(null);
   const posterFrameRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   const posters = activeCollection?.posters ?? [];
   const activePoster = posters[activePosterIndex];
@@ -20,6 +21,7 @@ export function DesignWork() {
       return;
     }
 
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setActiveCollection(collection);
     setActivePosterIndex(0);
   };
@@ -57,6 +59,23 @@ export function DesignWork() {
       }
     };
 
+    const keepFocusInside = (event: KeyboardEvent) => {
+      const controls = modalContentRef.current?.querySelectorAll<HTMLElement>("button");
+
+      if (event.key !== "Tab" || !controls?.length) {
+        return;
+      }
+
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const isOutside = !Array.from(controls).includes(document.activeElement as HTMLElement);
+
+      if (isOutside || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    };
+
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
 
@@ -71,11 +90,14 @@ export function DesignWork() {
     document.body.style.overflow = "hidden";
     document.addEventListener("pointerdown", handlePointerDown, true);
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", keepFocusInside);
 
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("pointerdown", handlePointerDown, true);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", keepFocusInside);
+      openerRef.current?.focus({ preventScroll: true });
     };
   }, [activeCollection, posters.length]);
 
@@ -87,7 +109,10 @@ export function DesignWork() {
     const animationFrame = window.requestAnimationFrame(() => {
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-      modalContentRef.current?.focus({ preventScroll: true });
+      if (!modalContentRef.current?.contains(document.activeElement)) {
+        modalContentRef.current?.focus({ preventScroll: true });
+      }
+
       posterFrameRef.current?.scrollIntoView({
         block: isMobile ? "start" : "center",
         inline: "nearest",
@@ -98,14 +123,13 @@ export function DesignWork() {
   }, [activeCollection, activePoster]);
 
   return (
-    <section className="section-shell">
+    <section id="design" className="section-shell">
       <SectionHeading
-        eyebrow="Design work"
-        title="Poster and banner systems made to support the sites."
-        description="Creative work stays as supporting proof: campaign visuals, poster systems, and web assets that can support ecommerce and internal-tool launches."
+        title="Poster and visual design"
+        description="Original poster collections covering sports, typography, and landscape concepts. Open a collection to view each design."
       />
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid gap-5 lg:grid-cols-12 lg:grid-rows-3">
         {collections.map((collection, index) => {
           const isFeature = index === 0;
           const canOpen = Boolean(collection.posters?.length);
@@ -116,7 +140,7 @@ export function DesignWork() {
                 key={collection.title}
                 type="button"
                 onClick={() => openCollection(collection)}
-                className={`stage-card group relative flex min-h-[560px] w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4] lg:col-span-7 ${
+                className={`stage-card group relative flex min-h-[460px] w-full overflow-hidden text-left lg:col-span-7 lg:row-span-3 lg:min-h-[680px] ${
                   canOpen ? "cursor-pointer" : "cursor-default"
                 }`}
                 aria-haspopup={canOpen ? "dialog" : undefined}
@@ -128,18 +152,12 @@ export function DesignWork() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 58vw"
                   className="object-cover transition duration-500 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050612] via-[#050612]/48 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0e0f2d]/86 via-[#0e0f2d]/28 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050612] from-15% via-[#050612]/70 via-45% to-transparent to-80%" />
                 <div className="relative z-10 mt-auto max-w-2xl p-6 sm:p-8">
-                  <p className="meta-pill">{collection.date}</p>
-                  <h3 className="mt-4 max-w-[12ch] text-4xl font-black uppercase leading-none sm:text-5xl md:text-6xl">
-                    {collection.title}
-                  </h3>
-                  <p className="mt-5 text-sm leading-6 text-[#f6f6f6] sm:text-base">{collection.description}</p>
+                  <h3 className="section-title">{collection.title}</h3>
+                  <p className="mt-4 max-w-[46ch] text-sm leading-6 text-[#f6f6f6] sm:text-base">{collection.description}</p>
                   {canOpen ? (
-                    <span className="pill-primary mt-7">
-                      View posters
-                    </span>
+                    <span className="pill-primary mt-6">View {collection.posters?.length} posters</span>
                   ) : null}
                 </div>
               </button>
@@ -151,12 +169,12 @@ export function DesignWork() {
               key={collection.title}
               type="button"
               onClick={() => openCollection(collection)}
-              className={`surface-card group grid w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4] md:grid-cols-[0.95fr_1.05fr] lg:col-span-5 ${
+              className={`surface-card group grid w-full overflow-hidden grid-cols-[0.8fr_1.2fr] text-left lg:col-span-5 ${
                 canOpen ? "cursor-pointer" : "cursor-default"
               }`}
               aria-haspopup={canOpen ? "dialog" : undefined}
             >
-              <div className="relative min-h-[240px] overflow-hidden bg-[#2c2f33]">
+              <div className="relative min-h-[190px] overflow-hidden bg-[#2c2f33]">
                 <Image
                   src={collection.image}
                   alt={`${collection.title} design collection`}
@@ -166,16 +184,11 @@ export function DesignWork() {
                 />
               </div>
               <div className="flex flex-col justify-center p-5 sm:p-6">
-                <p className="meta-pill w-fit">{collection.date}</p>
-                <h3 className="mt-4 text-2xl font-black uppercase leading-none">{collection.title}</h3>
-                <p
-                  className="mt-4 overflow-hidden text-sm leading-6 text-[#babcd9] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3]"
-                >
-                  {collection.description}
-                </p>
+                <h3 className="text-lg font-extrabold leading-tight sm:text-xl">{collection.title}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-[#babcd9]">{collection.description}</p>
                 {canOpen ? (
-                  <span className="pill-secondary mt-5 w-fit">
-                    View posters
+                  <span className="mt-4 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-[#00b0f4]">
+                    View {collection.posters?.length} posters
                   </span>
                 ) : null}
               </div>

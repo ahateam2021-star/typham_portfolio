@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { navItems } from "@/data/site-content";
+import Link from "next/link";
+import { contactInfo, navItems } from "@/data/site-content";
 
 export function Footer() {
   return (
@@ -13,27 +14,26 @@ export function Footer() {
             <p className="text-lg font-black uppercase">typhm.</p>
           </div>
           <p className="mt-4 max-w-md text-sm leading-6 text-[#babcd9]">
-            Automation, internal systems, ecommerce support, and AI-assisted workflow tools for operations-heavy
-            businesses.
+            AI-assisted internal and external tools, workflow automation, and websites for growing businesses.
           </p>
         </div>
 
-        <nav className="grid gap-3 text-sm font-bold text-[#babcd9]" aria-label="Footer">
-          <p className="text-xs font-black uppercase text-white">Navigation</p>
+        <nav className="grid gap-3 text-sm text-[#babcd9]" aria-label="Footer">
+          <p className="font-bold text-white">Explore</p>
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-white">
+            <Link key={item.href} href={item.href} className="w-fit hover:text-white">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="grid content-start gap-3 text-sm font-bold text-[#babcd9]">
-          <p className="text-xs font-black uppercase text-white">Contact</p>
-          <a href="mailto:thanhy0208@gmail.com?subject=Service%20inquiry%20from%20portfolio" className="break-all hover:text-white">
-            thanhy0208@gmail.com
+        <div className="grid content-start gap-3 text-sm text-[#babcd9]">
+          <p className="font-bold text-white">Contact</p>
+          <a href={`mailto:${contactInfo.email}`} className="break-all hover:text-white">
+            {contactInfo.email}
           </a>
-          <a href="tel:+84942192416" className="hover:text-white">
-            (+84) 942192416
+          <a href={contactInfo.phoneHref} className="hover:text-white">
+            {contactInfo.phoneLabel}
           </a>
         </div>
       </div>

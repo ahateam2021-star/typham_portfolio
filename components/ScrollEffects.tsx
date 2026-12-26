@@ -1,23 +1,22 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 export function ScrollEffects() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>(".section-shell, .surface-card, .spotlight-card"),
-    );
-
-    elements.forEach((element, index) => {
-      element.classList.add("scroll-reveal");
-      element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 45}ms`);
-    });
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-visible"));
       return;
     }
+
+    // Only animate what starts below the fold, so nothing on screen flashes after load.
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>(".surface-card, .stage-card, .reveal"),
+    ).filter((element) => element.getBoundingClientRect().top > window.innerHeight * 0.92);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -29,15 +28,22 @@ export function ScrollEffects() {
         });
       },
       {
-        rootMargin: "0px 0px -12%",
-        threshold: 0.12,
+        rootMargin: "0px 0px -8%",
+        threshold: 0.04,
       },
     );
 
-    elements.forEach((element) => observer.observe(element));
+    elements.forEach((element, index) => {
+      element.style.setProperty("--reveal-delay", `${(index % 3) * 60}ms`);
+      element.classList.add("scroll-reveal");
+      observer.observe(element);
+    });
 
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      elements.forEach((element) => element.classList.add("is-visible"));
+    };
+  }, [pathname]);
 
   return null;
 }

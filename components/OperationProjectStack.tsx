@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { OperationProject } from "@/data/site-content";
 import { useSwipeNavigation } from "@/components/useSwipeNavigation";
@@ -20,6 +20,7 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
   const [slideDirection, setSlideDirection] = useState<"next" | "previous">("next");
   const projectCount = projects.length;
   const activeProject = projects[activeIndex];
+  const tabListRef = useRef<HTMLDivElement>(null);
 
   const showPrevious = () => {
     setDepartingIndex(activeIndex);
@@ -51,6 +52,36 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
     return () => window.clearTimeout(timeout);
   }, [departingIndex]);
 
+  // Links such as /#system-dashboard open the matching project.
+  useEffect(() => {
+    const openFromHash = () => {
+      const index = projects.findIndex((project) => `#${project.id}` === window.location.hash);
+
+      if (index >= 0) {
+        setDepartingIndex(null);
+        setActiveIndex(index);
+      }
+    };
+
+    const animationFrame = window.requestAnimationFrame(openFromHash);
+    window.addEventListener("hashchange", openFromHash);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, [projects]);
+
+  // Keep the current tab in view when the tab row scrolls sideways on small screens.
+  useEffect(() => {
+    const tabList = tabListRef.current;
+    const tab = tabList?.children[activeIndex];
+
+    if (tabList && tab instanceof HTMLElement) {
+      tabList.scrollTo({ left: tab.offsetLeft - 20, behavior: "smooth" });
+    }
+  }, [activeIndex]);
+
   if (!activeProject) {
     return null;
   }
@@ -80,9 +111,56 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
   };
 
   return (
-    <section className="mt-4" aria-label="Featured systems projects">
+    <div className="reveal" role="group" aria-label="Featured systems">
+      <div className="mb-5 flex items-center gap-3">
+        <div
+          ref={tabListRef}
+          className="relative -mx-5 flex flex-1 gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:px-1"
+        >
+          {projects.map((project, index) => (
+            <button
+              key={project.id}
+              type="button"
+              aria-pressed={index === activeIndex}
+              onClick={() => showProject(index)}
+              className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-semibold transition-colors ${
+                index === activeIndex
+                  ? "border-white bg-white text-black"
+                  : "border-white/20 text-[#babcd9] hover:border-white hover:text-white"
+              }`}
+            >
+              {project.shortTitle}
+            </button>
+          ))}
+        </div>
+
+        {projectCount > 1 ? (
+          <div className="hidden gap-2 sm:flex">
+            {[
+              { label: "Show previous system", onClick: showPrevious, path: "M12 4l-6 6 6 6" },
+              { label: "Show next system", onClick: showNext, path: "M8 4l6 6-6 6" },
+            ].map((control) => (
+              <button
+                key={control.label}
+                type="button"
+                onClick={control.onClick}
+                aria-label={control.label}
+                className="grid size-11 place-items-center rounded-full border border-white/20 transition-colors hover:border-white"
+              >
+                <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={control.path} />
+                </svg>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Every card shares one grid cell, so the stack is always as tall as its longest card. */}
       <div
-        className="relative min-h-[570px] select-none outline-none sm:min-h-[510px] md:min-h-[400px]"
+        className="grid select-none rounded-[28px] pb-10"
+        role="group"
+        aria-label={`${activeProject.title}, ${activeIndex + 1} of ${projectCount}. Use the arrow keys to switch.`}
         tabIndex={0}
         onKeyDown={handleKeyDown}
       >
@@ -156,15 +234,12 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
 
           return (
             <article
-              key={project.title}
+              key={project.id}
+              id={project.id}
               aria-hidden={!isActive}
-              className={`absolute inset-x-0 top-0 grid origin-top overflow-hidden rounded-[28px] border bg-[#171924] transition-[transform,opacity,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform motion-reduce:transition-none md:grid-cols-[minmax(0,1fr)_320px] ${
-                isActive
-                  ? "z-30 border-white/20 opacity-100"
-                  : "pointer-events-none border-white/10"
-              } ${
-                isActive && projectCount > 1 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""
-              }`}
+              className={`col-start-1 row-start-1 grid scroll-mt-40 origin-top overflow-hidden rounded-[28px] border bg-[#171924] transition-[transform,opacity,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] ${
+                isActive ? "border-white/20" : "pointer-events-none border-white/10"
+              } ${isActive && projectCount > 1 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
               style={{
                 opacity: cardState.opacity,
                 transform: cardState.transform,
@@ -173,91 +248,40 @@ export function OperationProjectStack({ projects }: OperationProjectStackProps) 
               }}
               {...(isActive ? swipeHandlers : {})}
             >
-              <div className="grid min-h-[260px] content-between gap-5 p-5 sm:p-7 md:min-h-[320px]">
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex min-w-0 flex-col items-start gap-2">
-                      <span className="meta-pill">
-                        <span className="size-1.5 rounded-full bg-[#5865f2]" aria-hidden="true" />
-                        Working project sample
-                      </span>
-                      <p className="text-xs font-black uppercase leading-5 text-[#babcd9]">{project.category}</p>
-                    </div>
-                    <p className="text-sm font-black text-[#99aab5]">
-                      {String(index + 1).padStart(2, "0")} / {String(projectCount).padStart(2, "0")}
-                    </p>
+              <div className="flex flex-col p-6 sm:p-8 lg:p-10">
+                <h3 className="card-title">{project.title}</h3>
+
+                <dl className="mt-7 grid gap-5">
+                  <div>
+                    <dt className="text-sm font-semibold text-[#babcd9]">Challenge</dt>
+                    <dd className="mt-1 leading-7 text-[#f6f6f6]">{project.problem}</dd>
                   </div>
+                  <div>
+                    <dt className="text-sm font-semibold text-[#babcd9]">Solution</dt>
+                    <dd className="mt-1 leading-7 text-[#f6f6f6]">{project.built}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm font-semibold text-[#57f287]">Outcome</dt>
+                    <dd className="mt-1 text-lg font-semibold leading-7 text-white">{project.result}</dd>
+                  </div>
+                </dl>
 
-                  <h3 className="mt-5 text-2xl font-black uppercase leading-none sm:text-[34px]">{project.title}</h3>
-                  <p className="mt-4 max-w-2xl overflow-hidden text-sm leading-6 text-[#babcd9] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] sm:text-base sm:leading-7">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="meta-pill normal-case">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-auto pt-7 text-sm text-[#babcd9]">Built with {project.tags.join(", ")}</p>
               </div>
 
-              <div className="relative min-h-[200px] overflow-hidden bg-[#2c2f33] md:min-h-full">
+              <div className="relative order-first min-h-[220px] overflow-hidden bg-[#2c2f33] sm:min-h-[320px] lg:order-none lg:min-h-[500px]">
                 <Image
                   src={project.image}
-                  alt={`${project.title} preview`}
+                  alt={project.imageAlt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 320px"
-                  className="object-cover"
-                  priority={index < 2}
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="pointer-events-none object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171924]/28 to-transparent md:bg-gradient-to-r" />
               </div>
             </article>
           );
         })}
-
-        {projectCount > 1 ? (
-          <div className="absolute inset-x-4 top-[502px] z-40 flex items-center justify-between gap-3 rounded-full border border-white/15 bg-[#050612]/82 px-2.5 py-2 backdrop-blur-md sm:inset-x-5 sm:top-[442px] sm:w-auto sm:max-w-[380px] md:top-[338px]">
-            <div className="flex items-center gap-1.5 pl-1.5">
-              {projects.map((project, index) => (
-                <button
-                  key={project.title}
-                  type="button"
-                  aria-label={`Show ${project.title}`}
-                  aria-current={index === activeIndex ? "true" : undefined}
-                  onClick={() => showProject(index)}
-                  className={`h-2 rounded-full border transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4] ${
-                    index === activeIndex
-                      ? "w-9 border-[#5865f2] bg-[#5865f2]"
-                      : "w-2 border-white/20 bg-white/20 hover:border-[#00b0f4]/70 hover:bg-white/55"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={showPrevious}
-                aria-label="Show previous project"
-                className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-xl leading-none text-white transition duration-300 hover:border-[#00b0f4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={showNext}
-                aria-label="Show next project"
-                className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-xl leading-none text-white transition duration-300 hover:border-[#00b0f4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00b0f4]"
-              >
-                ›
-              </button>
-            </div>
-          </div>
-        ) : null}
       </div>
-    </section>
+    </div>
   );
 }

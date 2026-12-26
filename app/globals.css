@@ -15,8 +15,11 @@
   --accent-blue: #5865f2;
   --accent-blue-dark: #3442d9;
   --focus-blue: #00b0f4;
+  --spring-green: #57f287;
 }
 
+/* Base and component styles sit in layers so Tailwind utilities can override them. */
+@layer base {
 * {
   box-sizing: border-box;
 }
@@ -35,6 +38,7 @@ video {
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   background: var(--canvas-deep);
@@ -48,9 +52,8 @@ body {
     radial-gradient(circle at 86% 16%, rgba(0, 176, 244, 0.14), transparent 26rem),
     linear-gradient(180deg, var(--canvas) 0%, var(--canvas-deep) 56%, #000000 100%);
   color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
-  font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07";
   line-height: 1.5;
   letter-spacing: 0;
   overflow-x: clip;
@@ -70,6 +73,8 @@ textarea {
 
 button {
   color: inherit;
+  cursor: pointer;
+}
 }
 
 :focus-visible {
@@ -82,6 +87,7 @@ button {
   color: var(--ink);
 }
 
+@layer components {
 .section-shell {
   margin: 0 auto;
   max-width: 1240px;
@@ -103,7 +109,7 @@ button {
   gap: 10px;
   line-height: 1.2;
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .eyebrow::before {
@@ -115,31 +121,39 @@ button {
   width: 8px;
 }
 
-.display-title {
+.display-title,
+.section-title,
+.card-title {
   color: var(--ink);
-  font-size: clamp(42px, 6.5vw, 82px);
-  font-weight: 900;
+  font-family: var(--font-display), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 116%;
+  font-weight: 800;
   letter-spacing: 0;
-  line-height: 0.9;
+  overflow-wrap: break-word;
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.display-title {
+  font-size: clamp(40px, 4.5vw, 58px);
+  line-height: 0.96;
 }
 
 .section-title {
-  color: var(--ink);
-  font-size: clamp(32px, 4.2vw, 56px);
-  font-weight: 900;
-  letter-spacing: 0;
-  line-height: 0.92;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
+  font-size: clamp(30px, 3.9vw, 52px);
+  line-height: 1;
+}
+
+.card-title {
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.05;
 }
 
 .body-lead {
   color: var(--ink-muted);
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.55;
-  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .pill-primary,
@@ -190,27 +204,6 @@ button {
   color: var(--ink);
 }
 
-.hidden.pill-primary {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .md\:inline-flex.pill-primary {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 900px) {
-  header nav[aria-label="Primary"],
-  header .pill-primary[href="/#contact"] {
-    display: none;
-  }
-
-  header details {
-    display: block;
-  }
-}
-
 .surface-card,
 .stage-card,
 .app-panel {
@@ -240,6 +233,7 @@ button {
     radial-gradient(circle at 18% 16%, rgba(88, 101, 242, 0.2), transparent 22rem),
     linear-gradient(135deg, rgba(35, 39, 42, 0.98), rgba(14, 15, 45, 0.96));
   border-radius: 28px;
+  isolation: isolate;
 }
 
 .stage-card::before {
@@ -253,11 +247,7 @@ button {
   opacity: 0.28;
   pointer-events: none;
   position: absolute;
-}
-
-.stage-card > * {
-  position: relative;
-  z-index: 1;
+  z-index: -1;
 }
 
 .app-panel {
@@ -301,87 +291,71 @@ button {
 
 .hero-bg {
   isolation: isolate;
-  overflow: hidden;
   position: relative;
-  background-image:
-    linear-gradient(90deg, rgba(14, 15, 45, 0.96) 0%, rgba(14, 15, 45, 0.82) 48%, rgba(5, 6, 18, 0.34) 100%),
-    linear-gradient(180deg, rgba(14, 15, 45, 0.18), rgba(5, 6, 18, 0.9) 96%),
-    url("/assets/hero/typham-top-bg.jpg");
-  background-position: center;
-  background-size: cover;
 }
 
-.section-shell.hero-shell {
-  padding-block: clamp(52px, 7vw, 92px);
+.hero-shell {
+  padding-block: clamp(40px, 6vw, 76px);
 }
 
 .hero-bg::before {
-  background:
-    radial-gradient(circle at 72% 30%, rgba(88, 101, 242, 0.22), transparent 20rem),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: auto, 92px 92px, 92px 92px;
+  background-image:
+    linear-gradient(90deg, rgba(14, 15, 45, 0.94) 0%, rgba(14, 15, 45, 0.8) 48%, rgba(5, 6, 18, 0.34) 100%),
+    url("/assets/hero/typham-top-bg.jpg");
+  background-position: center;
+  background-size: cover;
   content: "";
   inset: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 32%, #000 88%, transparent);
-  opacity: 0.34;
+  mask-image: linear-gradient(180deg, #000 56%, transparent);
   pointer-events: none;
   position: absolute;
-  z-index: 0;
+  z-index: -1;
 }
 
-.hero-bg::after {
-  background: linear-gradient(180deg, transparent 0%, var(--canvas-deep) 100%);
-  bottom: -1px;
-  content: "";
-  height: 200px;
-  inset-inline: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
-}
-
-.hero-console {
-  backdrop-filter: blur(18px);
-  background:
-    radial-gradient(circle at 18% 12%, rgba(88, 101, 242, 0.22), transparent 18rem),
-    rgba(23, 25, 36, 0.82);
-}
-
-.hero-console::before {
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 42px 42px;
-  content: "";
-  inset: 0;
-  mask-image: linear-gradient(180deg, #000, transparent 76%);
-  opacity: 0.36;
-  pointer-events: none;
+/* Order flow demo */
+.flow-track {
+  background: rgba(255, 255, 255, 0.14);
+  height: 2px;
   position: absolute;
 }
 
-.hero-console > * {
-  position: relative;
-  z-index: 1;
+.flow-track-fill {
+  background: var(--spring-green);
+  height: 100%;
+  transform-origin: left;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flow-in {
+  animation: flow-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flow-in {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+}
 }
 
 .scroll-reveal {
-  filter: blur(14px);
+  filter: blur(8px);
   opacity: 0;
-  transform: translate3d(0, 28px, 0) scale(0.985);
+  transform: translate3d(0, 22px, 0);
   transition:
-    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 260ms ease,
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform, filter;
 }
 
 .scroll-reveal.is-visible {
-  filter: blur(0);
+  filter: none;
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -392,6 +366,7 @@ button {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 1ms !important;
     scroll-behavior: auto !important;
     transition-duration: 1ms !important;
@@ -410,47 +385,28 @@ button {
   }
 }
 
-@media (max-width: 810px) {
-  html {
-    scroll-padding-top: 72px;
-  }
+@layer components {
+  @media (max-width: 810px) {
+    .section-shell {
+      padding: 64px 20px;
+    }
 
-  .section-shell {
-    padding: 68px 18px;
-  }
+    .display-title {
+      font-size: clamp(32px, 10vw, 44px);
+    }
 
-  .display-title {
-    font-size: clamp(34px, 10.8vw, 44px);
-    line-height: 0.95;
-  }
+    .section-title {
+      font-size: clamp(27px, 7.8vw, 36px);
+    }
 
-  .section-title {
-    font-size: clamp(29px, 9vw, 36px);
-    line-height: 0.98;
-  }
+    .hero-shell {
+      padding-block: 36px 48px;
+    }
 
-  .body-lead {
-    font-size: 16px;
-  }
-
-  .eyebrow {
-    font-size: 11px;
-    line-height: 1.35;
-  }
-
-  .hero-bg {
-    background-image:
-      linear-gradient(180deg, rgba(14, 15, 45, 0.68), rgba(14, 15, 45, 0.78) 48%, rgba(5, 6, 18, 0.95) 100%),
-      url("/assets/hero/Top-bg-mobile.jpg");
-  }
-
-  .section-shell.hero-shell {
-    padding-block: 52px 68px;
-  }
-
-  .hero-bg::before {
-    background-size: auto, 64px 64px, 64px 64px;
-    mask-image: linear-gradient(180deg, #000, transparent 84%);
-    opacity: 0.18;
+    .hero-bg::before {
+      background-image:
+        linear-gradient(180deg, rgba(14, 15, 45, 0.68), rgba(14, 15, 45, 0.86) 60%),
+        url("/assets/hero/Top-bg-mobile.jpg");
+    }
   }
 }

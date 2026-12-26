@@ -29,7 +29,7 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
   return (
     <div className="project-slider surface-card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#050612]/70 px-5 py-4">
-        <p className="text-sm font-black uppercase text-white">{activeImage.alt}</p>
+        <p className="text-sm font-semibold text-white">{activeImage.alt}</p>
         <p className="meta-pill">
           {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
         </p>
@@ -45,10 +45,10 @@ export function ProjectImageSlider({ images }: ProjectImageSliderProps) {
           <div
             key={image.src}
             aria-hidden={index === activeIndex ? undefined : true}
-            className={`absolute inset-0 flex items-center justify-center p-0 transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`absolute inset-0 flex items-center justify-center p-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               index === activeIndex
                 ? "translate-x-0 scale-100 blur-0 opacity-100"
-                : "pointer-events-none translate-x-6 scale-[0.985] blur-md opacity-0"
+                : "pointer-events-none translate-x-6 scale-[0.985] opacity-0"
             }`}
           >
             <Image

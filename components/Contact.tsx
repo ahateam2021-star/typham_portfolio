@@ -1,68 +1,44 @@
 import Image from "next/image";
+import { ContactForm } from "@/components/ContactForm";
+import { contactInfo } from "@/data/site-content";
 
 export function Contact() {
   return (
     <section id="contact" className="section-shell">
-      <div className="stage-card overflow-hidden">
-        <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative flex min-h-[380px] items-center justify-center overflow-hidden border-b border-white/10 bg-[#050612]/46 p-6 lg:min-h-full lg:border-b-0 lg:border-r">
-            <div className="absolute inset-6 rounded-[28px] border border-white/10" />
-            <div className="relative z-10 aspect-square w-full max-w-[360px] overflow-hidden rounded-full border border-white/15 bg-[#23272a]">
-              <Image
-                src="/assets/portraits/about-me-poster.webp"
-                alt="Ty Pham portrait"
-                fill
-                sizes="(min-width: 1024px) 360px, 72vw"
-                className="object-cover object-center"
-                priority={false}
-              />
-            </div>
+      <div className="stage-card grid lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+        <div className="order-last flex flex-col border-t border-white/10 bg-[#050612]/50 lg:order-none lg:border-r lg:border-t-0">
+          <div className="relative min-h-[300px] flex-1 overflow-hidden sm:min-h-[380px]">
+            <Image
+              src="/assets/portraits/about-me-poster.webp"
+              alt="Ty Pham in a blue jersey in front of a typhm. backdrop"
+              fill
+              sizes="(min-width: 1024px) 460px, 100vw"
+              className="object-cover object-center"
+            />
           </div>
-
-          <div className="p-6 md:p-10">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="eyebrow">Contact ID</p>
-                <h2 className="mt-4 max-w-2xl text-4xl font-black uppercase leading-none md:text-[54px]">
-                  Work with me to clean up your daily operations.
-                </h2>
-              </div>
-              <span className="meta-pill">
-                Available
-              </span>
-            </div>
-
-            <p className="mt-6 max-w-2xl text-base leading-7 text-[#f6f6f6]">
-              If your business depends on spreadsheets, WordPress stores, manual order work, or repeated reporting
-              tasks, contact me and I can help turn that process into a clearer system.
+          <div className="p-6 sm:p-8">
+            <p className="text-xl font-extrabold">Ty Pham</p>
+            <p className="mt-2 leading-7 text-[#babcd9]">
+              I combine operations knowledge, automation, and AI-assisted development to build practical tools for
+              businesses.
             </p>
-
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              <a
-                href="tel:+84942192416"
-                className="rounded-[20px] border border-white/10 bg-[#050612]/58 p-4 transition hover:border-[#00b0f4]"
-              >
-                <span className="block text-xs font-black uppercase text-[#babcd9]">Phone</span>
-                <span className="mt-2 block text-lg font-black text-white">(+84) 942192416</span>
+            <div className="mt-5 grid justify-items-start gap-1 text-sm font-semibold">
+              <a href={`mailto:${contactInfo.email}`} className="inline-flex min-h-11 items-center break-all underline decoration-white/30 underline-offset-4 hover:decoration-[#00b0f4]">
+                {contactInfo.email}
               </a>
-              <a
-                href="mailto:thanhy0208@gmail.com?subject=Service%20inquiry%20from%20portfolio"
-                className="rounded-[20px] border border-white/10 bg-[#050612]/58 p-4 transition hover:border-[#00b0f4]"
-              >
-                <span className="block text-xs font-black uppercase text-[#babcd9]">Gmail</span>
-                <span className="mt-2 block break-all text-lg font-black text-white">thanhy0208@gmail.com</span>
-              </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a className="pill-primary" href="mailto:thanhy0208@gmail.com?subject=Service%20inquiry%20from%20portfolio">
-                Email Me
-              </a>
-              <a className="pill-secondary" href="tel:+84942192416">
-                Call Me
+              <a href={contactInfo.phoneHref} className="inline-flex min-h-11 items-center underline decoration-white/30 underline-offset-4 hover:decoration-[#00b0f4]">
+                {contactInfo.phoneLabel}
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="p-6 sm:p-8 lg:p-12">
+          <h2 className="section-title">Discuss your project</h2>
+          <p className="body-lead mt-5 max-w-[56ch]">
+            Select the services you need and describe your current process. A detailed brief is not required.
+          </p>
+          <ContactForm />
         </div>
       </div>
     </section>
