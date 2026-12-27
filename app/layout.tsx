@@ -10,7 +10,7 @@ const hostGrotesk = Host_Grotesk({
 
 const title = "Typhm | Custom Business Tools and Workflow Automation";
 const description =
-  "Ty Pham uses Claude and Codex to build internal tools, customer apps, automated workflows, and online stores for small businesses.";
+  "TyPham uses Claude and Codex to build internal tools, customer apps, automated workflows, and online stores for small businesses.";
 
 export const metadata: Metadata = {
   title,
